@@ -48,32 +48,57 @@ const DbEpisodeRow = ({ episode, showDivisionTag = true }: DbEpisodeRowProps) =>
   };
 
   return (
-    <div className={`group flex items-start gap-5 p-5 border bg-surface hover:bg-surface-hover transition-all duration-200 ${isActive ? "border-gold/40" : "border-border hover:border-gold/30"}`}>
-      {/* Play Button */}
+    <div className={`group flex items-start gap-4 p-4 border bg-surface hover:bg-surface-hover transition-all duration-200 ${isActive ? "border-gold/40" : "border-border hover:border-gold/30"}`}>
+      {/* Thumbnail / Play Button */}
       <button
         onClick={handlePlay}
         aria-label={isActive && isPlaying ? "Pause episode" : "Play episode"}
-        className={`shrink-0 w-11 h-11 border flex items-center justify-center transition-all duration-200 mt-0.5 ${
-          isActive
-            ? "border-gold bg-gold text-primary-foreground"
-            : "border-gold/40 hover:border-gold text-gold hover:bg-gold hover:text-primary-foreground"
-        }`}
+        className="shrink-0 relative w-16 h-16 mt-0.5 overflow-hidden"
       >
-        {isActive && isPlaying ? (
-          <span className="flex items-end gap-px h-4">
-            <span className="w-0.5 bg-current animate-[bounce_0.6s_ease-in-out_infinite]" style={{ height: "60%" }} />
-            <span className="w-0.5 bg-current animate-[bounce_0.6s_ease-in-out_0.1s_infinite]" style={{ height: "100%" }} />
-            <span className="w-0.5 bg-current animate-[bounce_0.6s_ease-in-out_0.2s_infinite]" style={{ height: "40%" }} />
-          </span>
-        ) : isActive ? (
-          <Pause className="w-4 h-4" />
-        ) : (
-          <Play className="w-4 h-4 ml-0.5" />
+        {episode.thumbnail ? (
+          <img
+            src={episode.thumbnail}
+            alt={episode.title}
+            className="w-full h-full object-cover"
+            onError={(e) => { (e.currentTarget as HTMLImageElement).style.display = "none"; (e.currentTarget.nextElementSibling as HTMLElement)?.classList.remove("hidden"); }}
+          />
+        ) : null}
+        {/* Fallback solid square */}
+        <div className={`absolute inset-0 flex items-center justify-center ${episode.thumbnail ? "hidden" : ""} ${isActive ? "bg-gold" : "bg-surface border border-gold/40"}`}>
+          <div className={isActive ? "text-primary-foreground" : "text-gold"}>
+            {isActive && isPlaying ? (
+              <span className="flex items-end gap-px h-4">
+                <span className="w-0.5 bg-current animate-[bounce_0.6s_ease-in-out_infinite]" style={{ height: "60%" }} />
+                <span className="w-0.5 bg-current animate-[bounce_0.6s_ease-in-out_0.1s_infinite]" style={{ height: "100%" }} />
+                <span className="w-0.5 bg-current animate-[bounce_0.6s_ease-in-out_0.2s_infinite]" style={{ height: "40%" }} />
+              </span>
+            ) : isActive ? (
+              <Pause className="w-5 h-5" />
+            ) : (
+              <Play className="w-5 h-5 ml-0.5" />
+            )}
+          </div>
+        </div>
+        {/* Hover overlay on thumbnail */}
+        {episode.thumbnail && (
+          <div className={`absolute inset-0 flex items-center justify-center transition-opacity duration-150 ${isActive ? "bg-black/50 opacity-100" : "bg-black/50 opacity-0 group-hover:opacity-100"}`}>
+            {isActive && isPlaying ? (
+              <span className="flex items-end gap-px h-4">
+                <span className="w-0.5 bg-white animate-[bounce_0.6s_ease-in-out_infinite]" style={{ height: "60%" }} />
+                <span className="w-0.5 bg-white animate-[bounce_0.6s_ease-in-out_0.1s_infinite]" style={{ height: "100%" }} />
+                <span className="w-0.5 bg-white animate-[bounce_0.6s_ease-in-out_0.2s_infinite]" style={{ height: "40%" }} />
+              </span>
+            ) : isActive ? (
+              <Pause className="w-5 h-5 text-white" />
+            ) : (
+              <Play className="w-5 h-5 ml-0.5 text-white" />
+            )}
+          </div>
         )}
       </button>
 
       {/* Content */}
-      <div className="flex-1 min-w-0">
+      <div className="flex-1 min-w-0 py-0.5">
         {showDivisionTag && division && (
           <Link
             to={`/divisions/${division.slug}`}

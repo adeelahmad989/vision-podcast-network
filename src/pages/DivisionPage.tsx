@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { useParams, Link } from "react-router-dom";
 import { ArrowLeft, Rss, ExternalLink, Headphones, RefreshCw, CheckCircle, AlertCircle } from "lucide-react";
 import { getDivisionBySlug } from "@/data/divisions";
@@ -15,6 +15,12 @@ const DivisionPage = () => {
   const { episodes, loading, refetch } = useEpisodes(slug);
   const [syncing, setSyncing] = useState(false);
   const [syncStatus, setSyncStatus] = useState<"idle" | "success" | "error">("idle");
+  const [feedConfig, setFeedConfig] = useState<{ rss_url?: string | null; spotify_url?: string | null; apple_url?: string | null; youtube_url?: string | null } | null>(null);
+
+  useEffect(() => {
+    if (!slug) return;
+    supabase.from("division_feed_configs").select("rss_url,spotify_url,apple_url,youtube_url").eq("slug", slug).maybeSingle().then(({ data }) => { if (data) setFeedConfig(data); });
+  }, [slug]);
 
   const handleSync = async () => {
     setSyncing(true);
@@ -59,7 +65,11 @@ const DivisionPage = () => {
     );
   }
 
-  const hasFeed = division.rssUrl || division.spotifyUrl || division.appleUrl || division.youtubeUrl;
+  const spotifyUrl = feedConfig?.spotify_url || division.spotifyUrl;
+  const appleUrl = feedConfig?.apple_url || division.appleUrl;
+  const youtubeUrl = feedConfig?.youtube_url || division.youtubeUrl;
+  const rssUrl = feedConfig?.rss_url || division.rssUrl;
+  const hasFeed = rssUrl || spotifyUrl || appleUrl || youtubeUrl;
 
   return (
     <div className="min-h-screen bg-background">
@@ -98,9 +108,9 @@ const DivisionPage = () => {
 
               {/* Subscribe buttons */}
               <div className="flex flex-wrap gap-3">
-                {division.spotifyUrl && (
+                {spotifyUrl && (
                   <a
-                    href={division.spotifyUrl}
+                    href={spotifyUrl}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="inline-flex items-center gap-2 border border-border bg-surface hover:border-green-500/50 hover:text-green-400 px-5 py-2.5 font-body text-sm font-semibold text-foreground transition-all"
@@ -108,9 +118,9 @@ const DivisionPage = () => {
                     <span>🎵</span> Spotify
                   </a>
                 )}
-                {division.appleUrl && (
+                {appleUrl && (
                   <a
-                    href={division.appleUrl}
+                    href={appleUrl}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="inline-flex items-center gap-2 border border-border bg-surface hover:border-purple-500/50 hover:text-purple-400 px-5 py-2.5 font-body text-sm font-semibold text-foreground transition-all"
@@ -118,9 +128,9 @@ const DivisionPage = () => {
                     <span>🎙</span> Apple Podcasts
                   </a>
                 )}
-                {division.youtubeUrl && (
+                {youtubeUrl && (
                   <a
-                    href={division.youtubeUrl}
+                    href={youtubeUrl}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="inline-flex items-center gap-2 border border-border bg-surface hover:border-red-500/50 hover:text-red-400 px-5 py-2.5 font-body text-sm font-semibold text-foreground transition-all"
@@ -165,9 +175,9 @@ const DivisionPage = () => {
                 </div>
               </div>
 
-              {division.rssUrl && (
+              {rssUrl && (
                 <a
-                  href={division.rssUrl}
+                  href={rssUrl}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="mt-6 flex items-center gap-2 font-body text-xs text-muted-foreground hover:text-gold transition-colors"
@@ -199,7 +209,7 @@ const DivisionPage = () => {
             </div>
 
             {/* Sync button — only show if RSS feed is configured */}
-            {division.rssUrl && (
+            {rssUrl && (
               <button
                 onClick={handleSync}
                 disabled={syncing}
@@ -234,11 +244,11 @@ const DivisionPage = () => {
               <Rss className="w-10 h-10 text-muted-foreground/30 mx-auto mb-4" />
               <h3 className="font-display text-xl text-foreground mb-2">No Episodes Yet</h3>
               <p className="font-body text-sm text-muted-foreground mb-6">
-                {division.rssUrl
+                {rssUrl
                   ? "Click \"Sync Feed\" above to import episodes from the connected RSS feed."
                   : "Connect an RSS feed in the admin panel to auto-sync episodes."}
               </p>
-              {!division.rssUrl && (
+              {!rssUrl && (
                 <Link
                   to="/admin"
                   className="inline-flex items-center gap-2 gradient-gold px-6 py-3 font-body text-xs tracking-widest uppercase font-semibold text-primary-foreground"
