@@ -191,12 +191,12 @@ const Index = () => {
               <p className="font-body text-base text-muted-foreground leading-relaxed mb-8">
                 Each of our 12 independent division shows delivers specialised expertise — from architecture and surveying to advisory and legal — creating the most comprehensive infrastructure podcast network in Australia.
               </p>
-              <Link
-                to="/#divisions"
+              <button
+                onClick={() => document.getElementById("divisions")?.scrollIntoView({ behavior: "smooth" })}
                 className="inline-flex items-center gap-2 gradient-gold px-8 py-3 font-body text-xs tracking-widest uppercase font-semibold text-primary-foreground hover:opacity-90 transition-opacity"
               >
                 Browse All Divisions
-              </Link>
+              </button>
             </div>
 
             <div className="grid grid-cols-2 gap-3">
