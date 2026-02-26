@@ -31,13 +31,6 @@ const Index = () => {
         <div className="absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-background" />
 
         <div className="relative z-10 text-center px-6 max-w-4xl mx-auto">
-          <div className="flex items-center justify-center gap-4 mb-8">
-            <div className="h-px w-12 bg-gold/60" />
-            <p className="font-body text-xs tracking-[0.3em] uppercase text-gold">
-              Powered by Vision Infrastructure Group Services
-            </p>
-            <div className="h-px w-12 bg-gold/60" />
-          </div>
 
           <h1 className="font-display font-bold text-foreground leading-none mb-6">
             <span className="block text-5xl md:text-7xl lg:text-8xl">VISION</span>
