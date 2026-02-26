@@ -10,7 +10,7 @@ interface DivisionCardProps {
 const DivisionCard = ({ division, index }: DivisionCardProps) => {
   return (
     <div
-      className="group relative bg-surface border border-border hover:border-gold/40 transition-all duration-300 p-6 shadow-card hover:shadow-gold flex flex-col"
+      className="group relative bg-surface border border-border hover:border-gold/40 transition-all duration-300 p-6 shadow-card hover:shadow-gold flex flex-col h-full"
       style={{ animationDelay: `${index * 50}ms` }}
     >
       {/* Number */}
