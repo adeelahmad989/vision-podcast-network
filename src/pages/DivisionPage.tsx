@@ -1,14 +1,50 @@
+import { useState } from "react";
 import { useParams, Link } from "react-router-dom";
-import { ArrowLeft, Rss, ExternalLink, Headphones } from "lucide-react";
-import { getDivisionBySlug, getEpisodesByDivision } from "@/data/divisions";
+import { ArrowLeft, Rss, ExternalLink, Headphones, RefreshCw, CheckCircle, AlertCircle } from "lucide-react";
+import { getDivisionBySlug } from "@/data/divisions";
+import DbEpisodeRow from "@/components/DbEpisodeRow";
 import EpisodeRow from "@/components/EpisodeRow";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
+import { useEpisodes } from "@/hooks/use-episodes";
+import { supabase } from "@/integrations/supabase/client";
 
 const DivisionPage = () => {
   const { slug } = useParams<{ slug: string }>();
   const division = getDivisionBySlug(slug ?? "");
-  const episodes = getEpisodesByDivision(slug ?? "");
+  const { episodes, loading, refetch } = useEpisodes(slug);
+  const [syncing, setSyncing] = useState(false);
+  const [syncStatus, setSyncStatus] = useState<"idle" | "success" | "error">("idle");
+
+  const handleSync = async () => {
+    setSyncing(true);
+    setSyncStatus("idle");
+    try {
+      const { data, error } = await supabase.functions.invoke("parse-rss", {
+        body: { slug },
+      });
+      if (error || !data?.success) {
+        setSyncStatus("error");
+      } else {
+        setSyncStatus("success");
+        // Refetch episodes after sync
+        const { data: fresh } = await supabase
+          .from("episodes")
+          .select("*")
+          .eq("division_slug", slug)
+          .order("publish_date", { ascending: false });
+        if (fresh) {
+          // Reload page to refresh episodes
+          window.location.reload();
+        }
+      }
+    } catch {
+      setSyncStatus("error");
+    } finally {
+      setSyncing(false);
+      setTimeout(() => setSyncStatus("idle"), 4000);
+    }
+  };
 
   if (!division) {
     return (
@@ -22,6 +58,8 @@ const DivisionPage = () => {
       </div>
     );
   }
+
+  const hasFeed = division.rssUrl || division.spotifyUrl || division.appleUrl || division.youtubeUrl;
 
   return (
     <div className="min-h-screen bg-background">
@@ -90,7 +128,7 @@ const DivisionPage = () => {
                     <span>▶</span> YouTube
                   </a>
                 )}
-                {!division.spotifyUrl && !division.appleUrl && !division.youtubeUrl && (
+                {!hasFeed && (
                   <span className="inline-flex items-center gap-2 border border-border/50 px-5 py-2.5 font-body text-sm text-muted-foreground">
                     <Rss className="w-4 h-4" />
                     Feed not connected — <Link to="/admin" className="text-gold hover:text-gold-light underline">Add feed</Link>
@@ -115,7 +153,9 @@ const DivisionPage = () => {
                 </div>
                 <div className="flex justify-between items-center py-3 border-b border-border">
                   <span className="font-body text-sm text-muted-foreground">Episodes</span>
-                  <span className="font-body text-sm text-foreground font-medium">{episodes.length} published</span>
+                  <span className="font-body text-sm text-foreground font-medium">
+                    {loading ? "…" : `${episodes.length} published`}
+                  </span>
                 </div>
                 <div className="flex justify-between items-center py-3">
                   <span className="font-body text-sm text-muted-foreground">Status</span>
@@ -145,17 +185,48 @@ const DivisionPage = () => {
       {/* ─── EPISODES ──────────────────────────────────────────── */}
       <section className="py-16 bg-background">
         <div className="container mx-auto px-6">
-          <div className="flex items-center gap-4 mb-8">
-            <div className="h-px w-8 bg-gold/60" />
-            <h2 className="font-display text-2xl font-bold text-foreground">
-              Episodes
-            </h2>
+          <div className="flex items-center justify-between gap-4 mb-8">
+            <div className="flex items-center gap-4">
+              <div className="h-px w-8 bg-gold/60" />
+              <h2 className="font-display text-2xl font-bold text-foreground">
+                Episodes
+              </h2>
+              {episodes.length > 0 && (
+                <span className="font-body text-xs text-muted-foreground border border-border px-2 py-0.5">
+                  {episodes.length}
+                </span>
+              )}
+            </div>
+
+            {/* Sync button — only show if RSS feed is configured */}
+            {division.rssUrl && (
+              <button
+                onClick={handleSync}
+                disabled={syncing}
+                className="flex items-center gap-2 border border-border hover:border-gold/40 px-4 py-2 font-body text-xs tracking-widest uppercase text-muted-foreground hover:text-foreground transition-colors disabled:opacity-60"
+              >
+                {syncStatus === "success" ? (
+                  <CheckCircle className="w-3.5 h-3.5 text-green-400" />
+                ) : syncStatus === "error" ? (
+                  <AlertCircle className="w-3.5 h-3.5 text-destructive" />
+                ) : (
+                  <RefreshCw className={`w-3.5 h-3.5 ${syncing ? "animate-spin" : ""}`} />
+                )}
+                {syncing ? "Syncing…" : syncStatus === "success" ? "Synced!" : syncStatus === "error" ? "Failed" : "Sync Feed"}
+              </button>
+            )}
           </div>
 
-          {episodes.length > 0 ? (
+          {loading ? (
+            <div className="space-y-px">
+              {[1, 2, 3].map((i) => (
+                <div key={i} className="h-24 bg-surface border border-border animate-pulse" />
+              ))}
+            </div>
+          ) : episodes.length > 0 ? (
             <div className="space-y-px">
               {episodes.map((ep) => (
-                <EpisodeRow key={ep.id} episode={ep} showDivisionTag={false} />
+                <DbEpisodeRow key={ep.id} episode={ep} showDivisionTag={false} />
               ))}
             </div>
           ) : (
@@ -163,15 +234,19 @@ const DivisionPage = () => {
               <Rss className="w-10 h-10 text-muted-foreground/30 mx-auto mb-4" />
               <h3 className="font-display text-xl text-foreground mb-2">No Episodes Yet</h3>
               <p className="font-body text-sm text-muted-foreground mb-6">
-                Connect an RSS feed, Spotify feed, or YouTube playlist in the admin panel to auto-sync episodes.
+                {division.rssUrl
+                  ? "Click \"Sync Feed\" above to import episodes from the connected RSS feed."
+                  : "Connect an RSS feed in the admin panel to auto-sync episodes."}
               </p>
-              <Link
-                to="/admin"
-                className="inline-flex items-center gap-2 gradient-gold px-6 py-3 font-body text-xs tracking-widest uppercase font-semibold text-primary-foreground"
-              >
-                Connect Feed
-                <Rss className="w-3 h-3" />
-              </Link>
+              {!division.rssUrl && (
+                <Link
+                  to="/admin"
+                  className="inline-flex items-center gap-2 gradient-gold px-6 py-3 font-body text-xs tracking-widest uppercase font-semibold text-primary-foreground"
+                >
+                  Connect Feed
+                  <Rss className="w-3 h-3" />
+                </Link>
+              )}
             </div>
           )}
         </div>
