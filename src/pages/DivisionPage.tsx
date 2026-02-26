@@ -1,6 +1,6 @@
 import { useParams, Link } from "react-router-dom";
-import { ArrowLeft, Rss, ExternalLink, Headphones } from "lucide-react";
-import { getDivisionBySlug, getEpisodesByDivision } from "@/data/divisions";
+import { ArrowLeft, ArrowRight, Rss, ExternalLink } from "lucide-react";
+import { getDivisionBySlug, getEpisodesByDivision, divisions } from "@/data/divisions";
 import EpisodeRow from "@/components/EpisodeRow";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
@@ -15,7 +15,7 @@ const DivisionPage = () => {
       <div className="min-h-screen bg-background flex items-center justify-center">
         <div className="text-center">
           <h1 className="font-display text-3xl text-foreground mb-4">Division Not Found</h1>
-          <Link to="/" className="text-gold hover:text-gold-light font-body text-sm">
+          <Link to="/" className="text-ink hover:text-ink-light font-body text-sm">
             Return to Network
           </Link>
         </div>
@@ -23,173 +23,201 @@ const DivisionPage = () => {
     );
   }
 
+  const otherDivisions = divisions.filter((d) => d.slug !== slug).slice(0, 5);
+
   return (
     <div className="min-h-screen bg-background">
       <Navbar />
 
       {/* ─── DIVISION HERO ─────────────────────────────────────── */}
-      <section className="pt-32 pb-20 bg-navy border-b border-border">
-        <div className="container mx-auto px-6">
+      <section className="pt-28 pb-0 bg-charcoal text-white">
+        {/* Top accent rule */}
+        <div className="h-[2px] bg-ink" />
+
+        <div className="container mx-auto px-6 pt-12 pb-12">
+          {/* Breadcrumb */}
           <Link
             to="/#divisions"
-            className="inline-flex items-center gap-2 font-body text-xs tracking-widest uppercase text-muted-foreground hover:text-gold transition-colors mb-10"
+            className="inline-flex items-center gap-2 label-overline text-white/40 hover:text-white/70 transition-colors mb-10"
           >
             <ArrowLeft className="w-3 h-3" />
             Vision Podcast Network
           </Link>
 
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-start">
-            <div>
-              {/* Tag */}
-              <div className="flex items-center gap-3 mb-4">
-                <div className="w-8 h-8 border border-gold/40 flex items-center justify-center">
-                  <Headphones className="w-4 h-4 text-gold" />
-                </div>
-                <span className="font-body text-xs tracking-[0.25em] uppercase text-gold">
-                  Independent Division Show
-                </span>
-              </div>
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+            <div className="lg:col-span-8">
+              {/* Overline */}
+              <p className="label-overline text-ink-light mb-5">Independent Division Show</p>
 
-              <h1 className="font-display text-4xl md:text-5xl lg:text-6xl font-bold text-foreground leading-tight mb-6">
+              {/* Division name */}
+              <h1
+                className="font-display font-bold text-white leading-tight mb-6"
+                style={{ fontSize: "clamp(2.5rem, 5vw, 4.5rem)" }}
+              >
                 {division.name}
               </h1>
 
-              <p className="font-body text-base md:text-lg text-muted-foreground leading-relaxed mb-8 max-w-xl">
+              <p className="font-body text-base text-white/60 leading-relaxed max-w-2xl mb-10">
                 {division.longDescription}
               </p>
 
               {/* Subscribe buttons */}
               <div className="flex flex-wrap gap-3">
-                {division.spotifyUrl && (
+                {division.spotifyUrl ? (
                   <a
                     href={division.spotifyUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 border border-border bg-surface hover:border-green-500/50 hover:text-green-400 px-5 py-2.5 font-body text-sm font-semibold text-foreground transition-all"
+                    className="inline-flex items-center gap-2 border border-white/20 hover:border-ink px-5 py-2.5 font-body text-sm text-white hover:text-ink transition-all"
                   >
-                    <span>🎵</span> Spotify
+                    Spotify
                   </a>
-                )}
-                {division.appleUrl && (
+                ) : null}
+                {division.appleUrl ? (
                   <a
                     href={division.appleUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 border border-border bg-surface hover:border-purple-500/50 hover:text-purple-400 px-5 py-2.5 font-body text-sm font-semibold text-foreground transition-all"
+                    className="inline-flex items-center gap-2 border border-white/20 hover:border-ink px-5 py-2.5 font-body text-sm text-white hover:text-ink transition-all"
                   >
-                    <span>🎙</span> Apple Podcasts
+                    Apple Podcasts
                   </a>
-                )}
-                {division.youtubeUrl && (
+                ) : null}
+                {division.youtubeUrl ? (
                   <a
                     href={division.youtubeUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 border border-border bg-surface hover:border-red-500/50 hover:text-red-400 px-5 py-2.5 font-body text-sm font-semibold text-foreground transition-all"
+                    className="inline-flex items-center gap-2 border border-white/20 hover:border-ink px-5 py-2.5 font-body text-sm text-white hover:text-ink transition-all"
                   >
-                    <span>▶</span> YouTube
+                    YouTube
+                  </a>
+                ) : null}
+                {!division.spotifyUrl && !division.appleUrl && !division.youtubeUrl && (
+                  <span className="inline-flex items-center gap-2 border border-white/10 px-5 py-2.5 font-body text-sm text-white/40">
+                    <Rss className="w-3.5 h-3.5" />
+                    Feed not yet connected —{" "}
+                    <Link to="/admin" className="text-ink-light hover:text-white underline">
+                      Add in Admin
+                    </Link>
+                  </span>
+                )}
+              </div>
+            </div>
+
+            {/* Division info panel */}
+            <div className="lg:col-span-4">
+              <div className="border border-white/10 p-6">
+                <p className="label-overline text-white/30 mb-5">Division Info</p>
+                <div className="space-y-0">
+                  {[
+                    { label: "Network", value: "Vision Podcast Network" },
+                    { label: "Platform", value: "VIGS" },
+                    { label: "Episodes", value: `${episodes.length} published` },
+                    { label: "Status", value: "Active" },
+                  ].map((item) => (
+                    <div
+                      key={item.label}
+                      className="flex justify-between items-center py-3 border-b border-white/10 last:border-0"
+                    >
+                      <span className="font-body text-sm text-white/40">{item.label}</span>
+                      <span className={`font-body text-sm font-medium ${item.label === "Platform" ? "text-ink-light" : "text-white"}`}>
+                        {item.value}
+                      </span>
+                    </div>
+                  ))}
+                </div>
+                {division.rssUrl && (
+                  <a
+                    href={division.rssUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="mt-5 flex items-center gap-2 font-body text-xs text-white/30 hover:text-white/60 transition-colors"
+                  >
+                    <Rss className="w-3 h-3" />
+                    RSS Feed
+                    <ExternalLink className="w-3 h-3" />
                   </a>
                 )}
-                {!division.spotifyUrl && !division.appleUrl && !division.youtubeUrl && (
-                  <span className="inline-flex items-center gap-2 border border-border/50 px-5 py-2.5 font-body text-sm text-muted-foreground">
-                    <Rss className="w-4 h-4" />
-                    Feed not connected — <Link to="/admin" className="text-gold hover:text-gold-light underline">Add feed</Link>
-                  </span>
-                )}
               </div>
-            </div>
-
-            {/* Info panel */}
-            <div className="bg-surface border border-border p-8">
-              <h3 className="font-body text-xs tracking-[0.25em] uppercase text-muted-foreground mb-6">
-                Division Info
-              </h3>
-              <div className="space-y-4">
-                <div className="flex justify-between items-center py-3 border-b border-border">
-                  <span className="font-body text-sm text-muted-foreground">Network</span>
-                  <span className="font-body text-sm text-foreground font-medium">Vision Podcast Network</span>
-                </div>
-                <div className="flex justify-between items-center py-3 border-b border-border">
-                  <span className="font-body text-sm text-muted-foreground">Platform</span>
-                  <span className="font-body text-sm text-gold font-medium">VIGS</span>
-                </div>
-                <div className="flex justify-between items-center py-3 border-b border-border">
-                  <span className="font-body text-sm text-muted-foreground">Episodes</span>
-                  <span className="font-body text-sm text-foreground font-medium">{episodes.length} published</span>
-                </div>
-                <div className="flex justify-between items-center py-3">
-                  <span className="font-body text-sm text-muted-foreground">Status</span>
-                  <span className="font-body text-xs tracking-widest uppercase text-green-400 border border-green-500/30 px-2 py-0.5">
-                    Active
-                  </span>
-                </div>
-              </div>
-
-              {division.rssUrl && (
-                <a
-                  href={division.rssUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="mt-6 flex items-center gap-2 font-body text-xs text-muted-foreground hover:text-gold transition-colors"
-                >
-                  <Rss className="w-3 h-3" />
-                  RSS Feed
-                  <ExternalLink className="w-3 h-3" />
-                </a>
-              )}
             </div>
           </div>
         </div>
       </section>
 
-      {/* ─── EPISODES ──────────────────────────────────────────── */}
+      {/* ─── EPISODE LIBRARY ────────────────────────────────────── */}
       <section className="py-16 bg-background">
         <div className="container mx-auto px-6">
-          <div className="flex items-center gap-4 mb-8">
-            <div className="h-px w-8 bg-gold/60" />
-            <h2 className="font-display text-2xl font-bold text-foreground">
-              Episodes
-            </h2>
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12">
+            {/* Main content */}
+            <div className="lg:col-span-8">
+              <div className="border-t-2 border-foreground pt-6 mb-10">
+                <h2 className="font-display text-2xl font-bold text-foreground">
+                  Episode Library
+                </h2>
+              </div>
+
+              {episodes.length > 0 ? (
+                <div>
+                  {episodes.map((ep) => (
+                    <EpisodeRow key={ep.id} episode={ep} showDivisionTag={false} />
+                  ))}
+                </div>
+              ) : (
+                <div className="border border-dashed border-border p-16 text-center">
+                  <Rss className="w-8 h-8 text-muted-foreground/20 mx-auto mb-4" />
+                  <h3 className="font-display text-xl text-foreground mb-2">No Episodes Published</h3>
+                  <p className="font-body text-sm text-muted-foreground mb-6 max-w-sm mx-auto">
+                    Connect an RSS feed, Spotify feed, or YouTube playlist to auto-sync episodes for this division.
+                  </p>
+                  <Link
+                    to="/admin"
+                    className="inline-flex items-center gap-2 bg-foreground text-background px-6 py-3 font-body text-[11px] tracking-[0.12em] uppercase font-semibold hover:bg-charcoal-mid transition-colors"
+                  >
+                    Connect Feed
+                  </Link>
+                </div>
+              )}
+            </div>
+
+            {/* Sidebar */}
+            <div className="lg:col-span-4 space-y-8">
+              {/* About this show */}
+              <div className="bg-surface border border-border p-6">
+                <p className="label-overline text-muted-foreground mb-4">About This Show</p>
+                <p className="font-body text-sm text-muted-foreground leading-relaxed">
+                  {division.description}
+                </p>
+              </div>
+
+              {/* Other divisions */}
+              <div className="bg-surface border border-border p-6">
+                <p className="label-overline text-muted-foreground mb-5">Other Divisions</p>
+                <ul className="space-y-1">
+                  {otherDivisions.map((d) => (
+                    <li key={d.id}>
+                      <Link
+                        to={`/divisions/${d.slug}`}
+                        className="flex items-center justify-between font-body text-sm text-foreground hover:text-ink transition-colors py-2 border-b border-border last:border-0 group"
+                      >
+                        {d.shortName}
+                        <ArrowRight className="w-3 h-3 opacity-0 group-hover:opacity-100 transition-opacity" />
+                      </Link>
+                    </li>
+                  ))}
+                  <li className="pt-2">
+                    <Link
+                      to="/#divisions"
+                      className="label-overline text-ink hover:text-ink-light transition-colors flex items-center gap-2"
+                    >
+                      View All 12 Divisions
+                      <ArrowRight className="w-3 h-3" />
+                    </Link>
+                  </li>
+                </ul>
+              </div>
+            </div>
           </div>
-
-          {episodes.length > 0 ? (
-            <div className="space-y-px">
-              {episodes.map((ep) => (
-                <EpisodeRow key={ep.id} episode={ep} showDivisionTag={false} />
-              ))}
-            </div>
-          ) : (
-            <div className="bg-surface border border-border border-dashed p-16 text-center">
-              <Rss className="w-10 h-10 text-muted-foreground/30 mx-auto mb-4" />
-              <h3 className="font-display text-xl text-foreground mb-2">No Episodes Yet</h3>
-              <p className="font-body text-sm text-muted-foreground mb-6">
-                Connect an RSS feed, Spotify feed, or YouTube playlist in the admin panel to auto-sync episodes.
-              </p>
-              <Link
-                to="/admin"
-                className="inline-flex items-center gap-2 gradient-gold px-6 py-3 font-body text-xs tracking-widest uppercase font-semibold text-primary-foreground"
-              >
-                Connect Feed
-                <Rss className="w-3 h-3" />
-              </Link>
-            </div>
-          )}
-        </div>
-      </section>
-
-      {/* ─── OTHER DIVISIONS ───────────────────────────────────── */}
-      <section className="py-12 bg-navy border-t border-border">
-        <div className="container mx-auto px-6 text-center">
-          <p className="font-body text-sm text-muted-foreground mb-6">
-            Explore more division shows in the network
-          </p>
-          <Link
-            to="/#divisions"
-            className="inline-flex items-center gap-2 border border-gold/40 hover:border-gold text-gold hover:text-gold-light px-6 py-3 font-body text-xs tracking-widest uppercase transition-all"
-          >
-            <ArrowLeft className="w-3 h-3" />
-            All Divisions
-          </Link>
         </div>
       </section>
 

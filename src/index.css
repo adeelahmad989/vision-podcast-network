@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,600&family=Inter:wght@300;400;500;600;700&display=swap');
 
 @tailwind base;
 @tailwind components;
@@ -6,71 +6,78 @@
 
 @layer base {
   :root {
-    /* Core Brand */
-    --background: 220 20% 7%;
-    --foreground: 0 0% 96%;
+    /* ── Enterprise Light Base ── */
+    --background: 0 0% 99%;
+    --foreground: 220 15% 10%;
 
-    --card: 220 18% 10%;
-    --card-foreground: 0 0% 96%;
+    --card: 0 0% 100%;
+    --card-foreground: 220 15% 10%;
 
-    --popover: 220 18% 10%;
-    --popover-foreground: 0 0% 96%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 220 15% 10%;
 
-    /* Gold accent */
-    --primary: 40 58% 50%;
-    --primary-foreground: 220 20% 7%;
+    /* Charcoal primary */
+    --primary: 220 15% 15%;
+    --primary-foreground: 0 0% 99%;
 
-    --secondary: 220 15% 15%;
-    --secondary-foreground: 0 0% 90%;
+    --secondary: 220 8% 94%;
+    --secondary-foreground: 220 15% 20%;
 
-    --muted: 220 15% 14%;
-    --muted-foreground: 220 10% 55%;
+    --muted: 220 8% 96%;
+    --muted-foreground: 220 8% 48%;
 
-    --accent: 40 58% 50%;
-    --accent-foreground: 220 20% 7%;
+    /* Steel blue accent — infrastructure authority */
+    --accent: 210 45% 38%;
+    --accent-foreground: 0 0% 100%;
 
     --destructive: 0 70% 50%;
-    --destructive-foreground: 0 0% 96%;
+    --destructive-foreground: 0 0% 99%;
 
-    --border: 220 15% 18%;
-    --input: 220 15% 15%;
-    --ring: 40 58% 50%;
+    --border: 220 8% 88%;
+    --input: 220 8% 94%;
+    --ring: 210 45% 38%;
 
-    --radius: 0.25rem;
+    --radius: 0.125rem;
 
-    /* Custom tokens */
-    --surface: 220 18% 12%;
-    --surface-hover: 220 18% 15%;
-    --gold: 40 58% 50%;
-    --gold-light: 40 65% 65%;
-    --gold-dim: 40 40% 35%;
-    --navy: 220 40% 12%;
-    --navy-deep: 220 35% 8%;
-    --divider: 220 15% 20%;
+    /* ── Brand Tokens ── */
+    --surface: 220 8% 97%;
+    --surface-hover: 220 8% 93%;
+    --charcoal: 220 15% 15%;
+    --charcoal-mid: 220 10% 30%;
+    --steel: 210 15% 50%;
+    --steel-light: 210 12% 70%;
+    --concrete: 220 5% 88%;
+    --rule: 220 8% 85%;
+
+    /* Infrastructure accent — muted steel blue */
+    --ink: 210 45% 38%;
+    --ink-light: 210 40% 52%;
+    --ink-pale: 210 35% 94%;
 
     /* Typography */
     --font-display: 'Playfair Display', Georgia, serif;
     --font-body: 'Inter', -apple-system, sans-serif;
 
     /* Gradients */
-    --gradient-hero: linear-gradient(180deg, hsl(220 35% 5% / 0.85) 0%, hsl(220 35% 5% / 0.95) 100%);
-    --gradient-card: linear-gradient(135deg, hsl(220 18% 12%) 0%, hsl(220 20% 9%) 100%);
-    --gradient-gold: linear-gradient(135deg, hsl(40 65% 55%) 0%, hsl(35 60% 42%) 100%);
-    --gradient-divider: linear-gradient(90deg, transparent 0%, hsl(40 58% 50% / 0.4) 50%, transparent 100%);
+    --gradient-hero: linear-gradient(180deg, hsl(220 20% 8% / 0.88) 0%, hsl(220 20% 5% / 0.96) 100%);
+    --gradient-card: linear-gradient(180deg, hsl(0 0% 100%) 0%, hsl(220 8% 97%) 100%);
+    --gradient-rule: linear-gradient(90deg, transparent 0%, hsl(210 45% 38% / 0.4) 50%, transparent 100%);
 
-    /* Shadows */
-    --shadow-card: 0 4px 24px hsl(220 35% 4% / 0.5);
-    --shadow-gold: 0 0 24px hsl(40 58% 50% / 0.25);
+    /* Shadows — refined, not dramatic */
+    --shadow-sm: 0 1px 3px hsl(220 15% 10% / 0.06), 0 1px 2px hsl(220 15% 10% / 0.04);
+    --shadow-md: 0 4px 12px hsl(220 15% 10% / 0.08), 0 2px 4px hsl(220 15% 10% / 0.05);
+    --shadow-lg: 0 12px 32px hsl(220 15% 10% / 0.1), 0 4px 8px hsl(220 15% 10% / 0.06);
+    --shadow-card: 0 2px 8px hsl(220 15% 10% / 0.06);
 
     /* Sidebar */
-    --sidebar-background: 220 20% 9%;
+    --sidebar-background: 220 15% 12%;
     --sidebar-foreground: 0 0% 90%;
-    --sidebar-primary: 40 58% 50%;
-    --sidebar-primary-foreground: 220 20% 7%;
-    --sidebar-accent: 220 15% 15%;
-    --sidebar-accent-foreground: 0 0% 90%;
-    --sidebar-border: 220 15% 18%;
-    --sidebar-ring: 40 58% 50%;
+    --sidebar-primary: 210 45% 50%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 220 12% 18%;
+    --sidebar-accent-foreground: 0 0% 85%;
+    --sidebar-border: 220 12% 20%;
+    --sidebar-ring: 210 45% 50%;
   }
 }
 
@@ -79,18 +86,28 @@
     @apply border-border;
   }
 
+  html {
+    scroll-behavior: smooth;
+    font-size: 16px;
+  }
+
   body {
     @apply bg-background text-foreground;
     font-family: var(--font-body);
     -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    line-height: 1.6;
   }
 
   h1, h2, h3, h4, h5, h6 {
     font-family: var(--font-display);
+    line-height: 1.15;
+    letter-spacing: -0.01em;
   }
 }
 
 @layer utilities {
+  /* Typography */
   .font-display {
     font-family: var(--font-display);
   }
@@ -99,66 +116,87 @@
     font-family: var(--font-body);
   }
 
-  .text-gold {
-    color: hsl(var(--gold));
+  /* Color tokens */
+  .text-ink {
+    color: hsl(var(--ink));
   }
 
-  .text-gold-light {
-    color: hsl(var(--gold-light));
+  .text-ink-light {
+    color: hsl(var(--ink-light));
+  }
+
+  .text-charcoal {
+    color: hsl(var(--charcoal));
+  }
+
+  .text-steel {
+    color: hsl(var(--steel));
   }
 
   .bg-surface {
     background-color: hsl(var(--surface));
   }
 
-  .bg-navy {
-    background-color: hsl(var(--navy));
+  .bg-surface-hover {
+    background-color: hsl(var(--surface-hover));
   }
 
-  .bg-navy-deep {
-    background-color: hsl(var(--navy-deep));
+  .bg-ink {
+    background-color: hsl(var(--ink));
   }
 
-  .border-gold {
-    border-color: hsl(var(--gold));
+  .bg-ink-pale {
+    background-color: hsl(var(--ink-pale));
   }
 
-  .border-divider {
-    border-color: hsl(var(--divider));
+  .bg-charcoal {
+    background-color: hsl(var(--charcoal));
   }
 
-  .gradient-gold {
-    background: var(--gradient-gold);
+  .border-ink {
+    border-color: hsl(var(--ink));
   }
 
-  .shadow-gold {
-    box-shadow: var(--shadow-gold);
+  .border-rule {
+    border-color: hsl(var(--rule));
+  }
+
+  /* Gradient utilities */
+  .gradient-rule {
+    background: var(--gradient-rule);
+    height: 1px;
+    width: 100%;
   }
 
   .shadow-card {
     box-shadow: var(--shadow-card);
   }
 
-  .divider-gold {
-    background: var(--gradient-divider);
-    height: 1px;
-    width: 100%;
+  .shadow-md-custom {
+    box-shadow: var(--shadow-md);
   }
 
-  /* Scroll behavior */
-  html {
-    scroll-behavior: smooth;
+  /* Enterprise label */
+  .label-overline {
+    font-family: var(--font-body);
+    font-size: 0.6875rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    font-weight: 600;
   }
 
-  /* Custom scrollbar */
+  /* Scrollbar */
   ::-webkit-scrollbar {
-    width: 6px;
+    width: 5px;
   }
   ::-webkit-scrollbar-track {
-    background: hsl(var(--background));
+    background: hsl(var(--surface));
   }
   ::-webkit-scrollbar-thumb {
-    background: hsl(var(--gold-dim));
-    border-radius: 3px;
+    background: hsl(var(--concrete));
+    border-radius: 2px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: hsl(var(--steel-light));
   }
 }
