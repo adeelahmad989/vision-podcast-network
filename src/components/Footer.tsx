@@ -6,9 +6,9 @@ const Footer = () => {
   return (
     <footer className="bg-navy-deep border-t border-border">
       <div className="container mx-auto px-6 py-16">
-        <div className="grid grid-cols-1 md:grid-cols-4 gap-12">
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-8 md:gap-12">
           {/* Brand */}
-          <div className="md:col-span-1">
+          <div className="col-span-2 md:col-span-1">
             <div className="flex items-center gap-3 mb-4">
               <div className="w-8 h-8 gradient-gold flex items-center justify-center">
                 <Mic2 className="w-4 h-4 text-primary-foreground" />
