@@ -1,5 +1,7 @@
 import { useEffect, useRef, useState } from "react";
-import { Play, Pause, X, Volume2, VolumeX, SkipBack, SkipForward, ListMusic, Trash2, ChevronUp, GripVertical } from "lucide-react";
+import { Play, Pause, X, Volume2, VolumeX, SkipBack, SkipForward, ListMusic, Trash2, ChevronUp } from "lucide-react";
+
+const SPEEDS = [0.75, 1, 1.25, 1.5, 2];
 import { useAudio } from "@/context/AudioContext";
 
 function formatTime(s: number) {
@@ -20,6 +22,13 @@ const AudioPlayer = () => {
 
   const prevEpisodeId = useRef<string | null>(null);
   const [showQueue, setShowQueue] = useState(false);
+  const [speed, setSpeed] = useState(1);
+
+  // Sync playback speed
+  useEffect(() => {
+    const audio = audioRef.current;
+    if (audio) audio.playbackRate = speed;
+  }, [speed, audioRef]);
 
   // When episode changes, update audio src and autoplay
   useEffect(() => {
@@ -241,6 +250,20 @@ const AudioPlayer = () => {
                 aria-label="Volume"
               />
             </div>
+
+            {/* Speed control */}
+            <button
+              onClick={() => {
+                const idx = SPEEDS.indexOf(speed);
+                const next = SPEEDS[(idx + 1) % SPEEDS.length];
+                setSpeed(next);
+              }}
+              className="hidden sm:flex items-center justify-center h-7 px-2 border border-border hover:border-gold/40 text-muted-foreground hover:text-gold transition-colors shrink-0 font-body text-xs tabular-nums font-semibold"
+              aria-label="Change playback speed"
+              title="Playback speed"
+            >
+              {speed === 1 ? "1x" : `${speed}x`}
+            </button>
 
             {/* Queue toggle */}
             <button
