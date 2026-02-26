@@ -145,6 +145,11 @@
     width: 100%;
   }
 
+  /* Hide Lovable badge */
+  #lovable-badge {
+    display: none !important;
+  }
+
   /* Scroll behavior */
   html {
     scroll-behavior: smooth;
