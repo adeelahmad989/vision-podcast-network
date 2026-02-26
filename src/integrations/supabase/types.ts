@@ -44,6 +44,51 @@ export type Database = {
         }
         Relationships: []
       }
+      episodes: {
+        Row: {
+          audio_url: string | null
+          created_at: string
+          division_slug: string
+          duration: string | null
+          excerpt: string | null
+          guid: string
+          id: string
+          link_url: string | null
+          publish_date: string | null
+          thumbnail: string | null
+          title: string
+          updated_at: string
+        }
+        Insert: {
+          audio_url?: string | null
+          created_at?: string
+          division_slug: string
+          duration?: string | null
+          excerpt?: string | null
+          guid: string
+          id?: string
+          link_url?: string | null
+          publish_date?: string | null
+          thumbnail?: string | null
+          title: string
+          updated_at?: string
+        }
+        Update: {
+          audio_url?: string | null
+          created_at?: string
+          division_slug?: string
+          duration?: string | null
+          excerpt?: string | null
+          guid?: string
+          id?: string
+          link_url?: string | null
+          publish_date?: string | null
+          thumbnail?: string | null
+          title?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
     }
     Views: {
       [_ in never]: never
