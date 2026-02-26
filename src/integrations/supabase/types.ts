@@ -14,7 +14,36 @@ export type Database = {
   }
   public: {
     Tables: {
-      [_ in never]: never
+      division_feed_configs: {
+        Row: {
+          apple_url: string | null
+          id: string
+          rss_url: string | null
+          slug: string
+          spotify_url: string | null
+          updated_at: string
+          youtube_url: string | null
+        }
+        Insert: {
+          apple_url?: string | null
+          id?: string
+          rss_url?: string | null
+          slug: string
+          spotify_url?: string | null
+          updated_at?: string
+          youtube_url?: string | null
+        }
+        Update: {
+          apple_url?: string | null
+          id?: string
+          rss_url?: string | null
+          slug?: string
+          spotify_url?: string | null
+          updated_at?: string
+          youtube_url?: string | null
+        }
+        Relationships: []
+      }
     }
     Views: {
       [_ in never]: never

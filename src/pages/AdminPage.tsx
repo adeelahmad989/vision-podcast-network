@@ -1,9 +1,10 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
-import { ArrowLeft, Settings, Rss, Youtube, Music2, Save, CheckCircle, AlertCircle } from "lucide-react";
+import { ArrowLeft, Settings, Rss, Youtube, Music2, Save, CheckCircle, AlertCircle, Loader2 } from "lucide-react";
 import { divisions } from "@/data/divisions";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
+import { supabase } from "@/integrations/supabase/client";
 
 interface FeedConfig {
   rssUrl: string;
@@ -12,17 +13,47 @@ interface FeedConfig {
   youtubeUrl: string;
 }
 
-const AdminPage = () => {
-  const [feedConfigs, setFeedConfigs] = useState<Record<string, FeedConfig>>(
-    Object.fromEntries(
-      divisions.map((d) => [
-        d.slug,
-        { rssUrl: d.rssUrl ?? "", spotifyUrl: d.spotifyUrl ?? "", appleUrl: d.appleUrl ?? "", youtubeUrl: d.youtubeUrl ?? "" },
-      ])
-    )
+const defaultConfigs = (): Record<string, FeedConfig> =>
+  Object.fromEntries(
+    divisions.map((d) => [
+      d.slug,
+      { rssUrl: d.rssUrl ?? "", spotifyUrl: d.spotifyUrl ?? "", appleUrl: d.appleUrl ?? "", youtubeUrl: d.youtubeUrl ?? "" },
+    ])
   );
+
+const AdminPage = () => {
+  const [feedConfigs, setFeedConfigs] = useState<Record<string, FeedConfig>>(defaultConfigs());
   const [savedSlugs, setSavedSlugs] = useState<Set<string>>(new Set());
+  const [savingSlug, setSavingSlug] = useState<string | null>(null);
   const [activeDivision, setActiveDivision] = useState(divisions[0].slug);
+  const [loading, setLoading] = useState(true);
+
+  // Load persisted configs from the database on mount
+  useEffect(() => {
+    const fetchConfigs = async () => {
+      const { data, error } = await supabase
+        .from("division_feed_configs")
+        .select("slug, rss_url, spotify_url, apple_url, youtube_url");
+      if (!error && data) {
+        setFeedConfigs((prev) => {
+          const next = { ...prev };
+          data.forEach((row) => {
+            if (next[row.slug]) {
+              next[row.slug] = {
+                rssUrl: row.rss_url ?? "",
+                spotifyUrl: row.spotify_url ?? "",
+                appleUrl: row.apple_url ?? "",
+                youtubeUrl: row.youtube_url ?? "",
+              };
+            }
+          });
+          return next;
+        });
+      }
+      setLoading(false);
+    };
+    fetchConfigs();
+  }, []);
 
   const handleChange = (slug: string, field: keyof FeedConfig, value: string) => {
     setFeedConfigs((prev) => ({
@@ -36,10 +67,23 @@ const AdminPage = () => {
     });
   };
 
-  const handleSave = (slug: string) => {
-    // In production, this would call an API or Supabase
-    console.log("Saving feed config for", slug, feedConfigs[slug]);
-    setSavedSlugs((prev) => new Set(prev).add(slug));
+  const handleSave = async (slug: string) => {
+    setSavingSlug(slug);
+    const cfg = feedConfigs[slug];
+    const { error } = await supabase
+      .from("division_feed_configs")
+      .upsert(
+        {
+          slug,
+          rss_url: cfg.rssUrl,
+          spotify_url: cfg.spotifyUrl,
+          apple_url: cfg.appleUrl,
+          youtube_url: cfg.youtubeUrl,
+        },
+        { onConflict: "slug" }
+      );
+    setSavingSlug(null);
+    if (!error) setSavedSlugs((prev) => new Set(prev).add(slug));
   };
 
   const active = divisions.find((d) => d.slug === activeDivision)!;
@@ -49,6 +93,14 @@ const AdminPage = () => {
     const c = feedConfigs[slug];
     return c.rssUrl || c.spotifyUrl || c.appleUrl || c.youtubeUrl;
   };
+
+  if (loading) {
+    return (
+      <div className="min-h-screen bg-background flex items-center justify-center">
+        <Loader2 className="w-8 h-8 animate-spin text-gold" />
+      </div>
+    );
+  }
 
   return (
     <div className="min-h-screen bg-background">
@@ -199,16 +251,20 @@ const AdminPage = () => {
                 {/* Save */}
                 <button
                   onClick={() => handleSave(activeDivision)}
-                  className="gradient-gold w-full py-3.5 font-body text-sm tracking-widest uppercase font-semibold text-primary-foreground hover:opacity-90 transition-opacity flex items-center justify-center gap-2"
+                  disabled={savingSlug === activeDivision}
+                  className="gradient-gold w-full py-3.5 font-body text-sm tracking-widest uppercase font-semibold text-primary-foreground hover:opacity-90 transition-opacity flex items-center justify-center gap-2 disabled:opacity-60"
                 >
-                  <Save className="w-4 h-4" />
-                  Save Feed Configuration
+                  {savingSlug === activeDivision ? (
+                    <Loader2 className="w-4 h-4 animate-spin" />
+                  ) : (
+                    <Save className="w-4 h-4" />
+                  )}
+                  {savingSlug === activeDivision ? "Saving…" : "Save Feed Configuration"}
                 </button>
 
-                {/* Connect Lovable Cloud */}
                 <div className="bg-background/50 border border-gold/20 p-4">
                   <p className="font-body text-xs text-muted-foreground leading-relaxed">
-                    <span className="text-gold font-semibold">Connect Lovable Cloud</span> to persist feed configurations, auto-sync episodes via RSS, and enable real-time updates across all division pages.
+                    <span className="text-gold font-semibold">Lovable Cloud connected.</span> Feed configurations are persisted to the database and will survive page refreshes.
                   </p>
                 </div>
               </div>
