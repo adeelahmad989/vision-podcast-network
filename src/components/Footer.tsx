@@ -1,43 +1,44 @@
 import { Link } from "react-router-dom";
+import { Mic2 } from "lucide-react";
 import { divisions } from "@/data/divisions";
 
 const Footer = () => {
   return (
-    <footer style={{ backgroundColor: "#111111", color: "#CCCCCC", paddingTop: "60px", paddingBottom: "60px" }}>
-      <div className="container mx-auto">
-        <div className="grid grid-cols-1 md:grid-cols-12 gap-10 mb-12">
-
+    <footer className="bg-navy-deep border-t border-border">
+      <div className="container mx-auto px-6 py-16">
+        <div className="grid grid-cols-1 md:grid-cols-4 gap-12">
           {/* Brand */}
-          <div className="md:col-span-4">
-            <h3
-              className="font-display text-white mb-3"
-              style={{ fontSize: "18px", fontWeight: 600, letterSpacing: "-0.01em" }}
-            >
-              Vision Podcast Network
-            </h3>
-            <p
-              className="font-body mb-4"
-              style={{ fontSize: "14px", lineHeight: "1.6", color: "#888888", maxWidth: "300px" }}
-            >
-              Industry conversations across 12 independent infrastructure divisions. A professional media platform by Vision Infrastructure Group Services.
+          <div className="md:col-span-1">
+            <div className="flex items-center gap-3 mb-4">
+              <div className="w-8 h-8 gradient-gold flex items-center justify-center">
+                <Mic2 className="w-4 h-4 text-primary-foreground" />
+              </div>
+              <div>
+                <div className="font-display font-bold text-sm tracking-widest text-foreground uppercase leading-none">
+                  Vision Podcast
+                </div>
+                <div className="font-body text-[10px] tracking-[0.2em] text-gold uppercase leading-none mt-0.5">
+                  Network
+                </div>
+              </div>
+            </div>
+            <p className="font-body text-sm text-muted-foreground leading-relaxed mt-4">
+              Industry conversations across our Infrastructure Divisions.
             </p>
-            <p className="text-label" style={{ color: "#555555", fontSize: "11px" }}>
+            <p className="font-body text-xs text-gold mt-3 tracking-widest uppercase">
               Powered by VIGS
             </p>
           </div>
 
-          {/* Divisions I */}
-          <div className="md:col-span-2">
-            <h4 className="text-label text-white mb-5" style={{ color: "#666666" }}>Divisions</h4>
-            <ul className="space-y-3">
+          {/* Divisions col 1 */}
+          <div>
+            <h4 className="font-body text-xs tracking-widest uppercase text-muted-foreground mb-4">Divisions I</h4>
+            <ul className="space-y-2">
               {divisions.slice(0, 6).map((d) => (
                 <li key={d.id}>
                   <Link
                     to={`/divisions/${d.slug}`}
-                    className="font-body transition-colors"
-                    style={{ fontSize: "14px", color: "#CCCCCC" }}
-                    onMouseEnter={e => (e.currentTarget.style.color = "#FFFFFF")}
-                    onMouseLeave={e => (e.currentTarget.style.color = "#CCCCCC")}
+                    className="font-body text-sm text-foreground/70 hover:text-gold transition-colors"
                   >
                     {d.shortName}
                   </Link>
@@ -46,18 +47,15 @@ const Footer = () => {
             </ul>
           </div>
 
-          {/* Divisions II */}
-          <div className="md:col-span-2">
-            <h4 className="text-label mb-5" style={{ color: "#666666" }}>&nbsp;</h4>
-            <ul className="space-y-3">
+          {/* Divisions col 2 */}
+          <div>
+            <h4 className="font-body text-xs tracking-widest uppercase text-muted-foreground mb-4">Divisions II</h4>
+            <ul className="space-y-2">
               {divisions.slice(6, 12).map((d) => (
                 <li key={d.id}>
                   <Link
                     to={`/divisions/${d.slug}`}
-                    className="font-body transition-colors"
-                    style={{ fontSize: "14px", color: "#CCCCCC" }}
-                    onMouseEnter={e => (e.currentTarget.style.color = "#FFFFFF")}
-                    onMouseLeave={e => (e.currentTarget.style.color = "#CCCCCC")}
+                    className="font-body text-sm text-foreground/70 hover:text-gold transition-colors"
                   >
                     {d.shortName}
                   </Link>
@@ -66,58 +64,34 @@ const Footer = () => {
             </ul>
           </div>
 
-          {/* Listen */}
-          <div className="md:col-span-2">
-            <h4 className="text-label mb-5" style={{ color: "#666666" }}>Listen On</h4>
-            <ul className="space-y-3">
+          {/* Network */}
+          <div>
+            <h4 className="font-body text-xs tracking-widest uppercase text-muted-foreground mb-4">Network</h4>
+            <ul className="space-y-2">
               {["Spotify", "Apple Podcasts", "YouTube"].map((p) => (
                 <li key={p}>
-                  <a
-                    href="#"
-                    className="font-body transition-colors"
-                    style={{ fontSize: "14px", color: "#CCCCCC" }}
-                    onMouseEnter={e => (e.currentTarget.style.color = "#FFFFFF")}
-                    onMouseLeave={e => (e.currentTarget.style.color = "#CCCCCC")}
-                  >
+                  <a href="#" className="font-body text-sm text-foreground/70 hover:text-gold transition-colors">
                     {p}
                   </a>
                 </li>
               ))}
-            </ul>
-          </div>
-
-          {/* Platform */}
-          <div className="md:col-span-2">
-            <h4 className="text-label mb-5" style={{ color: "#666666" }}>Platform</h4>
-            <ul className="space-y-3">
-              {[
-                { label: "About the Network", href: "/#about" },
-                { label: "About VIGS",         href: "#" },
-                { label: "Admin Portal",        href: "/admin" },
-              ].map((item) => (
-                <li key={item.label}>
-                  <Link
-                    to={item.href}
-                    className="font-body transition-colors"
-                    style={{ fontSize: "14px", color: "#CCCCCC" }}
-                    onMouseEnter={e => (e.currentTarget.style.color = "#FFFFFF")}
-                    onMouseLeave={e => (e.currentTarget.style.color = "#CCCCCC")}
-                  >
-                    {item.label}
-                  </Link>
-                </li>
-              ))}
+              <li>
+                <Link to="/admin" className="font-body text-sm text-foreground/70 hover:text-gold transition-colors">
+                  Admin Portal
+                </Link>
+              </li>
             </ul>
           </div>
         </div>
 
-        {/* Bottom rule */}
-        <div style={{ borderTop: "1px solid #2a2a2a", paddingTop: "24px" }} className="flex flex-col md:flex-row items-start md:items-center justify-between gap-3">
-          <p className="font-body" style={{ fontSize: "13px", color: "#555555" }}>
-            © {new Date().getFullYear()} Vision Infrastructure Group Services. All rights reserved.
+        <div className="divider-gold my-10" />
+
+        <div className="flex flex-col md:flex-row items-center justify-between gap-4">
+          <p className="font-body text-xs text-muted-foreground">
+            © 2025 Vision Infrastructure Group Services. All rights reserved.
           </p>
-          <p className="font-body" style={{ fontSize: "13px", color: "#555555" }}>
-            Vision Podcast Network — An independent media platform
+          <p className="font-body text-xs text-muted-foreground">
+            Vision Podcast Network — A VIGS Platform
           </p>
         </div>
       </div>

@@ -25,147 +25,118 @@ const AdminPage = () => {
   const [activeDivision, setActiveDivision] = useState(divisions[0].slug);
 
   const handleChange = (slug: string, field: keyof FeedConfig, value: string) => {
-    setFeedConfigs((prev) => ({ ...prev, [slug]: { ...prev[slug], [field]: value } }));
-    setSavedSlugs((prev) => { const n = new Set(prev); n.delete(slug); return n; });
+    setFeedConfigs((prev) => ({
+      ...prev,
+      [slug]: { ...prev[slug], [field]: value },
+    }));
+    setSavedSlugs((prev) => {
+      const next = new Set(prev);
+      next.delete(slug);
+      return next;
+    });
   };
 
   const handleSave = (slug: string) => {
+    // In production, this would call an API or Supabase
     console.log("Saving feed config for", slug, feedConfigs[slug]);
     setSavedSlugs((prev) => new Set(prev).add(slug));
   };
 
   const active = divisions.find((d) => d.slug === activeDivision)!;
   const config = feedConfigs[activeDivision];
+
   const hasFeeds = (slug: string) => {
     const c = feedConfigs[slug];
     return c.rssUrl || c.spotifyUrl || c.appleUrl || c.youtubeUrl;
-  };
-  const connectedCount = divisions.filter((d) => hasFeeds(d.slug)).length;
-
-  const inputStyle = {
-    width: "100%",
-    background: "#F5F7F8",
-    border: "1px solid hsl(var(--border))",
-    borderRadius: "4px",
-    padding: "12px 14px",
-    fontFamily: "var(--font-body)",
-    fontSize: "14px",
-    color: "hsl(var(--foreground))",
-    outline: "none",
-    transition: "border-color 0.15s ease",
   };
 
   return (
     <div className="min-h-screen bg-background">
       <Navbar />
 
-      <div style={{ paddingTop: "96px", paddingBottom: "80px" }}>
-        <div className="container mx-auto">
-
-          {/* Page header */}
-          <div style={{ borderTop: "2px solid #111111", paddingTop: "24px", marginBottom: "36px" }}>
-            <Link
-              to="/"
-              className="inline-flex items-center gap-2 font-body text-muted-foreground hover:text-foreground transition-colors mb-5"
-              style={{ fontSize: "13px", fontWeight: 500 }}
-            >
-              <ArrowLeft className="w-3.5 h-3.5" />
-              Network
-            </Link>
-            <div className="flex items-start justify-between gap-6 flex-wrap">
-              <div>
-                <p className="text-label text-ink mb-2">Platform Administration</p>
-                <h1
-                  className="font-display text-foreground"
-                  style={{ fontSize: "clamp(24px, 4vw, 36px)", fontWeight: 600, letterSpacing: "-0.02em" }}
-                >
-                  Feed Manager
-                </h1>
-                <p className="font-body text-muted-foreground mt-1" style={{ fontSize: "15px" }}>
-                  Connect RSS, Spotify, Apple Podcasts, and YouTube feeds for each division.
-                </p>
-              </div>
-              <div
-                className="hidden md:flex items-center gap-3"
-                style={{ border: "1px solid hsl(var(--border))", padding: "14px 18px", background: "hsl(var(--surface))", borderRadius: "4px" }}
+      <div className="pt-24 pb-16">
+        <div className="container mx-auto px-6">
+          {/* Header */}
+          <div className="flex items-center justify-between mb-10">
+            <div>
+              <Link
+                to="/"
+                className="inline-flex items-center gap-2 font-body text-xs tracking-widest uppercase text-muted-foreground hover:text-gold transition-colors mb-4"
               >
-                <Settings className="w-4 h-4 text-ink" />
-                <div>
-                  <div className="font-body text-foreground" style={{ fontSize: "13px", fontWeight: 600 }}>
-                    {connectedCount} / {divisions.length} Connected
-                  </div>
-                  <div className="font-body text-muted-foreground" style={{ fontSize: "12px" }}>Divisions with feeds</div>
-                </div>
-              </div>
+                <ArrowLeft className="w-3 h-3" />
+                Network
+              </Link>
+              <h1 className="font-display text-3xl md:text-4xl font-bold text-foreground">
+                Admin Portal
+              </h1>
+              <p className="font-body text-sm text-muted-foreground mt-2">
+                Manage division podcast feeds — RSS, Spotify, Apple Podcasts, YouTube
+              </p>
+            </div>
+            <div className="hidden md:flex items-center gap-2 bg-surface border border-border px-4 py-2">
+              <Settings className="w-4 h-4 text-gold" />
+              <span className="font-body text-xs text-muted-foreground">Feed Manager</span>
             </div>
           </div>
 
-          <div className="grid grid-cols-1 lg:grid-cols-4 gap-6">
-
-            {/* Division list */}
-            <div className="lg:col-span-1" style={{ border: "1px solid hsl(var(--border))", borderRadius: "4px", overflow: "hidden" }}>
-              <div style={{ padding: "12px 16px", borderBottom: "1px solid hsl(var(--border))", background: "hsl(var(--surface))" }}>
-                <p className="text-label text-muted-foreground">Divisions ({divisions.length})</p>
+          <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+            {/* ── Division list ── */}
+            <div className="bg-surface border border-border">
+              <div className="p-4 border-b border-border">
+                <h2 className="font-body text-xs tracking-widest uppercase text-muted-foreground">
+                  Divisions ({divisions.length})
+                </h2>
               </div>
-              <div>
+              <div className="divide-y divide-border">
                 {divisions.map((d) => (
                   <button
                     key={d.id}
                     onClick={() => setActiveDivision(d.slug)}
-                    className="w-full flex items-center justify-between text-left transition-colors"
-                    style={{
-                      padding: "12px 16px",
-                      borderBottom: "1px solid hsl(var(--border))",
-                      borderLeft: `3px solid ${activeDivision === d.slug ? "#1B365D" : "transparent"}`,
-                      background: activeDivision === d.slug ? "#EBF0F7" : "transparent",
-                      cursor: "pointer",
-                    }}
+                    className={`w-full flex items-center justify-between p-4 text-left transition-colors ${
+                      activeDivision === d.slug
+                        ? "bg-gold/10 border-l-2 border-l-gold"
+                        : "hover:bg-surface-hover border-l-2 border-l-transparent"
+                    }`}
                   >
-                    <span
-                      className="font-body"
-                      style={{ fontSize: "14px", fontWeight: activeDivision === d.slug ? 600 : 400, color: activeDivision === d.slug ? "#1B365D" : "hsl(var(--foreground))" }}
-                    >
+                    <span className={`font-body text-sm ${activeDivision === d.slug ? "text-gold font-semibold" : "text-foreground"}`}>
                       {d.shortName}
                     </span>
-                    {savedSlugs.has(d.slug) ? (
-                      <CheckCircle className="w-3.5 h-3.5 text-green-600" />
-                    ) : hasFeeds(d.slug) ? (
-                      <div className="w-2 h-2 rounded-full bg-green-500" />
-                    ) : (
-                      <AlertCircle className="w-3.5 h-3.5" style={{ color: "hsl(var(--border))" }} />
-                    )}
+                    <span>
+                      {savedSlugs.has(d.slug) ? (
+                        <CheckCircle className="w-3.5 h-3.5 text-green-400" />
+                      ) : hasFeeds(d.slug) ? (
+                        <div className="w-2 h-2 rounded-full bg-green-400/60" />
+                      ) : (
+                        <AlertCircle className="w-3.5 h-3.5 text-muted-foreground/30" />
+                      )}
+                    </span>
                   </button>
                 ))}
               </div>
             </div>
 
-            {/* Feed editor */}
-            <div
-              className="lg:col-span-3"
-              style={{ border: "1px solid hsl(var(--border))", borderRadius: "4px", overflow: "hidden" }}
-            >
-              <div
-                style={{ padding: "20px 24px", borderBottom: "1px solid hsl(var(--border))", background: "hsl(var(--surface))", display: "flex", alignItems: "center", justifyContent: "space-between" }}
-              >
+            {/* ── Feed editor ── */}
+            <div className="lg:col-span-2 bg-surface border border-border">
+              <div className="p-6 border-b border-border flex items-center justify-between">
                 <div>
-                  <h2 className="font-display text-foreground" style={{ fontSize: "20px", fontWeight: 600 }}>
+                  <h2 className="font-display text-xl font-semibold text-foreground">
                     {active.name}
                   </h2>
-                  <p className="font-body text-muted-foreground mt-0.5" style={{ fontSize: "13px" }}>{active.description}</p>
+                  <p className="font-body text-xs text-muted-foreground mt-1">{active.description}</p>
                 </div>
                 {savedSlugs.has(activeDivision) && (
-                  <div className="flex items-center gap-1.5 text-green-600 font-body" style={{ fontSize: "13px", fontWeight: 500 }}>
+                  <div className="flex items-center gap-1.5 text-green-400 font-body text-xs">
                     <CheckCircle className="w-4 h-4" />
                     Saved
                   </div>
                 )}
               </div>
 
-              <div style={{ padding: "24px" }} className="space-y-6">
+              <div className="p-6 space-y-6">
                 {/* RSS */}
                 <div>
-                  <label className="flex items-center gap-2 text-label text-muted-foreground mb-2">
-                    <Rss className="w-3.5 h-3.5 text-orange-500" />
+                  <label className="flex items-center gap-2 font-body text-xs tracking-widest uppercase text-muted-foreground mb-2">
+                    <Rss className="w-3 h-3 text-orange-400" />
                     RSS Feed URL
                   </label>
                   <input
@@ -173,19 +144,17 @@ const AdminPage = () => {
                     placeholder="https://feeds.example.com/division-podcast"
                     value={config.rssUrl}
                     onChange={(e) => handleChange(activeDivision, "rssUrl", e.target.value)}
-                    style={inputStyle}
-                    onFocus={e => (e.currentTarget.style.borderColor = "#1B365D")}
-                    onBlur={e => (e.currentTarget.style.borderColor = "hsl(var(--border))")}
+                    className="w-full bg-background border border-border hover:border-gold/40 focus:border-gold focus:outline-none px-4 py-3 font-body text-sm text-foreground placeholder:text-muted-foreground/50 transition-colors"
                   />
-                  <p className="font-body text-muted-foreground mt-1.5" style={{ fontSize: "12px" }}>
+                  <p className="font-body text-xs text-muted-foreground/60 mt-1.5">
                     Apple Podcasts, Buzzsprout, Podbean, or any standard RSS 2.0 feed
                   </p>
                 </div>
 
                 {/* Spotify */}
                 <div>
-                  <label className="flex items-center gap-2 text-label text-muted-foreground mb-2">
-                    <Music2 className="w-3.5 h-3.5 text-green-600" />
+                  <label className="flex items-center gap-2 font-body text-xs tracking-widest uppercase text-muted-foreground mb-2">
+                    <Music2 className="w-3 h-3 text-green-400" />
                     Spotify Show URL
                   </label>
                   <input
@@ -193,33 +162,29 @@ const AdminPage = () => {
                     placeholder="https://open.spotify.com/show/XXXXXXXXXXXXXXXXXXXXXXXX"
                     value={config.spotifyUrl}
                     onChange={(e) => handleChange(activeDivision, "spotifyUrl", e.target.value)}
-                    style={inputStyle}
-                    onFocus={e => (e.currentTarget.style.borderColor = "#1B365D")}
-                    onBlur={e => (e.currentTarget.style.borderColor = "hsl(var(--border))")}
+                    className="w-full bg-background border border-border hover:border-gold/40 focus:border-gold focus:outline-none px-4 py-3 font-body text-sm text-foreground placeholder:text-muted-foreground/50 transition-colors"
                   />
                 </div>
 
-                {/* Apple */}
+                {/* Apple Podcasts */}
                 <div>
-                  <label className="flex items-center gap-2 text-label text-muted-foreground mb-2">
-                    <span className="font-body text-purple-600" style={{ fontSize: "11px", fontWeight: 700 }}>AP</span>
-                    Apple Podcasts URL
+                  <label className="flex items-center gap-2 font-body text-xs tracking-widest uppercase text-muted-foreground mb-2">
+                    <span className="text-purple-400 text-xs">🎙</span>
+                    <span>Apple Podcasts URL</span>
                   </label>
                   <input
                     type="url"
                     placeholder="https://podcasts.apple.com/us/podcast/XXXXXXXXX"
                     value={config.appleUrl}
                     onChange={(e) => handleChange(activeDivision, "appleUrl", e.target.value)}
-                    style={inputStyle}
-                    onFocus={e => (e.currentTarget.style.borderColor = "#1B365D")}
-                    onBlur={e => (e.currentTarget.style.borderColor = "hsl(var(--border))")}
+                    className="w-full bg-background border border-border hover:border-gold/40 focus:border-gold focus:outline-none px-4 py-3 font-body text-sm text-foreground placeholder:text-muted-foreground/50 transition-colors"
                   />
                 </div>
 
                 {/* YouTube */}
                 <div>
-                  <label className="flex items-center gap-2 text-label text-muted-foreground mb-2">
-                    <Youtube className="w-3.5 h-3.5 text-red-600" />
+                  <label className="flex items-center gap-2 font-body text-xs tracking-widest uppercase text-muted-foreground mb-2">
+                    <Youtube className="w-3 h-3 text-red-400" />
                     YouTube Playlist URL
                   </label>
                   <input
@@ -227,69 +192,58 @@ const AdminPage = () => {
                     placeholder="https://www.youtube.com/playlist?list=XXXXXXXXXXXXXXXXXXXXXXXXXX"
                     value={config.youtubeUrl}
                     onChange={(e) => handleChange(activeDivision, "youtubeUrl", e.target.value)}
-                    style={inputStyle}
-                    onFocus={e => (e.currentTarget.style.borderColor = "#1B365D")}
-                    onBlur={e => (e.currentTarget.style.borderColor = "hsl(var(--border))")}
+                    className="w-full bg-background border border-border hover:border-gold/40 focus:border-gold focus:outline-none px-4 py-3 font-body text-sm text-foreground placeholder:text-muted-foreground/50 transition-colors"
                   />
                 </div>
 
                 {/* Save */}
                 <button
                   onClick={() => handleSave(activeDivision)}
-                  className="btn-primary w-full justify-center"
-                  style={{ fontSize: "14px", padding: "14px 24px" }}
+                  className="gradient-gold w-full py-3.5 font-body text-sm tracking-widest uppercase font-semibold text-primary-foreground hover:opacity-90 transition-opacity flex items-center justify-center gap-2"
                 >
                   <Save className="w-4 h-4" />
                   Save Feed Configuration
                 </button>
 
-                {/* Cloud CTA */}
-                <div style={{ background: "#EBF0F7", border: "1px solid #C5D4E8", padding: "16px", borderRadius: "4px" }}>
-                  <p className="font-body text-ink" style={{ fontSize: "13px", lineHeight: "1.55" }}>
-                    <span style={{ fontWeight: 600 }}>Connect Lovable Cloud</span> to persist feed configurations, auto-sync episodes via RSS, and enable real-time updates across all division pages.
+                {/* Connect Lovable Cloud */}
+                <div className="bg-background/50 border border-gold/20 p-4">
+                  <p className="font-body text-xs text-muted-foreground leading-relaxed">
+                    <span className="text-gold font-semibold">Connect Lovable Cloud</span> to persist feed configurations, auto-sync episodes via RSS, and enable real-time updates across all division pages.
                   </p>
                 </div>
               </div>
             </div>
           </div>
 
-          {/* Feed status grid */}
-          <div
-            style={{ marginTop: "24px", border: "1px solid hsl(var(--border))", padding: "24px", background: "hsl(var(--surface))", borderRadius: "4px" }}
-          >
-            <p className="text-label text-muted-foreground mb-5">Feed Status — All Divisions</p>
-            <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-2">
+          {/* Network overview */}
+          <div className="mt-8 bg-surface border border-border p-6">
+            <h3 className="font-body text-xs tracking-widest uppercase text-muted-foreground mb-6">
+              Feed Status Overview
+            </h3>
+            <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-3">
               {divisions.map((d) => (
                 <button
                   key={d.id}
                   onClick={() => setActiveDivision(d.slug)}
-                  className="text-left transition-colors"
-                  style={{
-                    padding: "12px",
-                    border: `1px solid ${activeDivision === d.slug ? "#1B365D" : hasFeeds(d.slug) ? "#86efac" : "hsl(var(--border))"}`,
-                    background: hasFeeds(d.slug) ? "#f0fdf4" : "white",
-                    borderRadius: "4px",
-                    cursor: "pointer",
-                  }}
+                  className={`p-3 border text-left transition-all ${
+                    hasFeeds(d.slug) ? "border-green-500/30 bg-green-500/5" : "border-border"
+                  }`}
                 >
-                  <div className="flex items-center gap-1.5 mb-1.5">
+                  <div className="flex items-center gap-1.5 mb-1">
                     {hasFeeds(d.slug) ? (
-                      <CheckCircle className="w-3 h-3 text-green-600" />
+                      <CheckCircle className="w-3 h-3 text-green-400" />
                     ) : (
-                      <AlertCircle className="w-3 h-3" style={{ color: "hsl(var(--border))" }} />
+                      <AlertCircle className="w-3 h-3 text-muted-foreground/30" />
                     )}
-                    <span className="font-body text-muted-foreground" style={{ fontSize: "11px" }}>
-                      {hasFeeds(d.slug) ? "Live" : "Pending"}
-                    </span>
                   </div>
-                  <div className="font-body text-foreground truncate" style={{ fontSize: "12px", fontWeight: 500 }}>
-                    {d.shortName}
+                  <div className="font-body text-xs text-foreground font-medium truncate">{d.shortName}</div>
+                  <div className="font-body text-[10px] text-muted-foreground mt-0.5">
+                    {hasFeeds(d.slug) ? "Connected" : "No feed"}
                   </div>
                 </button>
               ))}
             </div>
           </div>
-
         </div>
       </div>
 

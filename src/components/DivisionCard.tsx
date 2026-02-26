@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, Headphones } from "lucide-react";
 import { Division } from "@/data/divisions";
 
 interface DivisionCardProps {
@@ -9,47 +9,44 @@ interface DivisionCardProps {
 
 const DivisionCard = ({ division, index }: DivisionCardProps) => {
   return (
-    <Link
-      to={`/divisions/${division.slug}`}
-      className="group flex flex-col bg-background border border-border hover:border-ink transition-colors duration-150"
-      style={{ padding: "24px", minHeight: "200px" }}
+    <div
+      className="group relative bg-surface border border-border hover:border-gold/40 transition-all duration-300 p-6 shadow-card hover:shadow-gold flex flex-col"
+      style={{ animationDelay: `${index * 50}ms` }}
     >
-      {/* Index + overline */}
-      <div className="flex items-center justify-between mb-4">
-        <span className="text-label text-muted-foreground">Division Show</span>
-        <span
-          className="font-display text-foreground select-none"
-          style={{ fontSize: "13px", fontWeight: 500, opacity: 0.2 }}
-        >
-          {String(index + 1).padStart(2, "0")}
-        </span>
+      {/* Number */}
+      <div className="absolute top-4 right-5 font-display text-5xl font-bold text-foreground/5 select-none leading-none">
+        {String(index + 1).padStart(2, "0")}
+      </div>
+
+      {/* Icon */}
+      <div className="w-10 h-10 border border-gold/30 flex items-center justify-center mb-5 group-hover:border-gold/60 transition-colors">
+        <Headphones className="w-4 h-4 text-gold" />
+      </div>
+
+      {/* Division tag */}
+      <div className="font-body text-[10px] tracking-[0.2em] uppercase text-gold mb-2">
+        Independent Division Show
       </div>
 
       {/* Name */}
-      <h3
-        className="font-display text-foreground group-hover:text-ink transition-colors mb-3"
-        style={{ fontSize: "20px", fontWeight: 600, lineHeight: "1.2", letterSpacing: "-0.015em" }}
-      >
+      <h3 className="font-display text-lg font-semibold text-foreground leading-snug mb-3">
         {division.name}
       </h3>
 
       {/* Description */}
-      <p
-        className="font-body text-muted-foreground leading-relaxed flex-1 mb-6"
-        style={{ fontSize: "14px", lineHeight: "1.55" }}
-      >
+      <p className="font-body text-sm text-muted-foreground leading-relaxed flex-1 mb-6">
         {division.description}
       </p>
 
       {/* CTA */}
-      <div
-        className="flex items-center gap-2 text-ink font-body group-hover:gap-3 transition-all"
-        style={{ fontSize: "13px", fontWeight: 500 }}
+      <Link
+        to={`/divisions/${division.slug}`}
+        className="inline-flex items-center gap-2 font-body text-xs tracking-widest uppercase font-semibold text-gold hover:text-gold-light transition-colors group/link"
       >
         View Episodes
-        <ArrowRight className="w-3.5 h-3.5 shrink-0" />
-      </div>
-    </Link>
+        <ArrowRight className="w-3 h-3 group-hover/link:translate-x-1 transition-transform" />
+      </Link>
+    </div>
   );
 };
 
