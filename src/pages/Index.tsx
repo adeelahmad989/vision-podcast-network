@@ -11,9 +11,10 @@ import Footer from "@/components/Footer";
 
 const Index = () => {
   const [episodeFilter, setEpisodeFilter] = useState<string>("all");
+  const [episodeLimit, setEpisodeLimit] = useState(8);
   const { episodes: filteredEpisodes, loading: episodesLoading } = useEpisodes(
     episodeFilter === "all" ? undefined : episodeFilter,
-    12
+    episodeLimit
   );
 
   return (
@@ -102,6 +103,7 @@ const Index = () => {
       {/* ─── LATEST EPISODES ────────────────────────────────────── */}
       <section id="episodes" className="py-24 bg-navy">
         <div className="container mx-auto px-6">
+          {/* Header */}
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
             <div>
               <div className="flex items-center gap-4 mb-4">
@@ -111,12 +113,15 @@ const Index = () => {
               <h2 className="font-display text-3xl md:text-4xl font-bold text-foreground">
                 Network Feed
               </h2>
+              <p className="font-body text-sm text-muted-foreground mt-2">
+                The most recent conversations across all 12 divisions
+              </p>
             </div>
 
             {/* Division filter */}
             <div className="flex flex-wrap gap-2">
               <button
-                onClick={() => setEpisodeFilter("all")}
+                onClick={() => { setEpisodeFilter("all"); setEpisodeLimit(8); }}
                 className={`font-body text-xs tracking-widest uppercase px-3 py-1.5 border transition-colors ${
                   episodeFilter === "all"
                     ? "border-gold text-gold"
@@ -125,10 +130,10 @@ const Index = () => {
               >
                 All
               </button>
-              {divisions.slice(0, 6).map((d) => (
+              {divisions.map((d) => (
                 <button
                   key={d.id}
-                  onClick={() => setEpisodeFilter(d.slug)}
+                  onClick={() => { setEpisodeFilter(d.slug); setEpisodeLimit(8); }}
                   className={`font-body text-xs tracking-widest uppercase px-3 py-1.5 border transition-colors ${
                     episodeFilter === d.slug
                       ? "border-gold text-gold"
@@ -144,7 +149,7 @@ const Index = () => {
           {/* Episode list */}
           <div className="space-y-px">
             {episodesLoading ? (
-              [1, 2, 3, 4].map((i) => (
+              [1, 2, 3, 4, 5, 6, 7, 8].map((i) => (
                 <div key={i} className="h-24 bg-surface border border-border animate-pulse" />
               ))
             ) : filteredEpisodes.length > 0 ? (
@@ -162,10 +167,13 @@ const Index = () => {
             )}
           </div>
 
-          {/* View all */}
-          {filteredEpisodes.length > 0 && (
+          {/* Load more */}
+          {filteredEpisodes.length >= episodeLimit && (
             <div className="mt-10 text-center">
-              <button className="font-body text-xs tracking-widest uppercase text-gold hover:text-gold-light transition-colors border border-gold/30 hover:border-gold/60 px-8 py-3">
+              <button
+                onClick={() => setEpisodeLimit((l) => l + 8)}
+                className="font-body text-xs tracking-widest uppercase text-gold hover:text-gold-light transition-colors border border-gold/30 hover:border-gold/60 px-8 py-3"
+              >
                 Load More Episodes
               </button>
             </div>

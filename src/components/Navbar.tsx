@@ -1,6 +1,7 @@
 import { Link, useNavigate, useLocation } from "react-router-dom";
 import { Mic2, Menu, X } from "lucide-react";
 import { useState } from "react";
+import EpisodeSearchBar from "@/components/EpisodeSearchBar";
 
 const scrollToSection = (id: string) => {
   const el = document.getElementById(id);
@@ -56,6 +57,7 @@ const Navbar = () => {
         </div>
 
         <div className="flex items-center gap-3">
+          <EpisodeSearchBar />
           <button
             onClick={() => handleAnchor("subscribe")}
             className="gradient-gold px-4 py-2 font-body text-xs tracking-widest uppercase font-semibold text-primary-foreground hover:opacity-90 transition-opacity"
