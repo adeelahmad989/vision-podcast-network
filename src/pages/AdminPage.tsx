@@ -28,6 +28,9 @@ const AdminPage = () => {
   const [feedConfigs, setFeedConfigs] = useState<Record<string, FeedConfig>>(defaultConfigs());
   const [savedSlugs, setSavedSlugs] = useState<Set<string>>(new Set());
   const [savingSlug, setSavingSlug] = useState<string | null>(null);
+  const [saveError, setSaveError] = useState<string | null>(null);
+  const [syncingSlug, setSyncingSlug] = useState<string | null>(null);
+  const [syncResult, setSyncResult] = useState<string | null>(null);
   const [activeDivision, setActiveDivision] = useState(divisions[0].slug);
   const [loading, setLoading] = useState(true);
 
@@ -72,6 +75,8 @@ const AdminPage = () => {
 
   const handleSave = async (slug: string) => {
     setSavingSlug(slug);
+    setSaveError(null);
+    setSyncResult(null);
     const cfg = feedConfigs[slug];
     const { error } = await supabase
       .from("division_feed_configs")
@@ -86,7 +91,33 @@ const AdminPage = () => {
         { onConflict: "slug" }
       );
     setSavingSlug(null);
-    if (!error) setSavedSlugs((prev) => new Set(prev).add(slug));
+    if (error) {
+      setSaveError(`Save failed: ${error.message}`);
+    } else {
+      setSavedSlugs((prev) => new Set(prev).add(slug));
+    }
+  };
+
+  const handleSyncFeed = async (slug: string) => {
+    setSyncingSlug(slug);
+    setSyncResult(null);
+    setSaveError(null);
+    try {
+      const { data, error } = await supabase.functions.invoke("parse-rss", {
+        body: { slug },
+      });
+      if (error) throw error;
+      const result = data?.results?.[slug];
+      if (result?.error) {
+        setSyncResult(`Sync error: ${result.error}`);
+      } else {
+        setSyncResult(`✓ Synced ${result?.synced ?? 0} episode(s)`);
+      }
+    } catch (err: unknown) {
+      setSyncResult(`Sync failed: ${err instanceof Error ? err.message : String(err)}`);
+    } finally {
+      setSyncingSlug(null);
+    }
   };
 
   const [showPasswordSection, setShowPasswordSection] = useState(false);
@@ -304,19 +335,50 @@ const AdminPage = () => {
                   />
                 </div>
 
-                {/* Save */}
-                <button
-                  onClick={() => handleSave(activeDivision)}
-                  disabled={savingSlug === activeDivision}
-                  className="gradient-gold w-full py-3.5 font-body text-sm tracking-widest uppercase font-semibold text-primary-foreground hover:opacity-90 transition-opacity flex items-center justify-center gap-2 disabled:opacity-60"
-                >
-                  {savingSlug === activeDivision ? (
-                    <Loader2 className="w-4 h-4 animate-spin" />
-                  ) : (
-                    <Save className="w-4 h-4" />
-                  )}
-                  {savingSlug === activeDivision ? "Saving…" : "Save Feed Configuration"}
-                </button>
+                {/* Save + Sync */}
+                <div className="flex gap-3">
+                  <button
+                    onClick={() => handleSave(activeDivision)}
+                    disabled={savingSlug === activeDivision}
+                    className="gradient-gold flex-1 py-3.5 font-body text-sm tracking-widest uppercase font-semibold text-primary-foreground hover:opacity-90 transition-opacity flex items-center justify-center gap-2 disabled:opacity-60"
+                  >
+                    {savingSlug === activeDivision ? (
+                      <Loader2 className="w-4 h-4 animate-spin" />
+                    ) : (
+                      <Save className="w-4 h-4" />
+                    )}
+                    {savingSlug === activeDivision ? "Saving…" : "Save Config"}
+                  </button>
+                  <button
+                    onClick={() => handleSyncFeed(activeDivision)}
+                    disabled={syncingSlug === activeDivision || !feedConfigs[activeDivision]?.rssUrl}
+                    className="border border-border px-5 py-3.5 font-body text-sm tracking-widest uppercase font-semibold text-foreground hover:border-gold/40 hover:text-gold transition-colors flex items-center justify-center gap-2 disabled:opacity-40 disabled:cursor-not-allowed"
+                  >
+                    {syncingSlug === activeDivision ? (
+                      <Loader2 className="w-4 h-4 animate-spin" />
+                    ) : (
+                      <Rss className="w-4 h-4" />
+                    )}
+                    {syncingSlug === activeDivision ? "Syncing…" : "Sync RSS"}
+                  </button>
+                </div>
+
+                {saveError && (
+                  <div className="flex items-start gap-2 bg-destructive/10 border border-destructive/30 p-3">
+                    <AlertCircle className="w-4 h-4 text-destructive shrink-0 mt-0.5" />
+                    <p className="font-body text-xs text-destructive">{saveError}</p>
+                  </div>
+                )}
+                {syncResult && (
+                  <div className={`flex items-start gap-2 p-3 border ${syncResult.startsWith("✓") ? "bg-green-500/10 border-green-500/30" : "bg-destructive/10 border-destructive/30"}`}>
+                    {syncResult.startsWith("✓") ? (
+                      <CheckCircle className="w-4 h-4 text-green-400 shrink-0 mt-0.5" />
+                    ) : (
+                      <AlertCircle className="w-4 h-4 text-destructive shrink-0 mt-0.5" />
+                    )}
+                    <p className={`font-body text-xs ${syncResult.startsWith("✓") ? "text-green-400" : "text-destructive"}`}>{syncResult}</p>
+                  </div>
+                )}
 
                 <div className="bg-background/50 border border-gold/20 p-4">
                   <p className="font-body text-xs text-muted-foreground leading-relaxed">
