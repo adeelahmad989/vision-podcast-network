@@ -28,7 +28,7 @@ const DivisionPage = () => {
       <Navbar />
 
       {/* ─── DIVISION HERO ─────────────────────────────────────── */}
-      <section className="pt-32 pb-20 bg-navy border-b border-border">
+      <section className="pt-24 md:pt-32 pb-12 md:pb-20 bg-navy border-b border-border">
         <div className="container mx-auto px-6">
           <Link
             to="/#divisions"
@@ -159,7 +159,7 @@ const DivisionPage = () => {
               ))}
             </div>
           ) : (
-            <div className="bg-surface border border-border border-dashed p-16 text-center">
+            <div className="bg-surface border border-border border-dashed p-8 md:p-16 text-center">
               <Rss className="w-10 h-10 text-muted-foreground/30 mx-auto mb-4" />
               <h3 className="font-display text-xl text-foreground mb-2">No Episodes Yet</h3>
               <p className="font-body text-sm text-muted-foreground mb-6">

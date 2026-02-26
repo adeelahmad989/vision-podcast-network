@@ -186,7 +186,7 @@ const Index = () => {
       {/* ─── ABOUT ──────────────────────────────────────────────── */}
       <section id="about" className="py-24 bg-background">
         <div className="container mx-auto px-6">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-16 items-center">
             <div>
               <div className="flex items-center gap-4 mb-6">
                 <div className="h-px w-8 bg-gold/60" />
