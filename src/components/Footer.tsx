@@ -4,7 +4,7 @@ import { divisions } from "@/data/divisions";
 
 const Footer = () => {
   return (
-    <footer className="bg-navy-deep border-t border-border">
+    <footer className="bg-navy-deep border-t border-border pb-24">
       <div className="container mx-auto px-6 py-16">
         <div className="grid grid-cols-2 md:grid-cols-4 gap-8 md:gap-12">
           {/* Brand */}

@@ -2,6 +2,7 @@ import { Play, Clock, Calendar, ExternalLink } from "lucide-react";
 import { Link } from "react-router-dom";
 import { DbEpisode } from "@/hooks/use-episodes";
 import { divisions } from "@/data/divisions";
+import { useAudio } from "@/context/AudioContext";
 
 interface DbEpisodeRowProps {
   episode: DbEpisode;
@@ -10,21 +11,52 @@ interface DbEpisodeRowProps {
 
 const DbEpisodeRow = ({ episode, showDivisionTag = true }: DbEpisodeRowProps) => {
   const division = divisions.find((d) => d.slug === episode.division_slug);
+  const { play, episode: activeEpisode, isPlaying, togglePlayPause } = useAudio();
+
+  const isActive = activeEpisode?.id === episode.id;
 
   const handlePlay = () => {
-    if (episode.link_url) window.open(episode.link_url, "_blank");
-    else if (episode.audio_url) window.open(episode.audio_url, "_blank");
+    if (!episode.audio_url) {
+      // fallback: open link in new tab if no direct audio
+      if (episode.link_url) window.open(episode.link_url, "_blank");
+      return;
+    }
+    if (isActive) {
+      togglePlayPause();
+    } else {
+      play({
+        id: episode.id,
+        title: episode.title,
+        divisionName: division?.shortName,
+        audioUrl: episode.audio_url,
+        thumbnail: episode.thumbnail ?? undefined,
+        duration: episode.duration ?? undefined,
+      });
+    }
   };
 
   return (
-    <div className="group flex items-start gap-5 p-5 border border-border hover:border-gold/30 bg-surface hover:bg-surface-hover transition-all duration-200">
+    <div className={`group flex items-start gap-5 p-5 border bg-surface hover:bg-surface-hover transition-all duration-200 ${isActive ? "border-gold/40" : "border-border hover:border-gold/30"}`}>
       {/* Play Button */}
       <button
         onClick={handlePlay}
-        aria-label="Play episode"
-        className="shrink-0 w-11 h-11 border border-gold/40 hover:border-gold flex items-center justify-center text-gold hover:bg-gold hover:text-primary-foreground transition-all duration-200 mt-0.5"
+        aria-label={isActive && isPlaying ? "Pause episode" : "Play episode"}
+        className={`shrink-0 w-11 h-11 border flex items-center justify-center transition-all duration-200 mt-0.5 ${
+          isActive
+            ? "border-gold bg-gold text-primary-foreground"
+            : "border-gold/40 hover:border-gold text-gold hover:bg-gold hover:text-primary-foreground"
+        }`}
       >
-        <Play className="w-4 h-4 ml-0.5" />
+        {isActive && isPlaying ? (
+          // Animated bars when playing
+          <span className="flex items-end gap-px h-4">
+            <span className="w-0.5 bg-current animate-[bounce_0.6s_ease-in-out_infinite]" style={{ height: "60%" }} />
+            <span className="w-0.5 bg-current animate-[bounce_0.6s_ease-in-out_0.1s_infinite]" style={{ height: "100%" }} />
+            <span className="w-0.5 bg-current animate-[bounce_0.6s_ease-in-out_0.2s_infinite]" style={{ height: "40%" }} />
+          </span>
+        ) : (
+          <Play className="w-4 h-4 ml-0.5" />
+        )}
       </button>
 
       {/* Content */}
@@ -37,7 +69,7 @@ const DbEpisodeRow = ({ episode, showDivisionTag = true }: DbEpisodeRowProps) =>
             {division.shortName}
           </Link>
         )}
-        <h4 className="font-display text-base font-semibold text-foreground group-hover:text-gold transition-colors leading-snug mb-1">
+        <h4 className={`font-display text-base font-semibold leading-snug mb-1 transition-colors ${isActive ? "text-gold" : "text-foreground group-hover:text-gold"}`}>
           {episode.title}
         </h4>
         {episode.excerpt && (
@@ -70,7 +102,7 @@ const DbEpisodeRow = ({ episode, showDivisionTag = true }: DbEpisodeRowProps) =>
               className="flex items-center gap-1 font-body text-xs text-muted-foreground/60 hover:text-gold transition-colors"
             >
               <ExternalLink className="w-3 h-3" />
-              Listen
+              Open
             </a>
           )}
         </div>
