@@ -9,13 +9,16 @@ const DivisionPage = () => {
   const { slug } = useParams<{ slug: string }>();
   const division = getDivisionBySlug(slug ?? "");
   const episodes = getEpisodesByDivision(slug ?? "");
+  const otherDivisions = divisions.filter((d) => d.slug !== slug).slice(0, 6);
 
   if (!division) {
     return (
       <div className="min-h-screen bg-background flex items-center justify-center">
         <div className="text-center">
-          <h1 className="font-display text-3xl text-foreground mb-4">Division Not Found</h1>
-          <Link to="/" className="text-ink hover:text-ink-light font-body text-sm">
+          <h1 className="font-display text-foreground mb-4" style={{ fontSize: "32px", fontWeight: 600 }}>
+            Division Not Found
+          </h1>
+          <Link to="/" className="btn-primary" style={{ fontSize: "13px" }}>
             Return to Network
           </Link>
         </div>
@@ -23,81 +26,74 @@ const DivisionPage = () => {
     );
   }
 
-  const otherDivisions = divisions.filter((d) => d.slug !== slug).slice(0, 5);
-
   return (
     <div className="min-h-screen bg-background">
       <Navbar />
 
       {/* ─── DIVISION HERO ─────────────────────────────────────── */}
-      <section className="pt-28 pb-0 bg-charcoal text-white">
-        {/* Top accent rule */}
-        <div className="h-[2px] bg-ink" />
+      <section style={{ background: "#1B365D", paddingTop: "112px", paddingBottom: "64px" }}>
+        <div className="container mx-auto">
 
-        <div className="container mx-auto px-6 pt-12 pb-12">
           {/* Breadcrumb */}
           <Link
             to="/#divisions"
-            className="inline-flex items-center gap-2 label-overline text-white/40 hover:text-white/70 transition-colors mb-10"
+            className="inline-flex items-center gap-2 font-body mb-10 transition-colors"
+            style={{ fontSize: "13px", fontWeight: 500, color: "rgba(255,255,255,0.45)", textDecoration: "none" }}
+            onMouseEnter={e => (e.currentTarget.style.color = "rgba(255,255,255,0.75)")}
+            onMouseLeave={e => (e.currentTarget.style.color = "rgba(255,255,255,0.45)")}
           >
-            <ArrowLeft className="w-3 h-3" />
+            <ArrowLeft className="w-3.5 h-3.5" />
             Vision Podcast Network
           </Link>
 
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
             <div className="lg:col-span-8">
-              {/* Overline */}
-              <p className="label-overline text-ink-light mb-5">Independent Division Show</p>
-
-              {/* Division name */}
+              <p className="text-label mb-4" style={{ color: "rgba(255,255,255,0.5)" }}>
+                Independent Division Show
+              </p>
               <h1
-                className="font-display font-bold text-white leading-tight mb-6"
-                style={{ fontSize: "clamp(2.5rem, 5vw, 4.5rem)" }}
+                className="font-display text-white mb-5"
+                style={{ fontSize: "clamp(32px, 5vw, 52px)", fontWeight: 600, lineHeight: 1.1, letterSpacing: "-0.025em" }}
               >
                 {division.name}
               </h1>
-
-              <p className="font-body text-base text-white/60 leading-relaxed max-w-2xl mb-10">
+              <p
+                className="font-body mb-10"
+                style={{ fontSize: "16px", lineHeight: "1.65", color: "rgba(255,255,255,0.6)", maxWidth: "580px" }}
+              >
                 {division.longDescription}
               </p>
 
               {/* Subscribe buttons */}
               <div className="flex flex-wrap gap-3">
-                {division.spotifyUrl ? (
-                  <a
-                    href={division.spotifyUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 border border-white/20 hover:border-ink px-5 py-2.5 font-body text-sm text-white hover:text-ink transition-all"
-                  >
-                    Spotify
-                  </a>
-                ) : null}
-                {division.appleUrl ? (
-                  <a
-                    href={division.appleUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 border border-white/20 hover:border-ink px-5 py-2.5 font-body text-sm text-white hover:text-ink transition-all"
-                  >
-                    Apple Podcasts
-                  </a>
-                ) : null}
-                {division.youtubeUrl ? (
-                  <a
-                    href={division.youtubeUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 border border-white/20 hover:border-ink px-5 py-2.5 font-body text-sm text-white hover:text-ink transition-all"
-                  >
-                    YouTube
-                  </a>
-                ) : null}
+                {division.spotifyUrl && (
+                  <a href={division.spotifyUrl} target="_blank" rel="noopener noreferrer"
+                    className="font-body text-white transition-colors"
+                    style={{ fontSize: "14px", fontWeight: 500, padding: "10px 18px", border: "1px solid rgba(255,255,255,0.25)", borderRadius: "4px", textDecoration: "none" }}
+                    onMouseEnter={e => (e.currentTarget.style.borderColor = "rgba(255,255,255,0.55)")}
+                    onMouseLeave={e => (e.currentTarget.style.borderColor = "rgba(255,255,255,0.25)")}
+                  >Spotify</a>
+                )}
+                {division.appleUrl && (
+                  <a href={division.appleUrl} target="_blank" rel="noopener noreferrer"
+                    className="font-body text-white transition-colors"
+                    style={{ fontSize: "14px", fontWeight: 500, padding: "10px 18px", border: "1px solid rgba(255,255,255,0.25)", borderRadius: "4px", textDecoration: "none" }}
+                    onMouseEnter={e => (e.currentTarget.style.borderColor = "rgba(255,255,255,0.55)")}
+                    onMouseLeave={e => (e.currentTarget.style.borderColor = "rgba(255,255,255,0.25)")}
+                  >Apple Podcasts</a>
+                )}
+                {division.youtubeUrl && (
+                  <a href={division.youtubeUrl} target="_blank" rel="noopener noreferrer"
+                    className="font-body text-white transition-colors"
+                    style={{ fontSize: "14px", fontWeight: 500, padding: "10px 18px", border: "1px solid rgba(255,255,255,0.25)", borderRadius: "4px", textDecoration: "none" }}
+                    onMouseEnter={e => (e.currentTarget.style.borderColor = "rgba(255,255,255,0.55)")}
+                    onMouseLeave={e => (e.currentTarget.style.borderColor = "rgba(255,255,255,0.25)")}
+                  >YouTube</a>
+                )}
                 {!division.spotifyUrl && !division.appleUrl && !division.youtubeUrl && (
-                  <span className="inline-flex items-center gap-2 border border-white/10 px-5 py-2.5 font-body text-sm text-white/40">
-                    <Rss className="w-3.5 h-3.5" />
+                  <span className="font-body" style={{ fontSize: "14px", color: "rgba(255,255,255,0.35)", padding: "10px 18px", border: "1px solid rgba(255,255,255,0.1)", borderRadius: "4px" }}>
                     Feed not yet connected —{" "}
-                    <Link to="/admin" className="text-ink-light hover:text-white underline">
+                    <Link to="/admin" style={{ color: "rgba(255,255,255,0.6)", textDecoration: "underline" }}>
                       Add in Admin
                     </Link>
                   </span>
@@ -105,36 +101,38 @@ const DivisionPage = () => {
               </div>
             </div>
 
-            {/* Division info panel */}
+            {/* Info panel */}
             <div className="lg:col-span-4">
-              <div className="border border-white/10 p-6">
-                <p className="label-overline text-white/30 mb-5">Division Info</p>
-                <div className="space-y-0">
-                  {[
-                    { label: "Network", value: "Vision Podcast Network" },
-                    { label: "Platform", value: "VIGS" },
-                    { label: "Episodes", value: `${episodes.length} published` },
-                    { label: "Status", value: "Active" },
-                  ].map((item) => (
-                    <div
-                      key={item.label}
-                      className="flex justify-between items-center py-3 border-b border-white/10 last:border-0"
-                    >
-                      <span className="font-body text-sm text-white/40">{item.label}</span>
-                      <span className={`font-body text-sm font-medium ${item.label === "Platform" ? "text-ink-light" : "text-white"}`}>
-                        {item.value}
-                      </span>
-                    </div>
-                  ))}
-                </div>
+              <div style={{ border: "1px solid rgba(255,255,255,0.15)", padding: "24px", borderRadius: "4px" }}>
+                <p className="text-label mb-4" style={{ color: "rgba(255,255,255,0.35)" }}>Division Info</p>
+                {[
+                  { label: "Network",  value: "Vision Podcast Network", highlight: false },
+                  { label: "Platform", value: "VIGS",                    highlight: true  },
+                  { label: "Episodes", value: `${episodes.length} published`, highlight: false },
+                  { label: "Status",   value: "Active",                  highlight: false },
+                ].map((item, i, arr) => (
+                  <div
+                    key={item.label}
+                    className="flex justify-between items-center py-3 font-body"
+                    style={{ borderBottom: i < arr.length - 1 ? "1px solid rgba(255,255,255,0.08)" : "none" }}
+                  >
+                    <span style={{ fontSize: "14px", color: "rgba(255,255,255,0.4)" }}>{item.label}</span>
+                    <span style={{ fontSize: "14px", fontWeight: 500, color: item.highlight ? "#93c5fd" : "white" }}>
+                      {item.value}
+                    </span>
+                  </div>
+                ))}
                 {division.rssUrl && (
                   <a
                     href={division.rssUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="mt-5 flex items-center gap-2 font-body text-xs text-white/30 hover:text-white/60 transition-colors"
+                    className="flex items-center gap-2 mt-4 font-body transition-colors"
+                    style={{ fontSize: "13px", color: "rgba(255,255,255,0.3)", textDecoration: "none" }}
+                    onMouseEnter={e => (e.currentTarget.style.color = "rgba(255,255,255,0.6)")}
+                    onMouseLeave={e => (e.currentTarget.style.color = "rgba(255,255,255,0.3)")}
                   >
-                    <Rss className="w-3 h-3" />
+                    <Rss className="w-3.5 h-3.5" />
                     RSS Feed
                     <ExternalLink className="w-3 h-3" />
                   </a>
@@ -146,34 +144,44 @@ const DivisionPage = () => {
       </section>
 
       {/* ─── EPISODE LIBRARY ────────────────────────────────────── */}
-      <section className="py-16 bg-background">
-        <div className="container mx-auto px-6">
+      <section className="bg-background" style={{ paddingTop: "80px", paddingBottom: "80px" }}>
+        <div className="container mx-auto">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12">
+
             {/* Main content */}
             <div className="lg:col-span-8">
-              <div className="border-t-2 border-foreground pt-6 mb-10">
-                <h2 className="font-display text-2xl font-bold text-foreground">
+              <div style={{ borderTop: "2px solid #111111", paddingTop: "20px", marginBottom: "32px" }}>
+                <h2
+                  className="font-display text-foreground"
+                  style={{ fontSize: "24px", fontWeight: 600, letterSpacing: "-0.015em" }}
+                >
                   Episode Library
                 </h2>
               </div>
 
               {episodes.length > 0 ? (
-                <div>
-                  {episodes.map((ep) => (
-                    <EpisodeRow key={ep.id} episode={ep} showDivisionTag={false} />
-                  ))}
-                </div>
+                episodes.map((ep) => (
+                  <EpisodeRow key={ep.id} episode={ep} showDivisionTag={false} />
+                ))
               ) : (
-                <div className="border border-dashed border-border p-16 text-center">
-                  <Rss className="w-8 h-8 text-muted-foreground/20 mx-auto mb-4" />
-                  <h3 className="font-display text-xl text-foreground mb-2">No Episodes Published</h3>
-                  <p className="font-body text-sm text-muted-foreground mb-6 max-w-sm mx-auto">
-                    Connect an RSS feed, Spotify feed, or YouTube playlist to auto-sync episodes for this division.
-                  </p>
-                  <Link
-                    to="/admin"
-                    className="inline-flex items-center gap-2 bg-foreground text-background px-6 py-3 font-body text-[11px] tracking-[0.12em] uppercase font-semibold hover:bg-charcoal-mid transition-colors"
+                <div
+                  className="text-center"
+                  style={{ padding: "80px 24px", border: "1px dashed hsl(var(--border))", borderRadius: "4px" }}
+                >
+                  <Rss className="w-8 h-8 mx-auto mb-4" style={{ color: "hsl(var(--border))" }} />
+                  <h3
+                    className="font-display text-foreground mb-2"
+                    style={{ fontSize: "20px", fontWeight: 600 }}
                   >
+                    No Episodes Published
+                  </h3>
+                  <p
+                    className="font-body text-muted-foreground mb-6 mx-auto"
+                    style={{ fontSize: "14px", maxWidth: "360px", lineHeight: "1.55" }}
+                  >
+                    Connect an RSS feed, Spotify feed, or YouTube playlist to auto-sync episodes.
+                  </p>
+                  <Link to="/admin" className="btn-primary" style={{ fontSize: "13px" }}>
                     Connect Feed
                   </Link>
                 </div>
@@ -181,40 +189,38 @@ const DivisionPage = () => {
             </div>
 
             {/* Sidebar */}
-            <div className="lg:col-span-4 space-y-8">
-              {/* About this show */}
-              <div className="bg-surface border border-border p-6">
-                <p className="label-overline text-muted-foreground mb-4">About This Show</p>
-                <p className="font-body text-sm text-muted-foreground leading-relaxed">
+            <div className="lg:col-span-4 space-y-6">
+              <div style={{ border: "1px solid hsl(var(--border))", padding: "24px", background: "hsl(var(--surface))" }}>
+                <p className="text-label text-muted-foreground mb-4">About This Show</p>
+                <p className="font-body text-muted-foreground" style={{ fontSize: "14px", lineHeight: "1.6" }}>
                   {division.description}
                 </p>
               </div>
 
-              {/* Other divisions */}
-              <div className="bg-surface border border-border p-6">
-                <p className="label-overline text-muted-foreground mb-5">Other Divisions</p>
-                <ul className="space-y-1">
+              <div style={{ border: "1px solid hsl(var(--border))", padding: "24px", background: "hsl(var(--surface))" }}>
+                <p className="text-label text-muted-foreground mb-4">Other Divisions</p>
+                <ul>
                   {otherDivisions.map((d) => (
-                    <li key={d.id}>
+                    <li key={d.id} style={{ borderBottom: "1px solid hsl(var(--border))" }}>
                       <Link
                         to={`/divisions/${d.slug}`}
-                        className="flex items-center justify-between font-body text-sm text-foreground hover:text-ink transition-colors py-2 border-b border-border last:border-0 group"
+                        className="flex items-center justify-between font-body text-foreground hover:text-ink transition-colors group py-2.5"
+                        style={{ fontSize: "14px" }}
                       >
                         {d.shortName}
-                        <ArrowRight className="w-3 h-3 opacity-0 group-hover:opacity-100 transition-opacity" />
+                        <ArrowRight className="w-3.5 h-3.5 opacity-0 group-hover:opacity-100 transition-opacity" />
                       </Link>
                     </li>
                   ))}
-                  <li className="pt-2">
-                    <Link
-                      to="/#divisions"
-                      className="label-overline text-ink hover:text-ink-light transition-colors flex items-center gap-2"
-                    >
-                      View All 12 Divisions
-                      <ArrowRight className="w-3 h-3" />
-                    </Link>
-                  </li>
                 </ul>
+                <Link
+                  to="/#divisions"
+                  className="flex items-center gap-2 text-ink font-body mt-4 transition-colors hover:text-ink-light"
+                  style={{ fontSize: "13px", fontWeight: 500 }}
+                >
+                  View All 12 Divisions
+                  <ArrowRight className="w-3.5 h-3.5" />
+                </Link>
               </div>
             </div>
           </div>
