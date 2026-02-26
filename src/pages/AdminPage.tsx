@@ -1,10 +1,11 @@
 import { useState, useEffect } from "react";
-import { Link } from "react-router-dom";
-import { ArrowLeft, Settings, Rss, Youtube, Music2, Save, CheckCircle, AlertCircle, Loader2 } from "lucide-react";
+import { Link, useNavigate } from "react-router-dom";
+import { ArrowLeft, Settings, Rss, Youtube, Music2, Save, CheckCircle, AlertCircle, Loader2, LogOut } from "lucide-react";
 import { divisions } from "@/data/divisions";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import { supabase } from "@/integrations/supabase/client";
+import { useAuth } from "@/context/AuthContext";
 
 interface FeedConfig {
   rssUrl: string;
@@ -22,6 +23,8 @@ const defaultConfigs = (): Record<string, FeedConfig> =>
   );
 
 const AdminPage = () => {
+  const { user, signOut } = useAuth();
+  const navigate = useNavigate();
   const [feedConfigs, setFeedConfigs] = useState<Record<string, FeedConfig>>(defaultConfigs());
   const [savedSlugs, setSavedSlugs] = useState<Set<string>>(new Set());
   const [savingSlug, setSavingSlug] = useState<string | null>(null);
@@ -125,9 +128,18 @@ const AdminPage = () => {
                 Manage division podcast feeds — RSS, Spotify, Apple Podcasts, YouTube
               </p>
             </div>
-            <div className="hidden md:flex items-center gap-2 bg-surface border border-border px-4 py-2">
-              <Settings className="w-4 h-4 text-gold" />
-              <span className="font-body text-xs text-muted-foreground">Feed Manager</span>
+            <div className="hidden md:flex items-center gap-3">
+              <div className="flex items-center gap-2 bg-surface border border-border px-4 py-2">
+                <Settings className="w-4 h-4 text-gold" />
+                <span className="font-body text-xs text-muted-foreground">Feed Manager</span>
+              </div>
+              <button
+                onClick={async () => { await signOut(); navigate("/admin/login"); }}
+                className="flex items-center gap-2 border border-border px-4 py-2 font-body text-xs text-muted-foreground hover:text-foreground hover:border-gold/40 transition-colors"
+              >
+                <LogOut className="w-3.5 h-3.5" />
+                Sign Out
+              </button>
             </div>
           </div>
 
