@@ -107,7 +107,7 @@ const Index = () => {
           {/* Grid */}
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-px bg-border">
             {divisions.map((division, index) => (
-              <div key={division.id} className="bg-background">
+              <div key={division.id} className="bg-background h-full">
                 <DivisionCard division={division} index={index} />
               </div>
             ))}
