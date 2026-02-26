@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react";
 import { Link, useNavigate } from "react-router-dom";
-import { ArrowLeft, Settings, Rss, Youtube, Music2, Save, CheckCircle, AlertCircle, Loader2, LogOut } from "lucide-react";
+import { ArrowLeft, Settings, Rss, Youtube, Music2, Save, CheckCircle, AlertCircle, Loader2, LogOut, KeyRound, Eye, EyeOff } from "lucide-react";
 import { divisions } from "@/data/divisions";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
@@ -87,6 +87,50 @@ const AdminPage = () => {
       );
     setSavingSlug(null);
     if (!error) setSavedSlugs((prev) => new Set(prev).add(slug));
+  };
+
+  const [showPasswordSection, setShowPasswordSection] = useState(false);
+  const [currentPassword, setCurrentPassword] = useState("");
+  const [newPassword, setNewPassword] = useState("");
+  const [confirmPassword, setConfirmPassword] = useState("");
+  const [showCurrent, setShowCurrent] = useState(false);
+  const [showNew, setShowNew] = useState(false);
+  const [passwordSaving, setPasswordSaving] = useState(false);
+  const [passwordError, setPasswordError] = useState<string | null>(null);
+  const [passwordSuccess, setPasswordSuccess] = useState(false);
+
+  const handleChangePassword = async () => {
+    setPasswordError(null);
+    setPasswordSuccess(false);
+    if (newPassword !== confirmPassword) {
+      setPasswordError("New passwords do not match.");
+      return;
+    }
+    if (newPassword.length < 8) {
+      setPasswordError("Password must be at least 8 characters.");
+      return;
+    }
+    setPasswordSaving(true);
+    // Re-authenticate first
+    const { error: signInError } = await supabase.auth.signInWithPassword({
+      email: user?.email ?? "",
+      password: currentPassword,
+    });
+    if (signInError) {
+      setPasswordError("Current password is incorrect.");
+      setPasswordSaving(false);
+      return;
+    }
+    const { error } = await supabase.auth.updateUser({ password: newPassword });
+    setPasswordSaving(false);
+    if (error) {
+      setPasswordError(error.message);
+    } else {
+      setPasswordSuccess(true);
+      setCurrentPassword("");
+      setNewPassword("");
+      setConfirmPassword("");
+    }
   };
 
   const active = divisions.find((d) => d.slug === activeDivision)!;
@@ -281,6 +325,85 @@ const AdminPage = () => {
                 </div>
               </div>
             </div>
+          </div>
+
+          {/* Change Password */}
+          <div className="mt-8 bg-surface border border-border">
+            <button
+              onClick={() => { setShowPasswordSection((v) => !v); setPasswordError(null); setPasswordSuccess(false); }}
+              className="w-full flex items-center justify-between p-6 hover:bg-surface-hover transition-colors"
+            >
+              <div className="flex items-center gap-3">
+                <KeyRound className="w-4 h-4 text-gold" />
+                <span className="font-body text-sm font-semibold text-foreground">Change Password</span>
+              </div>
+              <span className="font-body text-xs text-muted-foreground">{showPasswordSection ? "Hide" : "Expand"}</span>
+            </button>
+            {showPasswordSection && (
+              <div className="px-6 pb-6 space-y-4 border-t border-border pt-6">
+                {/* Current password */}
+                <div>
+                  <label className="font-body text-xs tracking-widest uppercase text-muted-foreground mb-2 block">Current Password</label>
+                  <div className="relative">
+                    <input
+                      type={showCurrent ? "text" : "password"}
+                      value={currentPassword}
+                      onChange={(e) => setCurrentPassword(e.target.value)}
+                      placeholder="Enter current password"
+                      className="w-full bg-background border border-border hover:border-gold/40 focus:border-gold focus:outline-none px-4 py-3 pr-10 font-body text-sm text-foreground placeholder:text-muted-foreground/50 transition-colors"
+                    />
+                    <button type="button" onClick={() => setShowCurrent((v) => !v)} className="absolute right-3 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground">
+                      {showCurrent ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
+                    </button>
+                  </div>
+                </div>
+                {/* New password */}
+                <div>
+                  <label className="font-body text-xs tracking-widest uppercase text-muted-foreground mb-2 block">New Password</label>
+                  <div className="relative">
+                    <input
+                      type={showNew ? "text" : "password"}
+                      value={newPassword}
+                      onChange={(e) => setNewPassword(e.target.value)}
+                      placeholder="Min. 8 characters"
+                      className="w-full bg-background border border-border hover:border-gold/40 focus:border-gold focus:outline-none px-4 py-3 pr-10 font-body text-sm text-foreground placeholder:text-muted-foreground/50 transition-colors"
+                    />
+                    <button type="button" onClick={() => setShowNew((v) => !v)} className="absolute right-3 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground">
+                      {showNew ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
+                    </button>
+                  </div>
+                </div>
+                {/* Confirm password */}
+                <div>
+                  <label className="font-body text-xs tracking-widest uppercase text-muted-foreground mb-2 block">Confirm New Password</label>
+                  <input
+                    type="password"
+                    value={confirmPassword}
+                    onChange={(e) => setConfirmPassword(e.target.value)}
+                    placeholder="Repeat new password"
+                    className="w-full bg-background border border-border hover:border-gold/40 focus:border-gold focus:outline-none px-4 py-3 font-body text-sm text-foreground placeholder:text-muted-foreground/50 transition-colors"
+                  />
+                </div>
+                {passwordError && (
+                  <p className="font-body text-xs text-destructive flex items-center gap-1.5">
+                    <AlertCircle className="w-3.5 h-3.5" /> {passwordError}
+                  </p>
+                )}
+                {passwordSuccess && (
+                  <p className="font-body text-xs text-green-400 flex items-center gap-1.5">
+                    <CheckCircle className="w-3.5 h-3.5" /> Password updated successfully.
+                  </p>
+                )}
+                <button
+                  onClick={handleChangePassword}
+                  disabled={passwordSaving || !currentPassword || !newPassword || !confirmPassword}
+                  className="gradient-gold px-6 py-3 font-body text-xs tracking-widest uppercase font-semibold text-primary-foreground hover:opacity-90 transition-opacity flex items-center gap-2 disabled:opacity-50"
+                >
+                  {passwordSaving ? <Loader2 className="w-4 h-4 animate-spin" /> : <KeyRound className="w-4 h-4" />}
+                  {passwordSaving ? "Updating…" : "Update Password"}
+                </button>
+              </div>
+            )}
           </div>
 
           {/* Network overview */}
