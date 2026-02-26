@@ -8,6 +8,7 @@ import DbEpisodeRow from "@/components/DbEpisodeRow";
 import DivisionCard from "@/components/DivisionCard";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
+import SubscribeSection from "@/components/SubscribeSection";
 
 const Index = () => {
   const [episodeFilter, setEpisodeFilter] = useState<string>("all");
@@ -227,6 +228,7 @@ const Index = () => {
         </div>
       </section>
 
+      <SubscribeSection />
       <Footer />
     </div>
   );
