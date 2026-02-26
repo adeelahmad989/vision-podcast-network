@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react";
 import { Link, useNavigate } from "react-router-dom";
-import { ArrowLeft, Settings, Rss, Youtube, Music2, Save, CheckCircle, AlertCircle, Loader2, LogOut, KeyRound, Eye, EyeOff } from "lucide-react";
+import { ArrowLeft, Settings, Rss, Youtube, Music2, Save, CheckCircle, AlertCircle, Loader2, LogOut, KeyRound, Eye, EyeOff, Users, Download } from "lucide-react";
 import { divisions } from "@/data/divisions";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
@@ -120,6 +120,36 @@ const AdminPage = () => {
     }
   };
 
+  const [activeTab, setActiveTab] = useState<"feeds" | "subscribers">("feeds");
+  const [subscribers, setSubscribers] = useState<{ id: string; email: string; subscribed_at: string }[]>([]);
+  const [subscribersLoading, setSubscribersLoading] = useState(false);
+
+  useEffect(() => {
+    if (activeTab === "subscribers") {
+      setSubscribersLoading(true);
+      supabase
+        .from("newsletter_subscribers")
+        .select("id, email, subscribed_at")
+        .order("subscribed_at", { ascending: false })
+        .then(({ data }) => {
+          setSubscribers(data ?? []);
+          setSubscribersLoading(false);
+        });
+    }
+  }, [activeTab]);
+
+  const exportCSV = () => {
+    const header = "email,subscribed_at";
+    const rows = subscribers.map((s) => `${s.email},${s.subscribed_at}`).join("\n");
+    const blob = new Blob([`${header}\n${rows}`], { type: "text/csv" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = `subscribers-${new Date().toISOString().slice(0, 10)}.csv`;
+    a.click();
+    URL.revokeObjectURL(url);
+  };
+
   const [showPasswordSection, setShowPasswordSection] = useState(false);
   const [currentPassword, setCurrentPassword] = useState("");
   const [newPassword, setNewPassword] = useState("");
@@ -218,6 +248,80 @@ const AdminPage = () => {
             </div>
           </div>
 
+          {/* ── Tabs ── */}
+          <div className="flex items-center gap-0 mb-6 border-b border-border">
+            <button
+              onClick={() => setActiveTab("feeds")}
+              className={`flex items-center gap-2 px-5 py-3 font-body text-xs tracking-widest uppercase transition-colors border-b-2 -mb-px ${
+                activeTab === "feeds"
+                  ? "border-gold text-gold"
+                  : "border-transparent text-muted-foreground hover:text-foreground"
+              }`}
+            >
+              <Settings className="w-3.5 h-3.5" />
+              Feed Manager
+            </button>
+            <button
+              onClick={() => setActiveTab("subscribers")}
+              className={`flex items-center gap-2 px-5 py-3 font-body text-xs tracking-widest uppercase transition-colors border-b-2 -mb-px ${
+                activeTab === "subscribers"
+                  ? "border-gold text-gold"
+                  : "border-transparent text-muted-foreground hover:text-foreground"
+              }`}
+            >
+              <Users className="w-3.5 h-3.5" />
+              Subscribers
+            </button>
+          </div>
+
+          {activeTab === "subscribers" ? (
+            <div className="bg-surface border border-border">
+              <div className="p-6 border-b border-border flex items-center justify-between">
+                <div>
+                  <h2 className="font-display text-xl font-semibold text-foreground">Newsletter Subscribers</h2>
+                  <p className="font-body text-xs text-muted-foreground mt-1">
+                    {subscribersLoading ? "Loading…" : `${subscribers.length} subscriber${subscribers.length !== 1 ? "s" : ""}`}
+                  </p>
+                </div>
+                {subscribers.length > 0 && (
+                  <button
+                    onClick={exportCSV}
+                    className="flex items-center gap-2 border border-border px-4 py-2 font-body text-xs tracking-widest uppercase text-muted-foreground hover:border-gold/40 hover:text-gold transition-colors"
+                  >
+                    <Download className="w-3.5 h-3.5" />
+                    Export CSV
+                  </button>
+                )}
+              </div>
+              {subscribersLoading ? (
+                <div className="flex items-center justify-center py-16">
+                  <Loader2 className="w-6 h-6 animate-spin text-gold" />
+                </div>
+              ) : subscribers.length === 0 ? (
+                <div className="py-16 text-center">
+                  <Users className="w-8 h-8 text-muted-foreground/30 mx-auto mb-3" />
+                  <p className="font-body text-sm text-muted-foreground">No subscribers yet.</p>
+                  <p className="font-body text-xs text-muted-foreground/60 mt-1">
+                    Subscribers appear here once they sign up on the homepage.
+                  </p>
+                </div>
+              ) : (
+                <div className="divide-y divide-border">
+                  {subscribers.map((s, i) => (
+                    <div key={s.id} className="flex items-center justify-between px-6 py-3">
+                      <div className="flex items-center gap-4">
+                        <span className="font-body text-xs text-muted-foreground/40 w-6 text-right">{i + 1}</span>
+                        <span className="font-body text-sm text-foreground">{s.email}</span>
+                      </div>
+                      <span className="font-body text-xs text-muted-foreground">
+                        {new Date(s.subscribed_at).toLocaleDateString("en-AU", { day: "numeric", month: "short", year: "numeric" })}
+                      </span>
+                    </div>
+                  ))}
+                </div>
+              )}
+            </div>
+          ) : (
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
             {/* ── Division list ── */}
             <div className="bg-surface border border-border">
@@ -388,115 +492,117 @@ const AdminPage = () => {
               </div>
             </div>
           </div>
+          )}
 
-          {/* Change Password */}
-          <div className="mt-8 bg-surface border border-border">
-            <button
-              onClick={() => { setShowPasswordSection((v) => !v); setPasswordError(null); setPasswordSuccess(false); }}
-              className="w-full flex items-center justify-between p-6 hover:bg-surface-hover transition-colors"
-            >
-              <div className="flex items-center gap-3">
-                <KeyRound className="w-4 h-4 text-gold" />
-                <span className="font-body text-sm font-semibold text-foreground">Change Password</span>
-              </div>
-              <span className="font-body text-xs text-muted-foreground">{showPasswordSection ? "Hide" : "Expand"}</span>
-            </button>
-            {showPasswordSection && (
-              <div className="px-6 pb-6 space-y-4 border-t border-border pt-6">
-                {/* Current password */}
-                <div>
-                  <label className="font-body text-xs tracking-widest uppercase text-muted-foreground mb-2 block">Current Password</label>
-                  <div className="relative">
-                    <input
-                      type={showCurrent ? "text" : "password"}
-                      value={currentPassword}
-                      onChange={(e) => setCurrentPassword(e.target.value)}
-                      placeholder="Enter current password"
-                      className="w-full bg-background border border-border hover:border-gold/40 focus:border-gold focus:outline-none px-4 py-3 pr-10 font-body text-sm text-foreground placeholder:text-muted-foreground/50 transition-colors"
-                    />
-                    <button type="button" onClick={() => setShowCurrent((v) => !v)} className="absolute right-3 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground">
-                      {showCurrent ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
-                    </button>
-                  </div>
-                </div>
-                {/* New password */}
-                <div>
-                  <label className="font-body text-xs tracking-widest uppercase text-muted-foreground mb-2 block">New Password</label>
-                  <div className="relative">
-                    <input
-                      type={showNew ? "text" : "password"}
-                      value={newPassword}
-                      onChange={(e) => setNewPassword(e.target.value)}
-                      placeholder="Min. 8 characters"
-                      className="w-full bg-background border border-border hover:border-gold/40 focus:border-gold focus:outline-none px-4 py-3 pr-10 font-body text-sm text-foreground placeholder:text-muted-foreground/50 transition-colors"
-                    />
-                    <button type="button" onClick={() => setShowNew((v) => !v)} className="absolute right-3 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground">
-                      {showNew ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
-                    </button>
-                  </div>
-                </div>
-                {/* Confirm password */}
-                <div>
-                  <label className="font-body text-xs tracking-widest uppercase text-muted-foreground mb-2 block">Confirm New Password</label>
-                  <input
-                    type="password"
-                    value={confirmPassword}
-                    onChange={(e) => setConfirmPassword(e.target.value)}
-                    placeholder="Repeat new password"
-                    className="w-full bg-background border border-border hover:border-gold/40 focus:border-gold focus:outline-none px-4 py-3 font-body text-sm text-foreground placeholder:text-muted-foreground/50 transition-colors"
-                  />
-                </div>
-                {passwordError && (
-                  <p className="font-body text-xs text-destructive flex items-center gap-1.5">
-                    <AlertCircle className="w-3.5 h-3.5" /> {passwordError}
-                  </p>
-                )}
-                {passwordSuccess && (
-                  <p className="font-body text-xs text-green-400 flex items-center gap-1.5">
-                    <CheckCircle className="w-3.5 h-3.5" /> Password updated successfully.
-                  </p>
-                )}
+          {activeTab === "feeds" && (
+            <>
+              {/* Change Password */}
+              <div className="mt-8 bg-surface border border-border">
                 <button
-                  onClick={handleChangePassword}
-                  disabled={passwordSaving || !currentPassword || !newPassword || !confirmPassword}
-                  className="gradient-gold px-6 py-3 font-body text-xs tracking-widest uppercase font-semibold text-primary-foreground hover:opacity-90 transition-opacity flex items-center gap-2 disabled:opacity-50"
+                  onClick={() => { setShowPasswordSection((v) => !v); setPasswordError(null); setPasswordSuccess(false); }}
+                  className="w-full flex items-center justify-between p-6 hover:bg-surface-hover transition-colors"
                 >
-                  {passwordSaving ? <Loader2 className="w-4 h-4 animate-spin" /> : <KeyRound className="w-4 h-4" />}
-                  {passwordSaving ? "Updating…" : "Update Password"}
+                  <div className="flex items-center gap-3">
+                    <KeyRound className="w-4 h-4 text-gold" />
+                    <span className="font-body text-sm font-semibold text-foreground">Change Password</span>
+                  </div>
+                  <span className="font-body text-xs text-muted-foreground">{showPasswordSection ? "Hide" : "Expand"}</span>
                 </button>
-              </div>
-            )}
-          </div>
-
-          {/* Network overview */}
-          <div className="mt-8 bg-surface border border-border p-6">
-            <h3 className="font-body text-xs tracking-widest uppercase text-muted-foreground mb-6">
-              Feed Status Overview
-            </h3>
-            <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-3">
-              {divisions.map((d) => (
-                <button
-                  key={d.id}
-                  onClick={() => setActiveDivision(d.slug)}
-                  className={`p-3 border text-left transition-all ${
-                    hasFeeds(d.slug) ? "border-green-500/30 bg-green-500/5" : "border-border"
-                  }`}
-                >
-                  <div className="flex items-center gap-1.5 mb-1">
-                    {hasFeeds(d.slug) ? (
-                      <CheckCircle className="w-3 h-3 text-green-400" />
-                    ) : (
-                      <AlertCircle className="w-3 h-3 text-muted-foreground/30" />
+                {showPasswordSection && (
+                  <div className="px-6 pb-6 space-y-4 border-t border-border pt-6">
+                    <div>
+                      <label className="font-body text-xs tracking-widest uppercase text-muted-foreground mb-2 block">Current Password</label>
+                      <div className="relative">
+                        <input
+                          type={showCurrent ? "text" : "password"}
+                          value={currentPassword}
+                          onChange={(e) => setCurrentPassword(e.target.value)}
+                          placeholder="Enter current password"
+                          className="w-full bg-background border border-border hover:border-gold/40 focus:border-gold focus:outline-none px-4 py-3 pr-10 font-body text-sm text-foreground placeholder:text-muted-foreground/50 transition-colors"
+                        />
+                        <button type="button" onClick={() => setShowCurrent((v) => !v)} className="absolute right-3 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground">
+                          {showCurrent ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
+                        </button>
+                      </div>
+                    </div>
+                    <div>
+                      <label className="font-body text-xs tracking-widest uppercase text-muted-foreground mb-2 block">New Password</label>
+                      <div className="relative">
+                        <input
+                          type={showNew ? "text" : "password"}
+                          value={newPassword}
+                          onChange={(e) => setNewPassword(e.target.value)}
+                          placeholder="Min. 8 characters"
+                          className="w-full bg-background border border-border hover:border-gold/40 focus:border-gold focus:outline-none px-4 py-3 pr-10 font-body text-sm text-foreground placeholder:text-muted-foreground/50 transition-colors"
+                        />
+                        <button type="button" onClick={() => setShowNew((v) => !v)} className="absolute right-3 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground">
+                          {showNew ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
+                        </button>
+                      </div>
+                    </div>
+                    <div>
+                      <label className="font-body text-xs tracking-widest uppercase text-muted-foreground mb-2 block">Confirm New Password</label>
+                      <input
+                        type="password"
+                        value={confirmPassword}
+                        onChange={(e) => setConfirmPassword(e.target.value)}
+                        placeholder="Repeat new password"
+                        className="w-full bg-background border border-border hover:border-gold/40 focus:border-gold focus:outline-none px-4 py-3 font-body text-sm text-foreground placeholder:text-muted-foreground/50 transition-colors"
+                      />
+                    </div>
+                    {passwordError && (
+                      <p className="font-body text-xs text-destructive flex items-center gap-1.5">
+                        <AlertCircle className="w-3.5 h-3.5" /> {passwordError}
+                      </p>
                     )}
+                    {passwordSuccess && (
+                      <p className="font-body text-xs text-green-400 flex items-center gap-1.5">
+                        <CheckCircle className="w-3.5 h-3.5" /> Password updated successfully.
+                      </p>
+                    )}
+                    <button
+                      onClick={handleChangePassword}
+                      disabled={passwordSaving || !currentPassword || !newPassword || !confirmPassword}
+                      className="gradient-gold px-6 py-3 font-body text-xs tracking-widest uppercase font-semibold text-primary-foreground hover:opacity-90 transition-opacity flex items-center gap-2 disabled:opacity-50"
+                    >
+                      {passwordSaving ? <Loader2 className="w-4 h-4 animate-spin" /> : <KeyRound className="w-4 h-4" />}
+                      {passwordSaving ? "Updating…" : "Update Password"}
+                    </button>
                   </div>
-                  <div className="font-body text-xs text-foreground font-medium truncate">{d.shortName}</div>
-                  <div className="font-body text-[10px] text-muted-foreground mt-0.5">
-                    {hasFeeds(d.slug) ? "Connected" : "No feed"}
-                  </div>
-                </button>
-              ))}
-            </div>
-          </div>
+                )}
+              </div>
+
+              {/* Network overview */}
+              <div className="mt-8 bg-surface border border-border p-6">
+                <h3 className="font-body text-xs tracking-widest uppercase text-muted-foreground mb-6">
+                  Feed Status Overview
+                </h3>
+                <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-3">
+                  {divisions.map((d) => (
+                    <button
+                      key={d.id}
+                      onClick={() => { setActiveTab("feeds"); setActiveDivision(d.slug); }}
+                      className={`p-3 border text-left transition-all ${
+                        hasFeeds(d.slug) ? "border-green-500/30 bg-green-500/5" : "border-border"
+                      }`}
+                    >
+                      <div className="flex items-center gap-1.5 mb-1">
+                        {hasFeeds(d.slug) ? (
+                          <CheckCircle className="w-3 h-3 text-green-400" />
+                        ) : (
+                          <AlertCircle className="w-3 h-3 text-muted-foreground/30" />
+                        )}
+                      </div>
+                      <div className="font-body text-xs text-foreground font-medium truncate">{d.shortName}</div>
+                      <div className="font-body text-[10px] text-muted-foreground mt-0.5">
+                        {hasFeeds(d.slug) ? "Connected" : "No feed"}
+                      </div>
+                    </button>
+                  ))}
+                </div>
+              </div>
+            </>
+          )}
         </div>
       </div>
 
