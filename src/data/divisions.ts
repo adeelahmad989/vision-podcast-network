@@ -9,7 +9,9 @@ export interface Division {
   appleUrl?: string;
   youtubeUrl?: string;
   rssUrl?: string;
-  color: string; // Tailwind custom class suffix for accent
+  color: string;
+  image: string;
+  websiteUrl: string;
 }
 
 export interface Episode {
@@ -34,6 +36,8 @@ export const divisions: Division[] = [
     description: "Professional architectural design strategy, planning frameworks, compliance pathways, and built-environment innovation.",
     longDescription: "An authoritative voice for architectural professionals across Australia. We explore design strategy, planning frameworks, compliance pathways, and the forces reshaping the built environment.",
     color: "gold",
+    image: "https://www.vigs.com.au/assets/division-architecture-CslnAHUE.jpg",
+    websiteUrl: "https://www.vigs.com.au/divisions",
   },
   {
     id: "2",
@@ -43,6 +47,8 @@ export const divisions: Division[] = [
     description: "Site measurement, boundary intelligence, compliance standards, and development precision.",
     longDescription: "Precision and intelligence at the boundary of every project. The Surveying Podcast covers site measurement, boundary law, compliance standards, and the technical precision that underpins development.",
     color: "gold",
+    image: "https://www.vigs.com.au/assets/division-surveying-C_mLGpJj.jpg",
+    websiteUrl: "https://www.vigs.com.au/divisions",
   },
   {
     id: "3",
@@ -52,15 +58,19 @@ export const divisions: Division[] = [
     description: "Earthmoving, excavation, infrastructure preparation, and large-scale site execution.",
     longDescription: "Where the ground is shaped and infrastructure begins. The Civils Podcast covers earthmoving, excavation, site preparation, and the large-scale civil execution that makes projects possible.",
     color: "gold",
+    image: "https://www.vigs.com.au/assets/division-civils-pMjVVtdg.jpg",
+    websiteUrl: "https://www.vigs.com.au/divisions",
   },
   {
     id: "4",
     slug: "plumbing",
     name: "Plumbing Podcast",
     shortName: "Plumbing",
-    description: "Hydraulic systems, compliance regulations, installations, and infrastructure continuity.",
-    longDescription: "The backbone of every structure. The Plumbing Podcast explores hydraulic systems design, compliance regulations, installation best practices, and infrastructure continuity across residential and commercial projects.",
+    description: "Professional plumbing services, compliance regulations, installations, and infrastructure continuity.",
+    longDescription: "The backbone of every structure. The Plumbing Podcast explores professional plumbing services, compliance regulations, installation best practices, and infrastructure continuity across residential and commercial projects.",
     color: "gold",
+    image: "https://www.vigs.com.au/assets/division-plumbing-BhBRffOZ.jpg",
+    websiteUrl: "https://www.vigs.com.au/divisions",
   },
   {
     id: "5",
@@ -70,6 +80,8 @@ export const divisions: Division[] = [
     description: "Concrete pouring, finishing standards, durability performance, and structural execution.",
     longDescription: "The foundation of permanent infrastructure. The Concreting Podcast covers pouring techniques, finishing standards, mix design, durability performance, and the structural execution that defines lasting assets.",
     color: "gold",
+    image: "https://www.vigs.com.au/assets/division-concrete-S_Y5Uvu4.jpg",
+    websiteUrl: "https://www.vigs.com.au/divisions",
   },
   {
     id: "6",
@@ -79,6 +91,8 @@ export const divisions: Division[] = [
     description: "Licensed electrical installations, Level 2 compliance, systems integration, and infrastructure safety.",
     longDescription: "Powering the built environment safely and compliantly. The Electrical Podcast covers licensed installations, Level 2 service provider compliance, systems integration, and infrastructure safety across all sectors.",
     color: "gold",
+    image: "https://www.vigs.com.au/assets/division-electrical-CxAA9wcY.jpg",
+    websiteUrl: "https://www.vigs.com.au/divisions",
   },
   {
     id: "7",
@@ -88,6 +102,8 @@ export const divisions: Division[] = [
     description: "Roof installations, remediation, waterproofing systems, and asset lifecycle protection.",
     longDescription: "Above every structure, protecting what's below. The Roofing Podcast explores installation systems, remediation strategies, waterproofing technology, and the long-term asset lifecycle decisions that matter most.",
     color: "gold",
+    image: "https://www.vigs.com.au/assets/division-roofing-DXDL2gAW.jpg",
+    websiteUrl: "https://www.vigs.com.au/divisions",
   },
   {
     id: "8",
@@ -97,6 +113,8 @@ export const divisions: Division[] = [
     description: "Traffic management planning, safety systems, regulatory compliance, and live-site coordination.",
     longDescription: "Managing movement, protecting lives. The Traffic Control Podcast covers traffic management planning, safety systems, regulatory compliance, and the real-time coordination challenges of live construction sites.",
     color: "gold",
+    image: "https://www.vigs.com.au/assets/division-traffic-control-D2_EBTiM.png",
+    websiteUrl: "https://www.vigs.com.au/divisions",
   },
   {
     id: "9",
@@ -106,6 +124,8 @@ export const divisions: Division[] = [
     description: "Modern residential construction, development strategy, capital deployment, and delivery.",
     longDescription: "Where residential vision meets execution excellence. The Residential Development Podcast covers construction methodology, development strategy, capital deployment, and end-to-end project delivery in the residential sector.",
     color: "gold",
+    image: "https://www.vigs.com.au/assets/division-residential-CnE3bnvQ.jpg",
+    websiteUrl: "https://www.vigs.com.au/divisions",
   },
   {
     id: "10",
@@ -115,6 +135,8 @@ export const divisions: Division[] = [
     description: "Commercial property development, planning approvals, project structuring, and asset growth.",
     longDescription: "The strategic voice of commercial property. The Commercial Development Podcast covers development feasibility, planning approvals, project structuring, capital strategy, and asset growth across commercial real estate.",
     color: "gold",
+    image: "https://www.vigs.com.au/assets/division-commercial-CfHxqDeq.jpg",
+    websiteUrl: "https://www.vigs.com.au/divisions",
   },
   {
     id: "11",
@@ -124,6 +146,8 @@ export const divisions: Division[] = [
     description: "Building remediation, structural defect correction, and long-term asset protection.",
     longDescription: "Correcting what time, construction defects, and neglect have compromised. The Strata Remedial Podcast covers building remediation, structural defect assessment and correction, and the systems that protect long-term strata assets.",
     color: "gold",
+    image: "https://www.vigs.com.au/assets/division-remedial-BTu5JJTQ.jpg",
+    websiteUrl: "https://www.vigs.com.au/divisions",
   },
   {
     id: "12",
@@ -133,6 +157,8 @@ export const divisions: Division[] = [
     description: "Professional advisory, compliance strategy, risk management, and legal frameworks within infrastructure projects.",
     longDescription: "Where infrastructure meets professional obligation. The Advisory & Legal Podcast covers compliance strategy, risk frameworks, contractual structures, and the legal intelligence that underpins every infrastructure project.",
     color: "gold",
+    image: "https://images.unsplash.com/photo-1589829545856-d10d557cf95f?w=600&q=80",
+    websiteUrl: "https://www.vigs.com.au/divisions",
   },
 ];
 

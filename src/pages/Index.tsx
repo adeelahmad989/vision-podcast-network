@@ -40,8 +40,11 @@ const Index = () => {
             <span className="block text-5xl md:text-7xl lg:text-8xl">NETWORK</span>
           </h1>
 
-          <p className="font-body text-lg md:text-xl text-muted-foreground mb-12 max-w-2xl mx-auto">
+          <p className="font-body text-lg md:text-xl text-muted-foreground mb-3 max-w-2xl mx-auto">
             Industry Conversations Across Our Infrastructure Divisions
+          </p>
+          <p className="font-body text-xs tracking-widest uppercase text-gold/70 mb-12">
+            Powered by Vision Infrastructure Group Services
           </p>
 
           <div className="flex items-center justify-center gap-12 mb-12">
@@ -119,31 +122,48 @@ const Index = () => {
               </p>
             </div>
 
-            {/* Division filter */}
-            <div className="flex flex-wrap gap-2">
-              <button
-                onClick={() => { setEpisodeFilter("all"); setEpisodeLimit(8); }}
-                className={`font-body text-xs tracking-widest uppercase px-3 py-1.5 border transition-colors ${
-                  episodeFilter === "all"
-                    ? "border-gold text-gold"
-                    : "border-border text-muted-foreground hover:border-gold/40 hover:text-foreground"
-                }`}
-              >
-                All
-              </button>
-              {divisions.map((d) => (
+            {/* Division filter — two rows */}
+            <div className="flex flex-col gap-2 max-w-xl">
+              <div className="flex flex-wrap gap-2">
                 <button
-                  key={d.id}
-                  onClick={() => { setEpisodeFilter(d.slug); setEpisodeLimit(8); }}
+                  onClick={() => { setEpisodeFilter("all"); setEpisodeLimit(8); }}
                   className={`font-body text-xs tracking-widest uppercase px-3 py-1.5 border transition-colors ${
-                    episodeFilter === d.slug
+                    episodeFilter === "all"
                       ? "border-gold text-gold"
                       : "border-border text-muted-foreground hover:border-gold/40 hover:text-foreground"
                   }`}
                 >
-                  {d.shortName}
+                  All
                 </button>
-              ))}
+                {divisions.slice(0, 6).map((d) => (
+                  <button
+                    key={d.id}
+                    onClick={() => { setEpisodeFilter(d.slug); setEpisodeLimit(8); }}
+                    className={`font-body text-xs tracking-widest uppercase px-3 py-1.5 border transition-colors ${
+                      episodeFilter === d.slug
+                        ? "border-gold text-gold"
+                        : "border-border text-muted-foreground hover:border-gold/40 hover:text-foreground"
+                    }`}
+                  >
+                    {d.shortName}
+                  </button>
+                ))}
+              </div>
+              <div className="flex flex-wrap gap-2">
+                {divisions.slice(6).map((d) => (
+                  <button
+                    key={d.id}
+                    onClick={() => { setEpisodeFilter(d.slug); setEpisodeLimit(8); }}
+                    className={`font-body text-xs tracking-widest uppercase px-3 py-1.5 border transition-colors ${
+                      episodeFilter === d.slug
+                        ? "border-gold text-gold"
+                        : "border-border text-muted-foreground hover:border-gold/40 hover:text-foreground"
+                    }`}
+                  >
+                    {d.shortName}
+                  </button>
+                ))}
+              </div>
             </div>
           </div>
 
@@ -210,9 +230,11 @@ const Index = () => {
 
             <div className="grid grid-cols-2 gap-3">
               {divisions.slice(0, 8).map((d) => (
-                <Link
+                <a
                   key={d.id}
-                  to={`/divisions/${d.slug}`}
+                  href={d.websiteUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
                   className="group border border-border hover:border-gold/40 bg-surface hover:bg-surface-hover p-4 transition-all"
                 >
                   <div className="font-body text-xs text-foreground font-medium group-hover:text-gold transition-colors truncate">
@@ -221,7 +243,7 @@ const Index = () => {
                   <div className="font-body text-[10px] text-muted-foreground mt-0.5 truncate">
                     {d.description.slice(0, 40)}…
                   </div>
-                </Link>
+                </a>
               ))}
             </div>
           </div>
