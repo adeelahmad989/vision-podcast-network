@@ -32,16 +32,18 @@ const Footer = () => {
 
           {/* Divisions col 1 */}
           <div>
-            <h4 className="font-body text-xs tracking-widest uppercase text-muted-foreground mb-4">Divisions I</h4>
+            <h4 className="font-body text-xs tracking-widest uppercase text-muted-foreground mb-4">Divisions</h4>
             <ul className="space-y-2">
               {divisions.slice(0, 6).map((d) => (
                 <li key={d.id}>
-                  <Link
-                    to={`/divisions/${d.slug}`}
+                  <a
+                    href={d.websiteUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
                     className="font-body text-sm text-foreground/70 hover:text-gold transition-colors"
                   >
                     {d.shortName}
-                  </Link>
+                  </a>
                 </li>
               ))}
             </ul>
@@ -49,16 +51,18 @@ const Footer = () => {
 
           {/* Divisions col 2 */}
           <div>
-            <h4 className="font-body text-xs tracking-widest uppercase text-muted-foreground mb-4">Divisions II</h4>
+            <h4 className="font-body text-xs tracking-widest uppercase text-muted-foreground mb-4">&nbsp;</h4>
             <ul className="space-y-2">
               {divisions.slice(6, 12).map((d) => (
                 <li key={d.id}>
-                  <Link
-                    to={`/divisions/${d.slug}`}
+                  <a
+                    href={d.websiteUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
                     className="font-body text-sm text-foreground/70 hover:text-gold transition-colors"
                   >
                     {d.shortName}
-                  </Link>
+                  </a>
                 </li>
               ))}
             </ul>
@@ -80,6 +84,11 @@ const Footer = () => {
                   Admin Portal
                 </Link>
               </li>
+              <li>
+                <Link to="/privacy-policy" className="font-body text-sm text-foreground/70 hover:text-gold transition-colors">
+                  Privacy Policy
+                </Link>
+              </li>
             </ul>
           </div>
         </div>
@@ -88,7 +97,7 @@ const Footer = () => {
 
         <div className="flex flex-col md:flex-row items-center justify-between gap-4">
           <p className="font-body text-xs text-muted-foreground">
-            © 2025 Vision Infrastructure Group Services. All rights reserved.
+            © 2026 Vision Infrastructure Group Services. All rights reserved.
           </p>
           <p className="font-body text-xs text-muted-foreground">
             Vision Podcast Network — A VIGS Platform
