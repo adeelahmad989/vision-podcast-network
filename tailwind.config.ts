@@ -108,8 +108,8 @@ export default {
           "100%": { backgroundPosition: "200% 0" },
         },
         "pulse-glow": {
-          "0%, 100%": { boxShadow: "0 0 20px hsl(217 91% 60% / 0.3)" },
-          "50%": { boxShadow: "0 0 40px hsl(217 91% 60% / 0.6), 0 0 80px hsl(217 91% 60% / 0.2)" },
+          "0%, 100%": { boxShadow: "0 0 20px hsl(174 72% 40% / 0.3)" },
+          "50%": { boxShadow: "0 0 40px hsl(174 72% 40% / 0.6), 0 0 80px hsl(174 72% 40% / 0.2)" },
         },
         "float": {
           "0%, 100%": { transform: "translateY(0px)" },
