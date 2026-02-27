@@ -88,11 +88,27 @@ const Navbar = () => {
         >
           {episode && (
             <>
-              {episode.thumbnail ? (
-                <img src={episode.thumbnail} alt="" className="w-7 h-7 rounded-md object-cover shrink-0" />
-              ) : (
-                <div className="w-7 h-7 rounded-md gradient-blue shrink-0" />
-              )}
+              <div className="relative shrink-0">
+                {episode.thumbnail ? (
+                  <img src={episode.thumbnail} alt="" className="w-7 h-7 rounded-md object-cover" />
+                ) : (
+                  <div className="w-7 h-7 rounded-md gradient-blue" />
+                )}
+                {isPlaying && (
+                  <div className="absolute inset-0 rounded-md bg-background/60 flex items-end justify-center gap-[2px] pb-1">
+                    {[40, 70, 55, 85, 45].map((h, i) => (
+                      <span
+                        key={i}
+                        className="w-[2px] rounded-full bg-blue"
+                        style={{
+                          height: `${h}%`,
+                          animation: `waveBar 0.${7 + i}s ease-in-out infinite alternate`,
+                        }}
+                      />
+                    ))}
+                  </div>
+                )}
+              </div>
               <span className="font-body text-xs text-foreground truncate flex-1 leading-tight">
                 {episode.title}
               </span>

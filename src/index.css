@@ -274,4 +274,9 @@
     transform: translateY(-4px);
     box-shadow: var(--shadow-lift), 0 0 0 1px hsl(var(--blue) / 0.15);
   }
+
+  @keyframes waveBar {
+    from { transform: scaleY(0.3); }
+    to   { transform: scaleY(1); }
+  }
 }
