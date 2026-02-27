@@ -1,7 +1,8 @@
 import { Link, useNavigate, useLocation } from "react-router-dom";
-import { Radio, Menu, X } from "lucide-react";
+import { Radio, Menu, X, Pause, Play } from "lucide-react";
 import { useState, useEffect } from "react";
 import EpisodeSearchBar from "@/components/EpisodeSearchBar";
+import { useAudio } from "@/context/AudioContext";
 
 const scrollToSection = (id: string) => {
   const el = document.getElementById(id);
@@ -13,6 +14,7 @@ const Navbar = () => {
   const location = useLocation();
   const [menuOpen, setMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const { episode, isPlaying, togglePlayPause } = useAudio();
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 40);
@@ -75,6 +77,37 @@ const Navbar = () => {
           >
             Admin
           </Link>
+        </div>
+
+        {/* Now Playing mini bar */}
+        <div
+          className={`hidden md:flex items-center gap-3 px-4 py-2 rounded-xl border border-border/50 bg-surface/60 backdrop-blur-sm overflow-hidden transition-all duration-500 ease-out ${
+            episode ? "max-w-[260px] opacity-100" : "max-w-0 opacity-0 px-0 border-transparent"
+          }`}
+          style={{ minWidth: episode ? undefined : 0 }}
+        >
+          {episode && (
+            <>
+              {episode.thumbnail ? (
+                <img src={episode.thumbnail} alt="" className="w-7 h-7 rounded-md object-cover shrink-0" />
+              ) : (
+                <div className="w-7 h-7 rounded-md gradient-blue shrink-0" />
+              )}
+              <span className="font-body text-xs text-foreground truncate flex-1 leading-tight">
+                {episode.title}
+              </span>
+              <button
+                onClick={togglePlayPause}
+                className="shrink-0 w-6 h-6 rounded-full gradient-blue flex items-center justify-center shadow-[0_0_8px_hsl(217_91%_60%_/_0.4)] hover:opacity-90 transition-opacity"
+                aria-label={isPlaying ? "Pause" : "Play"}
+              >
+                {isPlaying
+                  ? <Pause className="w-3 h-3 text-white" fill="white" />
+                  : <Play  className="w-3 h-3 text-white" fill="white" />
+                }
+              </button>
+            </>
+          )}
         </div>
 
         <div className="flex items-center gap-3">
