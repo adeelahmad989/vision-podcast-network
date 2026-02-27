@@ -6,61 +6,61 @@
 
 @layer base {
   :root {
-    /* Core – deep slate dark-luxury base */
-    --background: 200 22% 6%;
-    --foreground: 180 15% 95%;
+    /* Core – near-black with teal tint */
+    --background: 180 15% 5%;
+    --foreground: 174 15% 95%;
 
-    --card: 200 20% 9%;
-    --card-foreground: 180 15% 95%;
+    --card: 180 14% 8%;
+    --card-foreground: 174 15% 95%;
 
-    --popover: 200 20% 9%;
-    --popover-foreground: 180 15% 95%;
+    --popover: 180 14% 8%;
+    --popover-foreground: 174 15% 95%;
 
     /* Deep teal primary */
     --primary: 174 72% 40%;
-    --primary-foreground: 200 22% 6%;
+    --primary-foreground: 180 15% 5%;
 
-    --secondary: 200 18% 14%;
-    --secondary-foreground: 180 12% 82%;
+    --secondary: 180 14% 13%;
+    --secondary-foreground: 174 12% 82%;
 
-    --muted: 200 18% 12%;
-    --muted-foreground: 190 10% 50%;
+    --muted: 180 14% 11%;
+    --muted-foreground: 174 10% 50%;
 
     --accent: 174 72% 40%;
-    --accent-foreground: 200 22% 6%;
+    --accent-foreground: 180 15% 5%;
 
     --destructive: 0 70% 50%;
-    --destructive-foreground: 180 15% 95%;
+    --destructive-foreground: 174 15% 95%;
 
-    --border: 200 16% 16%;
-    --input: 200 16% 13%;
+    --border: 180 12% 14%;
+    --input: 180 12% 11%;
     --ring: 174 72% 40%;
 
     --radius: 0.75rem;
 
     /* Custom tokens */
-    --surface: 200 20% 11%;
-    --surface-hover: 200 20% 14%;
+    --surface: 180 14% 9%;
+    --surface-hover: 180 14% 12%;
 
     /* Teal primary */
     --blue: 174 72% 40%;
     --blue-glow: 174 72% 52%;
-    --blue-dim: 174 50% 22%;
+    --blue-dim: 174 45% 18%;
 
     /* Emerald accent */
     --violet: 152 60% 45%;
 
-    --navy: 200 28% 9%;
-    --navy-deep: 200 26% 6%;
-    --divider: 200 16% 18%;
+    --navy: 180 18% 7%;
+    --navy-deep: 180 16% 5%;
+    --divider: 180 12% 15%;
 
     /* Typography */
     --font-display: 'Plus Jakarta Sans', 'Inter', -apple-system, sans-serif;
     --font-body: 'Inter', -apple-system, sans-serif;
 
     /* Gradients */
-    --gradient-hero: linear-gradient(135deg, hsl(200 30% 4% / 0.9) 0%, hsl(200 25% 6% / 0.95) 100%);
-    --gradient-card: linear-gradient(145deg, hsl(200 20% 11%) 0%, hsl(200 22% 8%) 100%);
+    --gradient-hero: linear-gradient(135deg, hsl(180 20% 3% / 0.9) 0%, hsl(180 15% 5% / 0.95) 100%);
+    --gradient-card: linear-gradient(145deg, hsl(180 14% 9%) 0%, hsl(180 15% 6%) 100%);
     --gradient-blue: linear-gradient(135deg, hsl(174 72% 40%) 0%, hsl(152 60% 45%) 100%);
     --gradient-divider: linear-gradient(90deg, transparent 0%, hsl(174 72% 40% / 0.35) 50%, transparent 100%);
     --gradient-mesh: radial-gradient(ellipse at 20% 50%, hsl(174 72% 40% / 0.07) 0%, transparent 60%), radial-gradient(ellipse at 80% 20%, hsl(152 60% 45% / 0.06) 0%, transparent 50%);
@@ -69,17 +69,18 @@
     --glow-blue: 0 0 40px hsl(174 72% 40% / 0.25), 0 0 80px hsl(174 72% 40% / 0.12);
     --glow-violet: 0 0 40px hsl(152 60% 45% / 0.2);
 
-    --shadow-card: 0 8px 32px hsl(200 30% 3% / 0.6), 0 2px 8px hsl(200 30% 3% / 0.3);
-    --shadow-lift: 0 20px 60px hsl(200 30% 3% / 0.5), 0 8px 20px hsl(200 30% 3% / 0.3);
+    /* Shadows */
+    --shadow-card: 0 8px 32px hsl(180 20% 2% / 0.6), 0 2px 8px hsl(180 20% 2% / 0.3);
+    --shadow-lift: 0 20px 60px hsl(180 20% 2% / 0.5), 0 8px 20px hsl(180 20% 2% / 0.3);
 
     /* Sidebar */
-    --sidebar-background: 200 22% 8%;
-    --sidebar-foreground: 180 12% 88%;
+    --sidebar-background: 180 15% 7%;
+    --sidebar-foreground: 174 12% 88%;
     --sidebar-primary: 174 72% 40%;
-    --sidebar-primary-foreground: 200 22% 6%;
-    --sidebar-accent: 200 18% 14%;
-    --sidebar-accent-foreground: 180 12% 88%;
-    --sidebar-border: 200 16% 16%;
+    --sidebar-primary-foreground: 180 15% 5%;
+    --sidebar-accent: 180 14% 13%;
+    --sidebar-accent-foreground: 174 12% 88%;
+    --sidebar-border: 180 12% 14%;
     --sidebar-ring: 174 72% 40%;
   }
 }
@@ -163,17 +164,17 @@
 
   /* Glassmorphism */
   .glass {
-    background: hsl(200 20% 11% / 0.7);
+    background: hsl(180 14% 9% / 0.7);
     backdrop-filter: blur(16px);
     -webkit-backdrop-filter: blur(16px);
-    border: 1px solid hsl(200 16% 20% / 0.5);
+    border: 1px solid hsl(180 12% 18% / 0.5);
   }
 
   .glass-dark {
-    background: hsl(200 22% 7% / 0.8);
+    background: hsl(180 16% 6% / 0.85);
     backdrop-filter: blur(20px);
     -webkit-backdrop-filter: blur(20px);
-    border: 1px solid hsl(200 16% 16% / 0.5);
+    border: 1px solid hsl(180 12% 14% / 0.5);
   }
 
   /* Animated mesh background */
