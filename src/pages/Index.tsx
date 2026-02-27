@@ -100,6 +100,7 @@ const Index = () => {
   const { ref: ctaRef, inView: ctaInView } = useInView(0.2);
 
   const parallax = useParallax(0.4);
+  const { ref: heroContentRef, inView: heroInView } = useInView(0.05);
   const filterRow1 = divisions.slice(0, 6);
   const filterRow2 = divisions.slice(6);
 
@@ -122,73 +123,38 @@ const Index = () => {
         <div className="absolute inset-0 mesh-bg pointer-events-none" />
         <div className="absolute top-1/3 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[500px] rounded-full bg-blue/5 blur-[120px] pointer-events-none" />
 
-        <div className="relative z-10 text-center px-6 max-w-5xl mx-auto">
-          <div className="flex justify-center mb-8 animate-fade-in-up" style={{ animationDelay: "0.1s" }}>
-            <span className="section-label">
-              <Mic className="w-3 h-3" />
-              Australia's Premier Infrastructure Podcast Network
-            </span>
+        <div className="relative z-10 text-center px-6 max-w-5xl mx-auto" ref={heroContentRef}>
+          <div style={{ opacity: heroInView ? 1 : 0, transform: heroInView ? "translateY(0)" : "translateY(32px)", transition: "opacity 0.7s ease 0ms, transform 0.7s ease 0ms" }} className="flex justify-center mb-8">
+            <span className="section-label"><Mic className="w-3 h-3" />Australia's Premier Infrastructure Podcast Network</span>
           </div>
-          <h1
-            className="font-display font-extrabold text-foreground leading-[0.95] tracking-tight mb-6 animate-fade-in-up"
-            style={{ animationDelay: "0.25s", opacity: 0 }}
-          >
-            <span className="block text-5xl md:text-7xl lg:text-[5.5rem]">Industry Intelligence</span>
-            <span className="block text-5xl md:text-7xl lg:text-[5.5rem] bg-gradient-to-r from-blue via-blue-glow to-violet bg-clip-text text-transparent mt-1">
-              Across 12 Divisions
-            </span>
-          </h1>
-          <p
-            className="font-body text-lg md:text-xl text-muted-foreground mb-2 max-w-2xl mx-auto leading-relaxed animate-fade-in-up"
-            style={{ animationDelay: "0.4s", opacity: 0 }}
-          >
-            Expert conversations across every discipline of the built environment — architecture, civils, legal, and beyond.
-          </p>
-          <p
-            className="font-body text-xs tracking-[0.2em] uppercase text-gold/80 mb-10 animate-fade-in-up"
-            style={{ animationDelay: "0.5s", opacity: 0 }}
-          >
-            Powered by Vision Infrastructure Group Services
-          </p>
-          <div
-            className="flex flex-col sm:flex-row items-center justify-center gap-4 mb-14 animate-fade-in-up"
-            style={{ animationDelay: "0.6s", opacity: 0 }}
-          >
-            <a
-              href="#divisions"
-              className="inline-flex items-center gap-2.5 gradient-blue px-8 py-4 rounded-xl font-body text-sm font-semibold text-white hover:opacity-90 transition-all shadow-[0_0_24px_hsl(217_91%_60%_/_0.35)] hover:shadow-[0_0_36px_hsl(217_91%_60%_/_0.55)] hover:-translate-y-0.5"
-            >
-              <Play className="w-4 h-4" />
-              Explore Shows
+          <div style={{ opacity: heroInView ? 1 : 0, transform: heroInView ? "translateY(0)" : "translateY(32px)", transition: "opacity 0.7s ease 140ms, transform 0.7s ease 140ms" }}>
+            <h1 className="font-display font-extrabold text-foreground leading-[0.95] tracking-tight mb-6">
+              <span className="block text-5xl md:text-7xl lg:text-[5.5rem]">Industry Intelligence</span>
+              <span className="block text-5xl md:text-7xl lg:text-[5.5rem] bg-gradient-to-r from-blue via-blue-glow to-violet bg-clip-text text-transparent mt-1">Across 12 Divisions</span>
+            </h1>
+          </div>
+          <div style={{ opacity: heroInView ? 1 : 0, transform: heroInView ? "translateY(0)" : "translateY(32px)", transition: "opacity 0.7s ease 260ms, transform 0.7s ease 260ms" }}>
+            <p className="font-body text-lg md:text-xl text-muted-foreground mb-2 max-w-2xl mx-auto leading-relaxed">
+              Expert conversations across every discipline of the built environment — architecture, civils, legal, and beyond.
+            </p>
+          </div>
+          <div style={{ opacity: heroInView ? 1 : 0, transform: heroInView ? "translateY(0)" : "translateY(32px)", transition: "opacity 0.7s ease 340ms, transform 0.7s ease 340ms" }}>
+            <p className="font-body text-xs tracking-[0.2em] uppercase text-gold/80 mb-10">Powered by Vision Infrastructure Group Services</p>
+          </div>
+          <div style={{ opacity: heroInView ? 1 : 0, transform: heroInView ? "translateY(0)" : "translateY(32px)", transition: "opacity 0.7s ease 420ms, transform 0.7s ease 420ms" }} className="flex flex-col sm:flex-row items-center justify-center gap-4 mb-14">
+            <a href="#divisions" className="inline-flex items-center gap-2.5 gradient-blue px-8 py-4 rounded-xl font-body text-sm font-semibold text-white hover:opacity-90 transition-all shadow-[0_0_24px_hsl(217_91%_60%_/_0.35)] hover:shadow-[0_0_36px_hsl(217_91%_60%_/_0.55)] hover:-translate-y-0.5">
+              <Play className="w-4 h-4" />Explore Shows
             </a>
-            <a
-              href="https://www.vigs.com.au"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-2.5 px-8 py-4 rounded-xl font-body text-sm font-semibold text-foreground border border-border/80 hover:border-blue/40 hover:bg-surface transition-all hover:-translate-y-0.5"
-            >
-              Partner With Us
-              <ChevronRight className="w-4 h-4" />
+            <a href="https://www.vigs.com.au" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2.5 px-8 py-4 rounded-xl font-body text-sm font-semibold text-foreground border border-border/80 hover:border-blue/40 hover:bg-surface transition-all hover:-translate-y-0.5">
+              Partner With Us<ChevronRight className="w-4 h-4" />
             </a>
           </div>
-          <div
-            className="flex items-center justify-center gap-8 md:gap-14 text-center animate-fade-in-up"
-            style={{ animationDelay: "0.75s", opacity: 0 }}
-          >
-            <div>
-              <div className="font-display text-2xl font-bold text-foreground">12</div>
-              <div className="font-body text-xs text-muted-foreground tracking-wide mt-0.5">Expert Shows</div>
-            </div>
+          <div style={{ opacity: heroInView ? 1 : 0, transform: heroInView ? "translateY(0)" : "translateY(32px)", transition: "opacity 0.7s ease 520ms, transform 0.7s ease 520ms" }} className="flex items-center justify-center gap-8 md:gap-14 text-center">
+            <div><div className="font-display text-2xl font-bold text-foreground">12</div><div className="font-body text-xs text-muted-foreground tracking-wide mt-0.5">Expert Shows</div></div>
             <div className="w-px h-8 bg-border" />
-            <div>
-              <div className="font-display text-2xl font-bold text-foreground">Independent</div>
-              <div className="font-body text-xs text-muted-foreground tracking-wide mt-0.5">Authority Channels</div>
-            </div>
+            <div><div className="font-display text-2xl font-bold text-foreground">Independent</div><div className="font-body text-xs text-muted-foreground tracking-wide mt-0.5">Authority Channels</div></div>
             <div className="w-px h-8 bg-border" />
-            <div>
-              <div className="font-display text-2xl font-bold text-gold">VIGS</div>
-              <div className="font-body text-xs text-muted-foreground tracking-wide mt-0.5">Platform</div>
-            </div>
+            <div><div className="font-display text-2xl font-bold text-gold">VIGS</div><div className="font-body text-xs text-muted-foreground tracking-wide mt-0.5">Platform</div></div>
           </div>
         </div>
 
