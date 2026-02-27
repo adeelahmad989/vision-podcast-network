@@ -1,4 +1,5 @@
 import { useState, useEffect } from "react";
+import { useParallax } from "@/hooks/use-parallax";
 import { Link } from "react-router-dom";
 import { ArrowDown, ChevronRight, Play, Users, Headphones, Globe2, TrendingUp, Mic } from "lucide-react";
 import heroBg from "@/assets/hero-bg.jpg";
@@ -98,6 +99,7 @@ const Index = () => {
   const { ref: aboutRightRef, inView: aboutRightInView } = useInView(0.1);
   const { ref: ctaRef, inView: ctaInView } = useInView(0.2);
 
+  const parallax = useParallax(0.4);
   const filterRow1 = divisions.slice(0, 6);
   const filterRow2 = divisions.slice(6);
 
@@ -108,8 +110,12 @@ const Index = () => {
       {/* ─── HERO ──────────────────────────────────────────────── */}
       <section className="relative min-h-screen flex items-center justify-center overflow-hidden">
         <div
-          className="absolute inset-0 bg-cover bg-center bg-no-repeat scale-105"
-          style={{ backgroundImage: `url(${heroBg})` }}
+          className="absolute inset-0 bg-cover bg-center bg-no-repeat scale-110"
+          style={{
+            backgroundImage: `url(${heroBg})`,
+            transform: `scale(1.1) translateY(${parallax}px)`,
+            willChange: "transform",
+          }}
         />
         <div className="absolute inset-0 bg-[hsl(222_20%_6%_/_0.82)]" />
         <div className="absolute inset-0 bg-gradient-to-b from-[hsl(222_20%_6%_/_0.3)] via-transparent to-background" />

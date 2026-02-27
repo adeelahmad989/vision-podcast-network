@@ -1,4 +1,5 @@
 import { useState, useEffect } from "react";
+import { useParallax } from "@/hooks/use-parallax";
 import { useParams, Link } from "react-router-dom";
 import {
   ArrowLeft, Rss, ExternalLink, Headphones,
@@ -80,6 +81,8 @@ const DivisionPage = () => {
   const { ref: episodesRef, inView: episodesInView } = useInView(0.05);
   const { ref: otherRef, inView: otherInView } = useInView(0.15);
 
+  const parallax = useParallax(0.4);
+
   const handleSync = async () => {
     setSyncing(true);
     setSyncStatus("idle");
@@ -149,8 +152,12 @@ const DivisionPage = () => {
       <section className="relative min-h-[70vh] flex items-end overflow-hidden">
         {/* Background image */}
         <div
-          className="absolute inset-0 bg-cover bg-center bg-no-repeat scale-105"
-          style={{ backgroundImage: `url(${division.image})` }}
+          className="absolute inset-0 bg-cover bg-center bg-no-repeat scale-110"
+          style={{
+            backgroundImage: `url(${division.image})`,
+            transform: `scale(1.1) translateY(${parallax}px)`,
+            willChange: "transform",
+          }}
         />
         {/* Overlays */}
         <div className="absolute inset-0 bg-[hsl(222_20%_6%_/_0.6)]" />
