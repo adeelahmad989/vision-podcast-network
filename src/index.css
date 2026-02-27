@@ -279,4 +279,18 @@
     from { transform: scaleY(0.3); }
     to   { transform: scaleY(1); }
   }
+
+  @keyframes float {
+    0%, 100% { transform: translateY(0px) rotate(var(--tw-rotate, 0deg)); }
+    50%       { transform: translateY(-12px) rotate(var(--tw-rotate, 0deg)); }
+  }
+
+  @keyframes pulse-glow {
+    0%, 100% { box-shadow: 0 0 28px hsl(217 91% 60% / 0.4); }
+    50%       { box-shadow: 0 0 48px hsl(217 91% 60% / 0.7); }
+  }
+
+  .animate-pulse-glow {
+    animation: pulse-glow 2.5s ease-in-out infinite;
+  }
 }
