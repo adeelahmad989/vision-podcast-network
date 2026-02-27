@@ -11,6 +11,10 @@ import DivisionCard from "@/components/DivisionCard";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import SubscribeSection from "@/components/SubscribeSection";
+import WhySection from "@/components/WhySection";
+import BrandArchitectureBar from "@/components/BrandArchitectureBar";
+import SocialProofSection from "@/components/SocialProofSection";
+import HeroWaveform from "@/components/HeroWaveform";
 
 /* ── Animated counter ────────────────────────────────────── */
 function useCounter(target: number, duration = 1600, trigger: boolean) {
@@ -29,18 +33,10 @@ function useCounter(target: number, duration = 1600, trigger: boolean) {
   return count;
 }
 
-/* ── Reveal wrapper – fades + slides children on scroll ─── */
+/* ── Reveal wrapper ─────────────────────────────────────── */
 const Reveal = ({
-  children,
-  className = "",
-  delay = 0,
-  inView,
-}: {
-  children: React.ReactNode;
-  className?: string;
-  delay?: number;
-  inView: boolean;
-}) => (
+  children, className = "", delay = 0, inView,
+}: { children: React.ReactNode; className?: string; delay?: number; inView: boolean; }) => (
   <div
     className={className}
     style={{
@@ -56,9 +52,7 @@ const Reveal = ({
 /* ── Stat card ───────────────────────────────────────────── */
 const StatCard = ({
   icon: Icon, value, suffix, label, triggered, delay,
-}: {
-  icon: React.ElementType; value: number; suffix: string; label: string; triggered: boolean; delay: number;
-}) => {
+}: { icon: React.ElementType; value: number; suffix: string; label: string; triggered: boolean; delay: number; }) => {
   const count = useCounter(value, 1600, triggered);
   return (
     <div
@@ -88,7 +82,6 @@ const Index = () => {
     episodeLimit
   );
 
-  // Per-section IntersectionObserver refs
   const { ref: statsRef, inView: statsInView } = useInView(0.15);
   const { ref: statsHeaderRef, inView: statsHeaderInView } = useInView(0.2);
   const { ref: divisionsHeaderRef, inView: divisionsHeaderInView } = useInView(0.2);
@@ -106,10 +99,21 @@ const Index = () => {
 
   return (
     <div className="min-h-screen bg-background overflow-x-hidden">
+      {/* Global noise texture */}
+      <div
+        className="fixed inset-0 pointer-events-none z-0 opacity-[0.018]"
+        style={{
+          backgroundImage: `url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E")`,
+          backgroundRepeat: "repeat",
+          backgroundSize: "128px",
+        }}
+      />
+
       <Navbar />
 
       {/* ─── HERO ──────────────────────────────────────────────── */}
       <section className="relative min-h-screen flex items-center justify-center overflow-hidden">
+        {/* BG parallax */}
         <div
           className="absolute inset-0 bg-cover bg-center bg-no-repeat scale-110"
           style={{
@@ -118,38 +122,85 @@ const Index = () => {
             willChange: "transform",
           }}
         />
-        <div className="absolute inset-0 bg-[hsl(222_20%_6%_/_0.82)]" />
+        <div className="absolute inset-0 bg-[hsl(222_20%_6%_/_0.84)]" />
         <div className="absolute inset-0 bg-gradient-to-b from-[hsl(222_20%_6%_/_0.3)] via-transparent to-background" />
         <div className="absolute inset-0 mesh-bg pointer-events-none" />
-        <div className="absolute top-1/3 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[500px] rounded-full bg-blue/5 blur-[120px] pointer-events-none" />
+
+        {/* Deep radial glow layers */}
+        <div className="absolute top-1/3 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[900px] h-[600px] rounded-full bg-blue/6 blur-[140px] pointer-events-none" />
+        <div className="absolute top-2/3 left-1/4 w-[400px] h-[400px] rounded-full bg-violet/5 blur-[120px] pointer-events-none" />
+
+        {/* Floating geometric accent shapes */}
+        <div
+          className="absolute top-[18%] left-[8%] w-24 h-24 rounded-2xl border border-blue/10 bg-blue/3 rotate-12 pointer-events-none"
+          style={{ animation: "float 8s ease-in-out infinite" }}
+        />
+        <div
+          className="absolute bottom-[22%] right-[7%] w-16 h-16 rounded-xl border border-violet/10 bg-violet/3 -rotate-6 pointer-events-none"
+          style={{ animation: "float 10s ease-in-out infinite 2s" }}
+        />
+        <div
+          className="absolute top-[55%] left-[5%] w-10 h-10 rounded-lg border border-gold/10 rotate-45 pointer-events-none"
+          style={{ animation: "float 12s ease-in-out infinite 1s" }}
+        />
 
         <div className="relative z-10 text-center px-6 max-w-5xl mx-auto" ref={heroContentRef}>
-          <div style={{ opacity: heroInView ? 1 : 0, transform: heroInView ? "translateY(0)" : "translateY(32px)", transition: "opacity 0.7s ease 0ms, transform 0.7s ease 0ms" }} className="flex justify-center mb-8">
+          {/* Badge */}
+          <div style={{ opacity: heroInView ? 1 : 0, transform: heroInView ? "translateY(0)" : "translateY(32px)", transition: "opacity 0.7s ease 0ms, transform 0.7s ease 0ms" }} className="flex justify-center mb-6">
             <span className="section-label"><Mic className="w-3 h-3" />Australia's Premier Infrastructure Podcast Network</span>
           </div>
+
+          {/* Waveform accent */}
+          <div style={{ opacity: heroInView ? 1 : 0, transition: "opacity 0.7s ease 60ms" }} className="flex justify-center mb-5">
+            <HeroWaveform />
+          </div>
+
+          {/* Headline */}
           <div style={{ opacity: heroInView ? 1 : 0, transform: heroInView ? "translateY(0)" : "translateY(32px)", transition: "opacity 0.7s ease 140ms, transform 0.7s ease 140ms" }}>
-            <h1 className="font-display font-extrabold text-foreground leading-[0.95] tracking-tight mb-6">
-              <span className="block text-5xl md:text-7xl lg:text-[5.5rem]">Industry Intelligence</span>
-              <span className="block text-5xl md:text-7xl lg:text-[5.5rem] bg-gradient-to-r from-blue via-blue-glow to-violet bg-clip-text text-transparent mt-1">Across 12 Divisions</span>
+            <h1 className="font-display font-extrabold text-foreground leading-[0.93] tracking-[-0.03em] mb-4">
+              <span className="block text-[clamp(2.8rem,8vw,6rem)]">A Global Podcast Network</span>
+              <span className="block text-[clamp(2.8rem,8vw,6rem)] bg-gradient-to-r from-blue via-blue-glow to-violet bg-clip-text text-transparent mt-1">Powered by Vision</span>
             </h1>
           </div>
-          <div style={{ opacity: heroInView ? 1 : 0, transform: heroInView ? "translateY(0)" : "translateY(32px)", transition: "opacity 0.7s ease 260ms, transform 0.7s ease 260ms" }}>
-            <p className="font-body text-lg md:text-xl text-muted-foreground mb-2 max-w-2xl mx-auto leading-relaxed">
+
+          {/* Tagline */}
+          <div style={{ opacity: heroInView ? 1 : 0, transform: heroInView ? "translateY(0)" : "translateY(32px)", transition: "opacity 0.7s ease 240ms, transform 0.7s ease 240ms" }}>
+            <p className="font-display text-lg md:text-xl font-medium text-foreground/80 mb-2 max-w-xl mx-auto leading-relaxed tracking-tight">
+              Building Influence, Authority &amp; Reach Through Strategic Media.
+            </p>
+          </div>
+
+          {/* Sub */}
+          <div style={{ opacity: heroInView ? 1 : 0, transform: heroInView ? "translateY(0)" : "translateY(32px)", transition: "opacity 0.7s ease 310ms, transform 0.7s ease 310ms" }}>
+            <p className="font-body text-sm md:text-base text-muted-foreground mb-2 max-w-2xl mx-auto leading-relaxed">
               Expert conversations across every discipline of the built environment — architecture, civils, legal, and beyond.
             </p>
           </div>
-          <div style={{ opacity: heroInView ? 1 : 0, transform: heroInView ? "translateY(0)" : "translateY(32px)", transition: "opacity 0.7s ease 340ms, transform 0.7s ease 340ms" }}>
-            <p className="font-body text-xs tracking-[0.2em] uppercase text-gold/80 mb-10">Powered by Vision Infrastructure Group Services</p>
+
+          <div style={{ opacity: heroInView ? 1 : 0, transform: heroInView ? "translateY(0)" : "translateY(32px)", transition: "opacity 0.7s ease 370ms, transform 0.7s ease 370ms" }}>
+            <p className="font-body text-xs tracking-[0.22em] uppercase text-gold/80 mb-10">Powered by Vision Infrastructure Group Services</p>
           </div>
-          <div style={{ opacity: heroInView ? 1 : 0, transform: heroInView ? "translateY(0)" : "translateY(32px)", transition: "opacity 0.7s ease 420ms, transform 0.7s ease 420ms" }} className="flex flex-col sm:flex-row items-center justify-center gap-4 mb-14">
-            <a href="#divisions" className="inline-flex items-center gap-2.5 gradient-blue px-8 py-4 rounded-xl font-body text-sm font-semibold text-white hover:opacity-90 transition-all shadow-[0_0_24px_hsl(217_91%_60%_/_0.35)] hover:shadow-[0_0_36px_hsl(217_91%_60%_/_0.55)] hover:-translate-y-0.5">
+
+          {/* CTAs */}
+          <div style={{ opacity: heroInView ? 1 : 0, transform: heroInView ? "translateY(0)" : "translateY(32px)", transition: "opacity 0.7s ease 440ms, transform 0.7s ease 440ms" }} className="flex flex-col sm:flex-row items-center justify-center gap-4 mb-14">
+            <a
+              href="#divisions"
+              className="inline-flex items-center gap-2.5 gradient-blue px-8 py-4 rounded-xl font-body text-sm font-semibold text-white hover:opacity-90 transition-all duration-300 shadow-[0_0_28px_hsl(217_91%_60%_/_0.38)] hover:shadow-[0_0_44px_hsl(217_91%_60%_/_0.58)] hover:-translate-y-0.5 active:translate-y-0"
+            >
               <Play className="w-4 h-4" />Explore Shows
             </a>
-            <a href="https://www.vigs.com.au" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2.5 px-8 py-4 rounded-xl font-body text-sm font-semibold text-foreground border border-border/80 hover:border-blue/40 hover:bg-surface transition-all hover:-translate-y-0.5">
+            <a
+              href="https://www.vigs.com.au"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2.5 px-8 py-4 rounded-xl font-body text-sm font-semibold text-foreground border border-border/80 hover:border-blue/40 hover:bg-surface transition-all duration-300 hover:-translate-y-0.5 active:translate-y-0"
+            >
               Partner With Us<ChevronRight className="w-4 h-4" />
             </a>
           </div>
-          <div style={{ opacity: heroInView ? 1 : 0, transform: heroInView ? "translateY(0)" : "translateY(32px)", transition: "opacity 0.7s ease 520ms, transform 0.7s ease 520ms" }} className="flex items-center justify-center gap-8 md:gap-14 text-center">
+
+          {/* Stats bar */}
+          <div style={{ opacity: heroInView ? 1 : 0, transform: heroInView ? "translateY(0)" : "translateY(32px)", transition: "opacity 0.7s ease 540ms, transform 0.7s ease 540ms" }} className="flex items-center justify-center gap-8 md:gap-14 text-center">
             <div><div className="font-display text-2xl font-bold text-foreground">12</div><div className="font-body text-xs text-muted-foreground tracking-wide mt-0.5">Expert Shows</div></div>
             <div className="w-px h-8 bg-border" />
             <div><div className="font-display text-2xl font-bold text-foreground">Independent</div><div className="font-body text-xs text-muted-foreground tracking-wide mt-0.5">Authority Channels</div></div>
@@ -158,10 +209,18 @@ const Index = () => {
           </div>
         </div>
 
-        <div className="absolute bottom-8 left-1/2 -translate-x-1/2 animate-bounce opacity-50">
+        {/* Hero bottom divider */}
+        <div className="absolute bottom-0 left-0 right-0 h-px divider-blue" />
+        <div className="absolute bottom-10 left-1/2 -translate-x-1/2 animate-bounce opacity-40">
           <ArrowDown className="w-5 h-5 text-muted-foreground" />
         </div>
       </section>
+
+      {/* ─── BRAND ARCHITECTURE BAR ─────────────────────────────── */}
+      <BrandArchitectureBar />
+
+      {/* ─── WHY SECTION ────────────────────────────────────────── */}
+      <WhySection />
 
       {/* ─── TRUST / STATS ──────────────────────────────────────── */}
       <section className="py-20 bg-surface/50 border-y border-border/50" ref={statsRef}>
@@ -177,16 +236,16 @@ const Index = () => {
               </h2>
             </Reveal>
             <Reveal inView={statsHeaderInView} delay={200}>
-              <p className="font-body text-base text-muted-foreground max-w-xl mx-auto">
+              <p className="font-body text-base text-muted-foreground max-w-[640px] mx-auto leading-relaxed">
                 Trusted by practitioners, developers, and decision-makers across Australia's built environment sector.
               </p>
             </Reveal>
           </div>
           <div className="grid grid-cols-2 md:grid-cols-4 gap-4 max-w-4xl mx-auto">
-            <StatCard icon={Mic}       value={12} suffix="+"  label="Division Shows"    triggered={statsInView} delay={0}   />
-            <StatCard icon={Headphones} value={50} suffix="K+" label="Total Downloads"  triggered={statsInView} delay={100} />
-            <StatCard icon={Users}     value={15} suffix="K+" label="Active Listeners"  triggered={statsInView} delay={200} />
-            <StatCard icon={Globe2}    value={40} suffix="+"  label="Countries Reached" triggered={statsInView} delay={300} />
+            <StatCard icon={Mic}        value={12} suffix="+"  label="Division Shows"    triggered={statsInView} delay={0}   />
+            <StatCard icon={Headphones} value={50} suffix="K+" label="Total Downloads"   triggered={statsInView} delay={100} />
+            <StatCard icon={Users}      value={15} suffix="K+" label="Active Listeners"  triggered={statsInView} delay={200} />
+            <StatCard icon={Globe2}     value={40} suffix="+"  label="Countries Reached" triggered={statsInView} delay={300} />
           </div>
         </div>
       </section>
@@ -205,7 +264,7 @@ const Index = () => {
               </h2>
             </Reveal>
             <Reveal inView={divisionsHeaderInView} delay={220}>
-              <p className="font-body text-base text-muted-foreground max-w-2xl leading-relaxed">
+              <p className="font-body text-base text-muted-foreground max-w-[640px] leading-relaxed">
                 Each division operates as its own independent podcast channel — a specialised voice of authority within its infrastructure discipline.
               </p>
             </Reveal>
@@ -227,6 +286,9 @@ const Index = () => {
           </div>
         </div>
       </section>
+
+      {/* ─── SOCIAL PROOF ───────────────────────────────────────── */}
+      <SocialProofSection />
 
       {/* ─── LATEST EPISODES ────────────────────────────────────── */}
       <section id="episodes" className="py-24 bg-navy/60">
@@ -352,10 +414,10 @@ const Index = () => {
                 </h2>
               </Reveal>
               <Reveal inView={aboutLeftInView} delay={180}>
-                <p className="font-body text-base text-muted-foreground leading-relaxed mb-5">
+                <p className="font-body text-base text-muted-foreground leading-relaxed mb-5 max-w-[600px]">
                   Vision Podcast Network is the authoritative voice of Vision Infrastructure Group Services — a platform built for professionals across every discipline of the built environment.
                 </p>
-                <p className="font-body text-base text-muted-foreground leading-relaxed mb-8">
+                <p className="font-body text-base text-muted-foreground leading-relaxed mb-8 max-w-[600px]">
                   Each of our 12 independent division shows delivers specialised expertise — from architecture and surveying to advisory and legal — creating the most comprehensive infrastructure podcast network in Australia.
                 </p>
               </Reveal>
@@ -411,32 +473,33 @@ const Index = () => {
       </section>
 
       {/* ─── PREMIUM CTA BLOCK ──────────────────────────────────── */}
-      <section className="py-24 relative overflow-hidden" ref={ctaRef}>
-        <div className="absolute inset-0 bg-gradient-to-br from-[hsl(217_91%_12%)] via-[hsl(222_20%_8%)] to-[hsl(262_30%_10%)]" />
+      <section className="py-28 relative overflow-hidden" ref={ctaRef}>
+        <div className="absolute inset-0 bg-gradient-to-br from-[hsl(217_91%_10%)] via-[hsl(222_20%_7%)] to-[hsl(262_30%_9%)]" />
         <div className="absolute inset-0 mesh-bg pointer-events-none" />
-        <div className="absolute top-1/2 left-1/4 -translate-y-1/2 w-96 h-96 rounded-full bg-blue/8 blur-[100px] pointer-events-none" />
-        <div className="absolute top-1/2 right-1/4 -translate-y-1/2 w-80 h-80 rounded-full bg-violet/8 blur-[100px] pointer-events-none" />
-        <div className="absolute top-0 left-0 right-0 h-px divider-blue" />
+        {/* Shadow hierarchy */}
+        <div className="absolute top-1/2 left-1/3 -translate-y-1/2 w-[500px] h-[500px] rounded-full bg-blue/10 blur-[120px] pointer-events-none" />
+        <div className="absolute top-1/2 right-1/3 -translate-y-1/2 w-[400px] h-[400px] rounded-full bg-violet/10 blur-[100px] pointer-events-none" />
+        <div className="absolute top-0 left-0 right-0 h-px" style={{ background: "linear-gradient(90deg, transparent 0%, hsl(38 92% 55% / 0.4) 50%, transparent 100%)" }} />
         <div className="absolute bottom-0 left-0 right-0 h-px divider-blue" />
 
         <div className="relative container mx-auto px-6 text-center max-w-3xl">
           <Reveal inView={ctaInView} delay={0}>
             <span className="section-label mb-6 inline-flex">
               <TrendingUp className="w-3 h-3" />
-              Partner With The Network
+              Build Authority Through Podcasting
             </span>
           </Reveal>
           <Reveal inView={ctaInView} delay={120}>
-            <h2 className="font-display text-3xl md:text-5xl font-extrabold text-foreground mt-6 mb-6 tracking-tight leading-tight">
-              Launch, Scale & Monetize Your{" "}
+            <h2 className="font-display text-3xl md:text-[3.25rem] font-extrabold text-foreground mt-6 mb-5 tracking-[-0.025em] leading-tight">
+              Ready to Build Authority{" "}
               <span className="bg-gradient-to-r from-blue via-blue-glow to-violet bg-clip-text text-transparent">
-                Podcast With Us
+                Through Podcasting?
               </span>
             </h2>
           </Reveal>
           <Reveal inView={ctaInView} delay={220}>
-            <p className="font-body text-base md:text-lg text-muted-foreground mb-10 leading-relaxed">
-              Join Australia's most credible infrastructure podcast network. Access 12 established audience channels, professional production support, and a media platform built for industry authority.
+            <p className="font-body text-base md:text-lg text-muted-foreground mb-10 leading-relaxed max-w-[600px] mx-auto">
+              For creators, brands and organisations ready to scale influence. Access established audience channels, professional production, and a media platform built for industry authority.
             </p>
           </Reveal>
           <Reveal inView={ctaInView} delay={320}>
@@ -445,14 +508,14 @@ const Index = () => {
                 href="https://www.vigs.com.au"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2.5 gradient-blue px-8 py-4 rounded-xl font-body text-sm font-semibold text-white hover:opacity-90 transition-all shadow-[0_0_32px_hsl(217_91%_60%_/_0.4)] hover:shadow-[0_0_48px_hsl(217_91%_60%_/_0.6)] hover:-translate-y-0.5 animate-pulse-glow"
+                className="inline-flex items-center gap-2.5 gradient-blue px-9 py-4 rounded-xl font-body text-sm font-semibold text-white transition-all duration-300 shadow-[0_0_36px_hsl(217_91%_60%_/_0.45)] hover:shadow-[0_0_52px_hsl(217_91%_60%_/_0.65)] hover:-translate-y-0.5 active:translate-y-0"
               >
-                Partner With VIGS
+                Start a Conversation
                 <ChevronRight className="w-4 h-4" />
               </a>
               <button
                 onClick={() => document.getElementById("subscribe")?.scrollIntoView({ behavior: "smooth" })}
-                className="inline-flex items-center gap-2 px-8 py-4 rounded-xl font-body text-sm font-semibold text-foreground border border-border/80 hover:border-blue/40 hover:bg-surface transition-all hover:-translate-y-0.5"
+                className="inline-flex items-center gap-2 px-8 py-4 rounded-xl font-body text-sm font-semibold text-foreground border border-border/80 hover:border-blue/40 hover:bg-surface transition-all duration-300 hover:-translate-y-0.5 active:translate-y-0"
               >
                 Subscribe to Updates
               </button>
