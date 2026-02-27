@@ -23,7 +23,7 @@ const WhySection = () => {
   const { ref, inView } = useInView(0.1);
 
   return (
-    <section className="py-24 bg-background relative overflow-hidden">
+    <section className="py-20 bg-background relative overflow-hidden">
       {/* Noise texture overlay */}
       <div
         className="absolute inset-0 pointer-events-none opacity-[0.025]"
@@ -39,7 +39,7 @@ const WhySection = () => {
       <div className="relative container mx-auto px-6">
         {/* Header */}
         <div
-          className="text-center mb-14"
+          className="text-center mb-10"
           style={{
             opacity: inView ? 1 : 0,
             transform: inView ? "translateY(0)" : "translateY(28px)",

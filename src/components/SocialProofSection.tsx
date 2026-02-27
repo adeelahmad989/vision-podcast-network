@@ -22,7 +22,7 @@ const SocialProofSection = () => {
   ];
 
   return (
-    <section className="py-24 bg-navy/40 relative overflow-hidden border-t border-border/30">
+    <section className="py-16 bg-navy/40 relative overflow-hidden border-t border-border/30">
       {/* Radial highlight */}
       <div className="absolute bottom-0 right-1/4 w-96 h-96 rounded-full bg-violet/5 blur-[120px] pointer-events-none" />
 
@@ -42,7 +42,7 @@ const SocialProofSection = () => {
           </div>
         </div>
 
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-4 max-w-3xl mx-auto mb-20" ref={statsRef}>
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-4 max-w-3xl mx-auto mb-12" ref={statsRef}>
           {stats.map(({ value, label }, i) => (
             <div
               key={label}
@@ -60,7 +60,7 @@ const SocialProofSection = () => {
         </div>
 
         {/* Featured On */}
-        <div className="mb-20">
+        <div className="mb-12">
           <div className="flex items-center gap-4 mb-8">
             <div className="h-px flex-1 bg-border/40" />
             <span className="font-body text-xs tracking-widest uppercase text-muted-foreground/50">Featured On</span>
