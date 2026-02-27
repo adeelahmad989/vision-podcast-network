@@ -29,7 +29,7 @@ const AdminLoginPage = () => {
       <div className="w-full max-w-md">
         {/* Brand */}
         <div className="text-center mb-10">
-          <p className="font-body text-xs tracking-widest uppercase text-gold mb-3">
+          <p className="font-body text-xs tracking-widest uppercase text-blue mb-3">
             Vision Podcast Network
           </p>
           <h1 className="font-display text-3xl font-bold text-foreground">Admin Portal</h1>
@@ -40,7 +40,7 @@ const AdminLoginPage = () => {
 
         <div className="bg-surface border border-border p-8">
           <div className="flex items-center gap-2 mb-6">
-            <Lock className="w-4 h-4 text-gold" />
+            <Lock className="w-4 h-4 text-blue" />
             <span className="font-body text-xs tracking-widest uppercase text-muted-foreground">
               Secure Sign In
             </span>
@@ -57,7 +57,7 @@ const AdminLoginPage = () => {
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="admin@example.com"
-                className="w-full bg-background border border-border hover:border-gold/40 focus:border-gold focus:outline-none px-4 py-3 font-body text-sm text-foreground placeholder:text-muted-foreground/50 transition-colors"
+                className="w-full bg-background border border-border hover:border-blue/40 focus:border-blue focus:outline-none px-4 py-3 font-body text-sm text-foreground placeholder:text-muted-foreground/50 transition-colors"
               />
             </div>
 
@@ -71,7 +71,7 @@ const AdminLoginPage = () => {
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
                 placeholder="••••••••"
-                className="w-full bg-background border border-border hover:border-gold/40 focus:border-gold focus:outline-none px-4 py-3 font-body text-sm text-foreground placeholder:text-muted-foreground/50 transition-colors"
+                className="w-full bg-background border border-border hover:border-blue/40 focus:border-blue focus:outline-none px-4 py-3 font-body text-sm text-foreground placeholder:text-muted-foreground/50 transition-colors"
               />
             </div>
 
@@ -85,7 +85,7 @@ const AdminLoginPage = () => {
             <button
               type="submit"
               disabled={loading}
-              className="gradient-gold w-full py-3.5 font-body text-sm tracking-widest uppercase font-semibold text-primary-foreground hover:opacity-90 transition-opacity flex items-center justify-center gap-2 disabled:opacity-60"
+              className="gradient-blue w-full py-3.5 font-body text-sm tracking-widest uppercase font-semibold text-white hover:opacity-90 transition-opacity flex items-center justify-center gap-2 disabled:opacity-60"
             >
               {loading ? <Loader2 className="w-4 h-4 animate-spin" /> : <Lock className="w-4 h-4" />}
               {loading ? "Signing in…" : "Sign In"}

@@ -140,7 +140,7 @@ const Index = () => {
           style={{ animation: "float 10s ease-in-out infinite 2s" }}
         />
         <div
-          className="absolute top-[55%] left-[5%] w-10 h-10 rounded-lg border border-gold/10 rotate-45 pointer-events-none"
+          className="absolute top-[55%] left-[5%] w-10 h-10 rounded-lg border border-blue/10 rotate-45 pointer-events-none"
           style={{ animation: "float 12s ease-in-out infinite 1s" }}
         />
 
@@ -178,7 +178,7 @@ const Index = () => {
           </div>
 
           <div style={{ opacity: heroInView ? 1 : 0, transform: heroInView ? "translateY(0)" : "translateY(32px)", transition: "opacity 0.7s ease 370ms, transform 0.7s ease 370ms" }}>
-            <p className="font-body text-xs tracking-[0.22em] uppercase text-gold/80 mb-8">Powered by Vision Infrastructure Group Services</p>
+            <p className="font-body text-xs tracking-[0.22em] uppercase text-blue/70 mb-8">Powered by Vision Infrastructure Group Services</p>
           </div>
 
           {/* CTAs */}
@@ -205,7 +205,7 @@ const Index = () => {
             <div className="w-px h-8 bg-border" />
             <div><div className="font-display text-2xl font-bold text-foreground">Independent</div><div className="font-body text-xs text-muted-foreground tracking-wide mt-0.5">Authority Channels</div></div>
             <div className="w-px h-8 bg-border" />
-            <div><div className="font-display text-2xl font-bold text-gold">VIGS</div><div className="font-body text-xs text-muted-foreground tracking-wide mt-0.5">Platform</div></div>
+            <div><div className="font-display text-2xl font-bold text-blue">VIGS</div><div className="font-body text-xs text-muted-foreground tracking-wide mt-0.5">Platform</div></div>
           </div>
         </div>
 
@@ -401,12 +401,12 @@ const Index = () => {
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-20 items-center">
             <div ref={aboutLeftRef}>
               <Reveal inView={aboutLeftInView} delay={0}>
-                <span className="section-label-gold">About The Network</span>
+                <span className="section-label">About The Network</span>
               </Reveal>
               <Reveal inView={aboutLeftInView} delay={100}>
                 <h2 className="font-display text-3xl md:text-4xl font-bold text-foreground mt-4 mb-6 tracking-tight">
                   The Infrastructure{" "}
-                  <span className="text-gold">Intelligence</span>{" "}
+                  <span className="text-blue">Intelligence</span>{" "}
                   Platform
                 </h2>
               </Reveal>
@@ -476,7 +476,7 @@ const Index = () => {
         {/* Shadow hierarchy */}
         <div className="absolute top-1/2 left-1/3 -translate-y-1/2 w-[500px] h-[500px] rounded-full bg-blue/10 blur-[120px] pointer-events-none" />
         <div className="absolute top-1/2 right-1/3 -translate-y-1/2 w-[400px] h-[400px] rounded-full bg-violet/10 blur-[100px] pointer-events-none" />
-        <div className="absolute top-0 left-0 right-0 h-px" style={{ background: "linear-gradient(90deg, transparent 0%, hsl(38 92% 55% / 0.4) 50%, transparent 100%)" }} />
+        <div className="absolute top-0 left-0 right-0 h-px" style={{ background: "linear-gradient(90deg, transparent 0%, hsl(174 72% 40% / 0.4) 50%, transparent 100%)" }} />
         <div className="absolute bottom-0 left-0 right-0 h-px divider-blue" />
 
         <div className="relative container mx-auto px-6 text-center max-w-3xl">

@@ -221,7 +221,7 @@ const DivisionPage = () => {
                     href={rssUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2.5 px-5 py-2.5 rounded-xl font-body text-sm font-semibold text-muted-foreground border border-border/50 bg-surface/40 backdrop-blur-sm hover:border-gold/40 hover:text-gold transition-all hover:-translate-y-0.5"
+                    className="inline-flex items-center gap-2.5 px-5 py-2.5 rounded-xl font-body text-sm font-semibold text-muted-foreground border border-border/50 bg-surface/40 backdrop-blur-sm hover:border-blue/40 hover:text-blue transition-all hover:-translate-y-0.5"
                   >
                     <Rss className="w-4 h-4" />
                     RSS Feed
@@ -286,7 +286,7 @@ const DivisionPage = () => {
                     {value}
                   </span>
                 ) : (
-                  <div className={`font-display text-base font-bold ${highlight ? "text-gold" : "text-foreground"}`}>
+                  <div className={`font-display text-base font-bold ${highlight ? "text-blue" : "text-foreground"}`}>
                     {value}
                   </div>
                 )}

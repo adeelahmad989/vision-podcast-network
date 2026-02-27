@@ -42,11 +42,6 @@
     --surface: 200 20% 11%;
     --surface-hover: 200 20% 14%;
 
-    /* Gold accent — kept for selective use */
-    --gold: 38 92% 55%;
-    --gold-light: 40 95% 68%;
-    --gold-dim: 38 60% 35%;
-
     /* Teal primary */
     --blue: 174 72% 40%;
     --blue-glow: 174 72% 52%;
@@ -66,20 +61,15 @@
     /* Gradients */
     --gradient-hero: linear-gradient(135deg, hsl(200 30% 4% / 0.9) 0%, hsl(200 25% 6% / 0.95) 100%);
     --gradient-card: linear-gradient(145deg, hsl(200 20% 11%) 0%, hsl(200 22% 8%) 100%);
-    --gradient-gold: linear-gradient(135deg, hsl(38 92% 58%) 0%, hsl(34 85% 44%) 100%);
     --gradient-blue: linear-gradient(135deg, hsl(174 72% 40%) 0%, hsl(152 60% 45%) 100%);
     --gradient-divider: linear-gradient(90deg, transparent 0%, hsl(174 72% 40% / 0.35) 50%, transparent 100%);
-    --gradient-divider-gold: linear-gradient(90deg, transparent 0%, hsl(38 92% 55% / 0.35) 50%, transparent 100%);
     --gradient-mesh: radial-gradient(ellipse at 20% 50%, hsl(174 72% 40% / 0.07) 0%, transparent 60%), radial-gradient(ellipse at 80% 20%, hsl(152 60% 45% / 0.06) 0%, transparent 50%);
 
     /* Glows */
     --glow-blue: 0 0 40px hsl(174 72% 40% / 0.25), 0 0 80px hsl(174 72% 40% / 0.12);
-    --glow-gold: 0 0 40px hsl(38 92% 55% / 0.2), 0 0 80px hsl(38 92% 55% / 0.08);
     --glow-violet: 0 0 40px hsl(152 60% 45% / 0.2);
 
-    /* Shadows */
     --shadow-card: 0 8px 32px hsl(200 30% 3% / 0.6), 0 2px 8px hsl(200 30% 3% / 0.3);
-    --shadow-gold: 0 0 24px hsl(38 92% 55% / 0.2);
     --shadow-lift: 0 20px 60px hsl(200 30% 3% / 0.5), 0 8px 20px hsl(200 30% 3% / 0.3);
 
     /* Sidebar */
@@ -121,14 +111,6 @@
     font-family: var(--font-body);
   }
 
-  .text-gold {
-    color: hsl(var(--gold));
-  }
-
-  .text-gold-light {
-    color: hsl(var(--gold-light));
-  }
-
   .text-blue {
     color: hsl(var(--blue));
   }
@@ -149,16 +131,8 @@
     background-color: hsl(var(--navy-deep));
   }
 
-  .border-gold {
-    border-color: hsl(var(--gold));
-  }
-
   .border-divider {
     border-color: hsl(var(--divider));
-  }
-
-  .gradient-gold {
-    background: var(--gradient-gold);
   }
 
   .gradient-blue {
@@ -167,10 +141,6 @@
 
   .gradient-mesh {
     background: var(--gradient-mesh);
-  }
-
-  .shadow-gold {
-    box-shadow: var(--shadow-gold);
   }
 
   .shadow-card {
@@ -183,16 +153,6 @@
 
   .glow-blue {
     box-shadow: var(--glow-blue);
-  }
-
-  .glow-gold {
-    box-shadow: var(--glow-gold);
-  }
-
-  .divider-gold {
-    background: var(--gradient-divider-gold);
-    height: 1px;
-    width: 100%;
   }
 
   .divider-blue {
@@ -221,7 +181,7 @@
     background:
       radial-gradient(ellipse at 15% 40%, hsl(174 72% 40% / 0.07) 0%, transparent 55%),
       radial-gradient(ellipse at 85% 15%, hsl(152 60% 45% / 0.06) 0%, transparent 50%),
-      radial-gradient(ellipse at 50% 90%, hsl(38 92% 55% / 0.04) 0%, transparent 50%);
+      radial-gradient(ellipse at 50% 90%, hsl(152 60% 45% / 0.04) 0%, transparent 50%);
   }
 
   /* Hide Lovable badge */
@@ -256,15 +216,6 @@
     padding: 0.3rem 0.85rem;
     border: 1px solid hsl(var(--blue) / 0.25);
     background: hsl(var(--blue) / 0.07);
-    border-radius: 100px;
-  }
-
-  .section-label-gold {
-    @apply inline-flex items-center gap-2 font-body text-xs tracking-[0.2em] uppercase;
-    color: hsl(var(--gold));
-    padding: 0.3rem 0.85rem;
-    border: 1px solid hsl(var(--gold) / 0.25);
-    background: hsl(var(--gold) / 0.07);
     border-radius: 100px;
   }
 

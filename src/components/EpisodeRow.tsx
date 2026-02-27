@@ -11,11 +11,11 @@ const EpisodeRow = ({ episode, showDivisionTag = true }: EpisodeRowProps) => {
   const division = divisions.find((d) => d.slug === episode.divisionSlug);
 
   return (
-    <div className="group flex items-start gap-5 p-5 border border-border hover:border-gold/30 bg-surface hover:bg-surface-hover transition-all duration-200">
+    <div className="group flex items-start gap-5 p-5 border border-border hover:border-blue/30 bg-surface hover:bg-surface-hover transition-all duration-200">
       {/* Play Button */}
       <button
         aria-label="Play episode"
-        className="shrink-0 w-11 h-11 border border-gold/40 hover:border-gold flex items-center justify-center text-gold hover:bg-gold hover:text-primary-foreground transition-all duration-200 mt-0.5"
+        className="shrink-0 w-11 h-11 border border-blue/40 hover:border-blue flex items-center justify-center text-blue hover:bg-blue hover:text-white transition-all duration-200 mt-0.5"
       >
         <Play className="w-4 h-4 ml-0.5" />
       </button>
@@ -25,12 +25,12 @@ const EpisodeRow = ({ episode, showDivisionTag = true }: EpisodeRowProps) => {
         {showDivisionTag && division && (
           <Link
             to={`/divisions/${division.slug}`}
-            className="inline-block font-body text-[10px] tracking-[0.2em] uppercase text-gold hover:text-gold-light mb-1 transition-colors"
+            className="inline-block font-body text-[10px] tracking-[0.2em] uppercase text-blue hover:text-blue-glow mb-1 transition-colors"
           >
             {division.shortName}
           </Link>
         )}
-        <h4 className="font-display text-base font-semibold text-foreground group-hover:text-gold transition-colors leading-snug mb-1">
+        <h4 className="font-display text-base font-semibold text-foreground group-hover:text-blue transition-colors leading-snug mb-1">
           {episode.title}
         </h4>
         <p className="font-body text-sm text-muted-foreground leading-relaxed line-clamp-2">

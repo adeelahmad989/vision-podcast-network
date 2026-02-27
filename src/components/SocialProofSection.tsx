@@ -24,7 +24,7 @@ const SocialProofSection = () => {
   return (
     <section className="py-16 bg-navy/40 relative overflow-hidden border-t border-border/30">
       {/* Radial highlight */}
-      <div className="absolute bottom-0 right-1/4 w-96 h-96 rounded-full bg-violet/5 blur-[120px] pointer-events-none" />
+      <div className="absolute bottom-0 right-1/4 w-96 h-96 rounded-full bg-blue/5 blur-[120px] pointer-events-none" />
 
       <div className="relative container mx-auto px-6">
         {/* Audience growth stats */}
@@ -35,9 +35,9 @@ const SocialProofSection = () => {
             <span className="section-label">Network Scale</span>
             <h2 className="font-display text-3xl md:text-4xl font-bold text-foreground mt-4 mb-3 tracking-tight">
               Audience{" "}
-              <span className="bg-gradient-to-r from-blue to-violet bg-clip-text text-transparent">
-                Growth & Reach
-              </span>
+                <span className="bg-gradient-to-r from-blue to-violet bg-clip-text text-transparent">
+                  Growth & Reach
+                </span>
             </h2>
           </div>
         </div>
