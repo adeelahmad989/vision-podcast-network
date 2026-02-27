@@ -64,13 +64,13 @@ const SubscribeSection = () => {
   };
 
   return (
-    <section id="subscribe" className="py-24 bg-navy-deep relative overflow-hidden">
+    <section id="subscribe" className="py-20 bg-navy-deep relative overflow-hidden">
       <div className="absolute inset-0 mesh-bg pointer-events-none" />
       <div className="absolute top-0 left-0 right-0 h-px divider-blue" />
 
       <div className="relative container mx-auto px-6">
         {/* Header */}
-        <div className="text-center mb-14">
+        <div className="text-center mb-10">
           <span className="section-label">Stay Connected</span>
           <h2 className="font-display text-3xl md:text-4xl font-bold text-foreground mt-4 mb-4 tracking-tight">
             Subscribe to the{" "}
@@ -82,7 +82,7 @@ const SubscribeSection = () => {
         </div>
 
         {/* Email signup */}
-        <div className="max-w-lg mx-auto mb-20">
+        <div className="max-w-lg mx-auto mb-14">
           {status === "success" ? (
             <div className="flex items-center justify-center gap-3 py-5 rounded-xl border border-blue/25 bg-blue/5">
               <CheckCircle className="w-5 h-5 text-blue" />

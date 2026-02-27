@@ -165,20 +165,20 @@ const Index = () => {
 
           {/* Tagline */}
           <div style={{ opacity: heroInView ? 1 : 0, transform: heroInView ? "translateY(0)" : "translateY(32px)", transition: "opacity 0.7s ease 240ms, transform 0.7s ease 240ms" }}>
-            <p className="font-display text-lg md:text-xl font-medium text-foreground/80 mb-2 max-w-xl mx-auto leading-relaxed tracking-tight">
+            <p className="font-display text-lg md:text-xl font-medium text-foreground/80 mb-3 max-w-xl mx-auto leading-relaxed tracking-tight">
               Building Influence, Authority &amp; Reach Through Strategic Media.
             </p>
           </div>
 
           {/* Sub */}
           <div style={{ opacity: heroInView ? 1 : 0, transform: heroInView ? "translateY(0)" : "translateY(32px)", transition: "opacity 0.7s ease 310ms, transform 0.7s ease 310ms" }}>
-            <p className="font-body text-sm md:text-base text-muted-foreground mb-2 max-w-2xl mx-auto leading-relaxed">
+            <p className="font-body text-sm md:text-base text-muted-foreground mb-3 max-w-2xl mx-auto leading-relaxed">
               Expert conversations across every discipline of the built environment — architecture, civils, legal, and beyond.
             </p>
           </div>
 
           <div style={{ opacity: heroInView ? 1 : 0, transform: heroInView ? "translateY(0)" : "translateY(32px)", transition: "opacity 0.7s ease 370ms, transform 0.7s ease 370ms" }}>
-            <p className="font-body text-xs tracking-[0.22em] uppercase text-gold/80 mb-10">Powered by Vision Infrastructure Group Services</p>
+            <p className="font-body text-xs tracking-[0.22em] uppercase text-gold/80 mb-8">Powered by Vision Infrastructure Group Services</p>
           </div>
 
           {/* CTAs */}
@@ -220,9 +220,9 @@ const Index = () => {
       <WhySection />
 
       {/* ─── TRUST / STATS ──────────────────────────────────────── */}
-      <section className="py-20 bg-surface/50 border-y border-border/50" ref={statsRef}>
+      <section className="py-16 bg-surface/50 border-y border-border/50" ref={statsRef}>
         <div className="container mx-auto px-6">
-          <div className="text-center mb-12" ref={statsHeaderRef}>
+          <div className="text-center mb-10" ref={statsHeaderRef}>
             <Reveal inView={statsHeaderInView} delay={0}>
               <span className="section-label">Network Impact</span>
             </Reveal>
@@ -248,9 +248,9 @@ const Index = () => {
       </section>
 
       {/* ─── DIVISIONS GRID ─────────────────────────────────────── */}
-      <section id="divisions" className="py-24 bg-background">
+      <section id="divisions" className="py-20 bg-background">
         <div className="container mx-auto px-6">
-          <div className="mb-14" ref={divisionsHeaderRef}>
+          <div className="mb-12" ref={divisionsHeaderRef}>
             <Reveal inView={divisionsHeaderInView} delay={0}>
               <span className="section-label">Featured Division Shows</span>
             </Reveal>
@@ -288,7 +288,7 @@ const Index = () => {
       <SocialProofSection />
 
       {/* ─── LATEST EPISODES ────────────────────────────────────── */}
-      <section id="episodes" className="py-24 bg-navy/60">
+      <section id="episodes" className="py-20 bg-navy/60">
         <div className="container mx-auto px-6">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-8 mb-12" ref={episodesHeaderRef}>
             <div>
@@ -395,7 +395,7 @@ const Index = () => {
       </section>
 
       {/* ─── ABOUT ──────────────────────────────────────────────── */}
-      <section id="about" className="py-24 bg-background relative overflow-hidden">
+      <section id="about" className="py-20 bg-background relative overflow-hidden">
         <div className="absolute inset-0 mesh-bg pointer-events-none" />
         <div className="relative container mx-auto px-6">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-20 items-center">
@@ -470,7 +470,7 @@ const Index = () => {
       </section>
 
       {/* ─── PREMIUM CTA BLOCK ──────────────────────────────────── */}
-      <section className="py-28 relative overflow-hidden" ref={ctaRef}>
+      <section className="py-20 relative overflow-hidden" ref={ctaRef}>
         <div className="absolute inset-0 bg-gradient-to-br from-[hsl(217_91%_10%)] via-[hsl(222_20%_7%)] to-[hsl(262_30%_9%)]" />
         <div className="absolute inset-0 mesh-bg pointer-events-none" />
         {/* Shadow hierarchy */}
