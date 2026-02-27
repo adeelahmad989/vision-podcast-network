@@ -4,7 +4,7 @@ import { divisions } from "@/data/divisions";
 
 const Footer = () => {
   return (
-    <footer className="relative bg-[hsl(222_25%_5%)] border-t border-border/50 pb-8 overflow-hidden">
+    <footer className="relative bg-[hsl(180_18%_4%)] border-t border-border/50 pb-8 overflow-hidden">
       {/* Gold top accent line */}
       <div className="absolute top-0 left-0 right-0 h-[2px]" style={{ background: "linear-gradient(90deg, transparent 0%, hsl(174 72% 40% / 0.5) 30%, hsl(152 60% 45% / 0.5) 70%, transparent 100%)" }} />
       <div className="absolute inset-0 mesh-bg pointer-events-none opacity-40" />

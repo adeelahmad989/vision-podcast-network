@@ -122,8 +122,8 @@ const Index = () => {
             willChange: "transform",
           }}
         />
-        <div className="absolute inset-0 bg-[hsl(222_20%_6%_/_0.84)]" />
-        <div className="absolute inset-0 bg-gradient-to-b from-[hsl(222_20%_6%_/_0.3)] via-transparent to-background" />
+        <div className="absolute inset-0 bg-[hsl(180_15%_5%_/_0.84)]" />
+        <div className="absolute inset-0 bg-gradient-to-b from-[hsl(180_15%_5%_/_0.3)] via-transparent to-background" />
         <div className="absolute inset-0 mesh-bg pointer-events-none" />
 
         {/* Deep radial glow layers */}
@@ -471,7 +471,7 @@ const Index = () => {
 
       {/* ─── PREMIUM CTA BLOCK ──────────────────────────────────── */}
       <section className="py-20 relative overflow-hidden" ref={ctaRef}>
-        <div className="absolute inset-0 bg-gradient-to-br from-[hsl(217_91%_10%)] via-[hsl(222_20%_7%)] to-[hsl(262_30%_9%)]" />
+        <div className="absolute inset-0 bg-gradient-to-br from-[hsl(174_30%_7%)] via-[hsl(180_15%_5%)] to-[hsl(152_20%_7%)]" />
         <div className="absolute inset-0 mesh-bg pointer-events-none" />
         {/* Shadow hierarchy */}
         <div className="absolute top-1/2 left-1/3 -translate-y-1/2 w-[500px] h-[500px] rounded-full bg-blue/10 blur-[120px] pointer-events-none" />

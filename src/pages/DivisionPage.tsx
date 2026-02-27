@@ -160,8 +160,8 @@ const DivisionPage = () => {
           }}
         />
         {/* Overlays */}
-        <div className="absolute inset-0 bg-[hsl(222_20%_6%_/_0.6)]" />
-        <div className="absolute inset-0 bg-gradient-to-t from-background via-[hsl(222_20%_6%_/_0.5)] to-transparent" />
+        <div className="absolute inset-0 bg-[hsl(180_15%_5%_/_0.6)]" />
+        <div className="absolute inset-0 bg-gradient-to-t from-background via-[hsl(180_15%_5%_/_0.5)] to-transparent" />
         <div className="absolute inset-0 mesh-bg pointer-events-none" />
         {/* Ambient glow */}
         <div className="absolute bottom-0 left-1/4 w-[500px] h-[300px] rounded-full bg-blue/8 blur-[100px] pointer-events-none" />
