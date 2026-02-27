@@ -305,7 +305,7 @@ const Index = () => {
               </Reveal>
             </div>
 
-            <Reveal inView={episodesHeaderInView} delay={200} className="flex flex-col gap-2 max-w-lg">
+            <Reveal inView={episodesHeaderInView} delay={200}>
               <div className="flex flex-wrap gap-2">
                 <button
                   onClick={() => { setEpisodeFilter("all"); setEpisodeLimit(8); }}
@@ -317,22 +317,7 @@ const Index = () => {
                 >
                   All
                 </button>
-                {filterRow1.map((d) => (
-                  <button
-                    key={d.id}
-                    onClick={() => { setEpisodeFilter(d.slug); setEpisodeLimit(8); }}
-                    className={`font-body text-xs font-medium px-3.5 py-1.5 rounded-full border transition-all ${
-                      episodeFilter === d.slug
-                        ? "border-blue/60 text-blue bg-blue/10"
-                        : "border-border/60 text-muted-foreground hover:border-blue/30 hover:text-foreground"
-                    }`}
-                  >
-                    {d.shortName}
-                  </button>
-                ))}
-              </div>
-              <div className="flex flex-wrap gap-2">
-                {filterRow2.map((d) => (
+                {divisions.map((d) => (
                   <button
                     key={d.id}
                     onClick={() => { setEpisodeFilter(d.slug); setEpisodeLimit(8); }}
