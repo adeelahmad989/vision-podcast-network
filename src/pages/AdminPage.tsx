@@ -478,8 +478,8 @@ const AdminPage = () => {
                   className="w-full flex items-center justify-between px-6 py-5 hover:bg-surface/40 transition-colors"
                 >
                   <div className="flex items-center gap-3">
-                    <div className="w-7 h-7 rounded-lg bg-gold/10 border border-gold/20 flex items-center justify-center">
-                      <KeyRound className="w-3.5 h-3.5 text-gold" />
+                    <div className="w-7 h-7 rounded-lg bg-blue/10 border border-blue/20 flex items-center justify-center">
+                      <KeyRound className="w-3.5 h-3.5 text-blue" />
                     </div>
                     <span className="font-body text-sm font-semibold text-foreground">Change Password</span>
                   </div>

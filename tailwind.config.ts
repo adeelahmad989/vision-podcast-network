@@ -45,11 +45,6 @@ export default {
           DEFAULT: "hsl(var(--card))",
           foreground: "hsl(var(--card-foreground))",
         },
-        gold: {
-          DEFAULT: "hsl(var(--gold))",
-          light: "hsl(var(--gold-light))",
-          dim: "hsl(var(--gold-dim))",
-        },
         blue: {
           DEFAULT: "hsl(var(--blue))",
           glow: "hsl(var(--blue-glow))",

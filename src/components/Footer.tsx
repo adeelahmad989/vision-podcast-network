@@ -6,7 +6,7 @@ const Footer = () => {
   return (
     <footer className="relative bg-[hsl(222_25%_5%)] border-t border-border/50 pb-8 overflow-hidden">
       {/* Gold top accent line */}
-      <div className="absolute top-0 left-0 right-0 h-[2px]" style={{ background: "linear-gradient(90deg, transparent 0%, hsl(38 92% 55% / 0.5) 30%, hsl(217 91% 60% / 0.5) 70%, transparent 100%)" }} />
+      <div className="absolute top-0 left-0 right-0 h-[2px]" style={{ background: "linear-gradient(90deg, transparent 0%, hsl(174 72% 40% / 0.5) 30%, hsl(152 60% 45% / 0.5) 70%, transparent 100%)" }} />
       <div className="absolute inset-0 mesh-bg pointer-events-none opacity-40" />
 
       <div className="relative container mx-auto px-6 pt-14 pb-8">
@@ -30,7 +30,7 @@ const Footer = () => {
             <p className="font-body text-sm text-muted-foreground leading-relaxed mb-4 max-w-xs">
               The authoritative podcast network for infrastructure professionals across Australia.
             </p>
-            <p className="font-body text-xs text-blue/80 tracking-widest uppercase font-medium">
+        <p className="font-body text-xs text-blue/80 tracking-widest uppercase font-medium">
               Powered by VIGS
             </p>
 
