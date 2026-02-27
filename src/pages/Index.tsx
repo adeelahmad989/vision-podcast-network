@@ -12,7 +12,7 @@ import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import SubscribeSection from "@/components/SubscribeSection";
 import WhySection from "@/components/WhySection";
-import BrandArchitectureBar from "@/components/BrandArchitectureBar";
+
 import SocialProofSection from "@/components/SocialProofSection";
 import HeroWaveform from "@/components/HeroWaveform";
 
@@ -215,9 +215,6 @@ const Index = () => {
           <ArrowDown className="w-5 h-5 text-muted-foreground" />
         </div>
       </section>
-
-      {/* ─── BRAND ARCHITECTURE BAR ─────────────────────────────── */}
-      <BrandArchitectureBar />
 
       {/* ─── WHY SECTION ────────────────────────────────────────── */}
       <WhySection />
