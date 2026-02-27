@@ -14,6 +14,7 @@ import { AuthProvider } from "./context/AuthContext";
 import { AudioProvider } from "./context/AudioContext";
 import AudioPlayer from "./components/AudioPlayer";
 import PageTransition from "./components/PageTransition";
+import ScrollToTop from "./components/ScrollToTop";
 
 const queryClient = new QueryClient();
 
@@ -25,6 +26,7 @@ const App = () => (
       <BrowserRouter>
         <AuthProvider>
           <AudioProvider>
+            <ScrollToTop />
             <PageTransition>
               <Routes>
                 <Route path="/" element={<Index />} />
