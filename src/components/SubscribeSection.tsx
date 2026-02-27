@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { Mail, CheckCircle, Loader2 } from "lucide-react";
+import { Mail, CheckCircle, Loader2, Headphones } from "lucide-react";
 import { divisions } from "@/data/divisions";
 import { supabase } from "@/integrations/supabase/client";
 
@@ -64,43 +64,43 @@ const SubscribeSection = () => {
   };
 
   return (
-    <section id="subscribe" className="py-24 bg-navy-deep border-t border-border">
-      <div className="container mx-auto px-6">
+    <section id="subscribe" className="py-24 bg-navy-deep relative overflow-hidden">
+      <div className="absolute inset-0 mesh-bg pointer-events-none" />
+      <div className="absolute top-0 left-0 right-0 h-px divider-blue" />
+
+      <div className="relative container mx-auto px-6">
         {/* Header */}
-        <div className="text-center mb-16">
-          <div className="flex items-center justify-center gap-4 mb-4">
-            <div className="h-px w-8 bg-gold/60" />
-            <span className="font-body text-xs tracking-widest uppercase text-gold">Stay Connected</span>
-            <div className="h-px w-8 bg-gold/60" />
-          </div>
-          <h2 className="font-display text-3xl md:text-4xl font-bold text-foreground mb-4">
-            Subscribe to the <span className="text-gold">Network</span>
+        <div className="text-center mb-14">
+          <span className="section-label">Stay Connected</span>
+          <h2 className="font-display text-3xl md:text-4xl font-bold text-foreground mt-4 mb-4 tracking-tight">
+            Subscribe to the{" "}
+            <span className="bg-gradient-to-r from-blue to-violet bg-clip-text text-transparent">Network</span>
           </h2>
-          <p className="font-body text-base text-muted-foreground max-w-xl mx-auto">
-            Get notified when new episodes drop across all 12 divisions. No spam — just industry intelligence.
+          <p className="font-body text-base text-muted-foreground max-w-xl mx-auto leading-relaxed">
+            Get notified when new episodes drop across all 12 divisions. Industry intelligence — no spam.
           </p>
         </div>
 
         {/* Email signup */}
         <div className="max-w-lg mx-auto mb-20">
           {status === "success" ? (
-            <div className="flex items-center justify-center gap-3 py-5 border border-gold/40 bg-gold/5">
-              <CheckCircle className="w-5 h-5 text-gold" />
+            <div className="flex items-center justify-center gap-3 py-5 rounded-xl border border-blue/25 bg-blue/5">
+              <CheckCircle className="w-5 h-5 text-blue" />
               <span className="font-body text-sm text-foreground">You're subscribed. Welcome to the network.</span>
             </div>
           ) : (
-            <form onSubmit={handleSubmit} className="flex gap-0">
+            <form onSubmit={handleSubmit} className="flex gap-0 rounded-xl overflow-hidden border border-border/60 focus-within:border-blue/40 transition-colors">
               <input
                 type="email"
                 value={email}
                 onChange={(e) => { setEmail(e.target.value); setErrorMsg(""); setStatus("idle"); }}
                 placeholder="your@email.com"
-                className="flex-1 h-12 bg-surface border border-border border-r-0 px-4 font-body text-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus:border-gold/50 transition-colors"
+                className="flex-1 h-14 bg-surface px-5 font-body text-sm text-foreground placeholder:text-muted-foreground focus:outline-none"
               />
               <button
                 type="submit"
                 disabled={status === "loading"}
-                className="gradient-gold h-12 px-6 font-body text-xs tracking-widest uppercase font-semibold text-primary-foreground hover:opacity-90 transition-opacity disabled:opacity-60 flex items-center gap-2 whitespace-nowrap"
+                className="gradient-blue h-14 px-6 font-body text-sm font-semibold text-white hover:opacity-90 transition-opacity disabled:opacity-60 flex items-center gap-2 whitespace-nowrap"
               >
                 {status === "loading" ? (
                   <Loader2 className="w-4 h-4 animate-spin" />
@@ -111,28 +111,34 @@ const SubscribeSection = () => {
             </form>
           )}
           {errorMsg && (
-            <p className="font-body text-xs text-destructive mt-2">{errorMsg}</p>
+            <p className="font-body text-xs text-destructive mt-2 text-center">{errorMsg}</p>
           )}
         </div>
 
         {/* Division platform links */}
         <div>
           <div className="flex items-center gap-4 mb-8">
-            <div className="h-px flex-1 bg-border" />
-            <span className="font-body text-xs tracking-widest uppercase text-muted-foreground">Listen on your platform</span>
-            <div className="h-px flex-1 bg-border" />
+            <div className="h-px flex-1 bg-border/50" />
+            <span className="flex items-center gap-2 font-body text-xs tracking-widest uppercase text-muted-foreground">
+              <Headphones className="w-3.5 h-3.5" />
+              Listen on your platform
+            </span>
+            <div className="h-px flex-1 bg-border/50" />
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-px bg-border">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
             {divisions.map((d) => {
               const cfg = getConfig(d.slug);
               const spotifyUrl = cfg?.spotify_url || null;
               const appleUrl = cfg?.apple_url || null;
               const hasLinks = spotifyUrl || appleUrl;
               return (
-                <div key={d.id} className="bg-background p-5 flex items-center justify-between gap-4">
+                <div
+                  key={d.id}
+                  className="flex items-center justify-between gap-4 p-4 rounded-xl border border-border/50 bg-surface hover:border-blue/20 hover:bg-surface-hover transition-all"
+                >
                   <div className="min-w-0">
-                    <div className="font-body text-sm font-medium text-foreground truncate">{d.shortName}</div>
+                    <div className="font-body text-sm font-semibold text-foreground truncate">{d.shortName}</div>
                     <div className="font-body text-xs text-muted-foreground truncate mt-0.5">
                       {d.description.slice(0, 42)}…
                     </div>
@@ -143,7 +149,7 @@ const SubscribeSection = () => {
                         href={spotifyUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="flex items-center gap-1.5 px-2.5 py-1.5 border border-border text-muted-foreground hover:border-gold/50 hover:text-gold transition-colors font-body text-[10px] tracking-widest uppercase"
+                        className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border border-border/60 text-muted-foreground hover:border-blue/40 hover:text-blue transition-all font-body text-[10px] tracking-wide uppercase"
                         title="Spotify"
                       >
                         <SpotifyIcon />
@@ -155,7 +161,7 @@ const SubscribeSection = () => {
                         href={appleUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="flex items-center gap-1.5 px-2.5 py-1.5 border border-border text-muted-foreground hover:border-gold/50 hover:text-gold transition-colors font-body text-[10px] tracking-widest uppercase"
+                        className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border border-border/60 text-muted-foreground hover:border-primary/40 hover:text-primary transition-all font-body text-[10px] tracking-wide uppercase"
                         title="Apple Podcasts"
                       >
                         <AppleIcon />
@@ -163,8 +169,8 @@ const SubscribeSection = () => {
                       </a>
                     ) : null}
                     {!hasLinks && (
-                      <span className="font-body text-[10px] tracking-widest uppercase text-muted-foreground/40 border border-border/40 px-2.5 py-1.5">
-                        Coming Soon
+                      <span className="font-body text-[10px] tracking-wide uppercase text-muted-foreground/40 border border-border/30 px-2.5 py-1.5 rounded-lg">
+                        Soon
                       </span>
                     )}
                   </div>

@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap');
 
 @tailwind base;
 @tailwind components;
@@ -6,71 +6,89 @@
 
 @layer base {
   :root {
-    /* Core Brand */
-    --background: 220 20% 7%;
-    --foreground: 0 0% 96%;
+    /* Core – deep charcoal dark-luxury base */
+    --background: 222 20% 6%;
+    --foreground: 210 20% 96%;
 
-    --card: 220 18% 10%;
-    --card-foreground: 0 0% 96%;
+    --card: 222 18% 9%;
+    --card-foreground: 210 20% 96%;
 
-    --popover: 220 18% 10%;
-    --popover-foreground: 0 0% 96%;
+    --popover: 222 18% 9%;
+    --popover-foreground: 210 20% 96%;
 
-    /* Gold accent */
-    --primary: 40 58% 50%;
-    --primary-foreground: 220 20% 7%;
+    /* Electric blue primary */
+    --primary: 217 91% 60%;
+    --primary-foreground: 222 20% 6%;
 
-    --secondary: 220 15% 15%;
-    --secondary-foreground: 0 0% 90%;
+    --secondary: 222 15% 14%;
+    --secondary-foreground: 210 15% 85%;
 
-    --muted: 220 15% 14%;
-    --muted-foreground: 220 10% 55%;
+    --muted: 222 15% 12%;
+    --muted-foreground: 218 10% 52%;
 
-    --accent: 40 58% 50%;
-    --accent-foreground: 220 20% 7%;
+    --accent: 217 91% 60%;
+    --accent-foreground: 222 20% 6%;
 
     --destructive: 0 70% 50%;
-    --destructive-foreground: 0 0% 96%;
+    --destructive-foreground: 210 20% 96%;
 
-    --border: 220 15% 18%;
-    --input: 220 15% 15%;
-    --ring: 40 58% 50%;
+    --border: 222 15% 16%;
+    --input: 222 15% 13%;
+    --ring: 217 91% 60%;
 
-    --radius: 0.25rem;
+    --radius: 0.75rem;
 
     /* Custom tokens */
-    --surface: 220 18% 12%;
-    --surface-hover: 220 18% 15%;
-    --gold: 40 58% 50%;
-    --gold-light: 40 65% 65%;
-    --gold-dim: 40 40% 35%;
-    --navy: 220 40% 12%;
-    --navy-deep: 220 35% 8%;
-    --divider: 220 15% 20%;
+    --surface: 222 18% 11%;
+    --surface-hover: 222 18% 14%;
+
+    /* Gold accent — premium amber */
+    --gold: 38 92% 55%;
+    --gold-light: 40 95% 68%;
+    --gold-dim: 38 60% 35%;
+
+    /* Blue accent */
+    --blue: 217 91% 60%;
+    --blue-glow: 217 91% 70%;
+    --blue-dim: 217 60% 30%;
+    --violet: 262 83% 64%;
+
+    --navy: 222 35% 10%;
+    --navy-deep: 222 30% 7%;
+    --divider: 222 15% 18%;
 
     /* Typography */
-    --font-display: 'Playfair Display', Georgia, serif;
+    --font-display: 'Plus Jakarta Sans', 'Inter', -apple-system, sans-serif;
     --font-body: 'Inter', -apple-system, sans-serif;
 
     /* Gradients */
-    --gradient-hero: linear-gradient(180deg, hsl(220 35% 5% / 0.85) 0%, hsl(220 35% 5% / 0.95) 100%);
-    --gradient-card: linear-gradient(135deg, hsl(220 18% 12%) 0%, hsl(220 20% 9%) 100%);
-    --gradient-gold: linear-gradient(135deg, hsl(40 65% 55%) 0%, hsl(35 60% 42%) 100%);
-    --gradient-divider: linear-gradient(90deg, transparent 0%, hsl(40 58% 50% / 0.4) 50%, transparent 100%);
+    --gradient-hero: linear-gradient(135deg, hsl(222 35% 4% / 0.9) 0%, hsl(222 30% 6% / 0.95) 100%);
+    --gradient-card: linear-gradient(145deg, hsl(222 18% 11%) 0%, hsl(222 20% 8%) 100%);
+    --gradient-gold: linear-gradient(135deg, hsl(38 92% 58%) 0%, hsl(34 85% 44%) 100%);
+    --gradient-blue: linear-gradient(135deg, hsl(217 91% 60%) 0%, hsl(262 83% 64%) 100%);
+    --gradient-divider: linear-gradient(90deg, transparent 0%, hsl(217 91% 60% / 0.35) 50%, transparent 100%);
+    --gradient-divider-gold: linear-gradient(90deg, transparent 0%, hsl(38 92% 55% / 0.35) 50%, transparent 100%);
+    --gradient-mesh: radial-gradient(ellipse at 20% 50%, hsl(217 91% 60% / 0.07) 0%, transparent 60%), radial-gradient(ellipse at 80% 20%, hsl(262 83% 64% / 0.06) 0%, transparent 50%);
+
+    /* Glows */
+    --glow-blue: 0 0 40px hsl(217 91% 60% / 0.25), 0 0 80px hsl(217 91% 60% / 0.12);
+    --glow-gold: 0 0 40px hsl(38 92% 55% / 0.2), 0 0 80px hsl(38 92% 55% / 0.08);
+    --glow-violet: 0 0 40px hsl(262 83% 64% / 0.2);
 
     /* Shadows */
-    --shadow-card: 0 4px 24px hsl(220 35% 4% / 0.5);
-    --shadow-gold: 0 0 24px hsl(40 58% 50% / 0.25);
+    --shadow-card: 0 8px 32px hsl(222 35% 3% / 0.6), 0 2px 8px hsl(222 35% 3% / 0.3);
+    --shadow-gold: 0 0 24px hsl(38 92% 55% / 0.2);
+    --shadow-lift: 0 20px 60px hsl(222 35% 3% / 0.5), 0 8px 20px hsl(222 35% 3% / 0.3);
 
     /* Sidebar */
-    --sidebar-background: 220 20% 9%;
-    --sidebar-foreground: 0 0% 90%;
-    --sidebar-primary: 40 58% 50%;
-    --sidebar-primary-foreground: 220 20% 7%;
-    --sidebar-accent: 220 15% 15%;
-    --sidebar-accent-foreground: 0 0% 90%;
-    --sidebar-border: 220 15% 18%;
-    --sidebar-ring: 40 58% 50%;
+    --sidebar-background: 222 20% 8%;
+    --sidebar-foreground: 210 15% 88%;
+    --sidebar-primary: 217 91% 60%;
+    --sidebar-primary-foreground: 222 20% 6%;
+    --sidebar-accent: 222 15% 14%;
+    --sidebar-accent-foreground: 210 15% 88%;
+    --sidebar-border: 222 15% 16%;
+    --sidebar-ring: 217 91% 60%;
   }
 }
 
@@ -83,10 +101,12 @@
     @apply bg-background text-foreground;
     font-family: var(--font-body);
     -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
   }
 
   h1, h2, h3, h4, h5, h6 {
     font-family: var(--font-display);
+    letter-spacing: -0.02em;
   }
 }
 
@@ -105,6 +125,14 @@
 
   .text-gold-light {
     color: hsl(var(--gold-light));
+  }
+
+  .text-blue {
+    color: hsl(var(--blue));
+  }
+
+  .text-violet {
+    color: hsl(var(--violet));
   }
 
   .bg-surface {
@@ -131,6 +159,14 @@
     background: var(--gradient-gold);
   }
 
+  .gradient-blue {
+    background: var(--gradient-blue);
+  }
+
+  .gradient-mesh {
+    background: var(--gradient-mesh);
+  }
+
   .shadow-gold {
     box-shadow: var(--shadow-gold);
   }
@@ -139,10 +175,51 @@
     box-shadow: var(--shadow-card);
   }
 
+  .shadow-lift {
+    box-shadow: var(--shadow-lift);
+  }
+
+  .glow-blue {
+    box-shadow: var(--glow-blue);
+  }
+
+  .glow-gold {
+    box-shadow: var(--glow-gold);
+  }
+
   .divider-gold {
+    background: var(--gradient-divider-gold);
+    height: 1px;
+    width: 100%;
+  }
+
+  .divider-blue {
     background: var(--gradient-divider);
     height: 1px;
     width: 100%;
+  }
+
+  /* Glassmorphism */
+  .glass {
+    background: hsl(222 18% 11% / 0.7);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid hsl(222 15% 20% / 0.5);
+  }
+
+  .glass-dark {
+    background: hsl(222 20% 7% / 0.8);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid hsl(222 15% 16% / 0.5);
+  }
+
+  /* Animated mesh background */
+  .mesh-bg {
+    background:
+      radial-gradient(ellipse at 15% 40%, hsl(217 91% 60% / 0.08) 0%, transparent 55%),
+      radial-gradient(ellipse at 85% 15%, hsl(262 83% 64% / 0.07) 0%, transparent 50%),
+      radial-gradient(ellipse at 50% 90%, hsl(38 92% 55% / 0.05) 0%, transparent 50%);
   }
 
   /* Hide Lovable badge */
@@ -157,13 +234,44 @@
 
   /* Custom scrollbar */
   ::-webkit-scrollbar {
-    width: 6px;
+    width: 5px;
   }
   ::-webkit-scrollbar-track {
     background: hsl(var(--background));
   }
   ::-webkit-scrollbar-thumb {
-    background: hsl(var(--gold-dim));
+    background: hsl(var(--blue-dim));
     border-radius: 3px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: hsl(var(--blue));
+  }
+
+  /* Section label */
+  .section-label {
+    @apply inline-flex items-center gap-2 font-body text-xs tracking-[0.2em] uppercase;
+    color: hsl(var(--blue));
+    padding: 0.3rem 0.85rem;
+    border: 1px solid hsl(var(--blue) / 0.25);
+    background: hsl(var(--blue) / 0.07);
+    border-radius: 100px;
+  }
+
+  .section-label-gold {
+    @apply inline-flex items-center gap-2 font-body text-xs tracking-[0.2em] uppercase;
+    color: hsl(var(--gold));
+    padding: 0.3rem 0.85rem;
+    border: 1px solid hsl(var(--gold) / 0.25);
+    background: hsl(var(--gold) / 0.07);
+    border-radius: 100px;
+  }
+
+  /* Hover card lift */
+  .card-hover {
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+  }
+  .card-hover:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-lift), 0 0 0 1px hsl(var(--blue) / 0.15);
   }
 }
