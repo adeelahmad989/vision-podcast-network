@@ -1,6 +1,6 @@
 import { Link, useNavigate, useLocation } from "react-router-dom";
-import { Mic2, Menu, X } from "lucide-react";
-import { useState } from "react";
+import { Radio, Menu, X } from "lucide-react";
+import { useState, useEffect } from "react";
 import EpisodeSearchBar from "@/components/EpisodeSearchBar";
 
 const scrollToSection = (id: string) => {
@@ -12,6 +12,13 @@ const Navbar = () => {
   const navigate = useNavigate();
   const location = useLocation();
   const [menuOpen, setMenuOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 40);
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
 
   const handleAnchor = (id: string) => {
     setMenuOpen(false);
@@ -24,34 +31,48 @@ const Navbar = () => {
   };
 
   return (
-    <nav className="fixed top-0 left-0 right-0 z-50 border-b border-border bg-background/95 backdrop-blur-sm">
-      <div className="container mx-auto flex items-center justify-between h-16 px-6">
+    <nav
+      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
+        scrolled
+          ? "border-b border-border/60 bg-background/90 backdrop-blur-xl shadow-[0_1px_0_hsl(222_15%_16%_/_0.4)]"
+          : "bg-transparent"
+      }`}
+    >
+      <div className="container mx-auto flex items-center justify-between h-18 px-6 py-4">
+        {/* Logo */}
         <Link to="/" className="flex items-center gap-3 group" onClick={() => setMenuOpen(false)}>
-          <div className="w-8 h-8 gradient-gold flex items-center justify-center">
-            <Mic2 className="w-4 h-4 text-primary-foreground" />
+          <div className="relative w-9 h-9 gradient-blue rounded-lg flex items-center justify-center shadow-[0_0_16px_hsl(217_91%_60%_/_0.4)] group-hover:shadow-[0_0_24px_hsl(217_91%_60%_/_0.6)] transition-shadow">
+            <Radio className="w-4.5 h-4.5 text-white" />
           </div>
           <div>
-            <div className="font-display font-bold text-sm tracking-widest text-foreground uppercase leading-none">
+            <div className="font-display font-bold text-sm tracking-tight text-foreground leading-none">
               Vision Podcast
             </div>
-            <div className="font-body text-[10px] tracking-[0.2em] text-gold uppercase leading-none mt-0.5">
+            <div className="font-body text-[10px] tracking-[0.18em] text-blue uppercase leading-none mt-0.5 opacity-80">
               Network
             </div>
           </div>
         </Link>
 
         {/* Desktop nav */}
-        <div className="hidden md:flex items-center gap-8">
-          <button onClick={() => handleAnchor("divisions")} className="font-body text-xs tracking-widest uppercase text-muted-foreground hover:text-gold transition-colors">
-            Divisions
-          </button>
-          <button onClick={() => handleAnchor("episodes")} className="font-body text-xs tracking-widest uppercase text-muted-foreground hover:text-gold transition-colors">
-            Episodes
-          </button>
-          <button onClick={() => handleAnchor("about")} className="font-body text-xs tracking-widest uppercase text-muted-foreground hover:text-gold transition-colors">
-            About
-          </button>
-          <Link to="/admin" className="font-body text-xs tracking-widest uppercase text-muted-foreground hover:text-gold transition-colors">
+        <div className="hidden md:flex items-center gap-1">
+          {[
+            { label: "Divisions", id: "divisions" },
+            { label: "Episodes", id: "episodes" },
+            { label: "About", id: "about" },
+          ].map(({ label, id }) => (
+            <button
+              key={id}
+              onClick={() => handleAnchor(id)}
+              className="font-body text-sm font-medium text-muted-foreground hover:text-foreground px-4 py-2 rounded-lg hover:bg-surface transition-all duration-200"
+            >
+              {label}
+            </button>
+          ))}
+          <Link
+            to="/admin"
+            className="font-body text-sm font-medium text-muted-foreground hover:text-foreground px-4 py-2 rounded-lg hover:bg-surface transition-all duration-200"
+          >
             Admin
           </Link>
         </div>
@@ -60,13 +81,12 @@ const Navbar = () => {
           <EpisodeSearchBar />
           <button
             onClick={() => handleAnchor("subscribe")}
-            className="gradient-gold px-4 py-2 font-body text-xs tracking-widest uppercase font-semibold text-primary-foreground hover:opacity-90 transition-opacity"
+            className="hidden sm:inline-flex items-center gradient-blue px-5 py-2.5 rounded-lg font-body text-sm font-semibold text-white hover:opacity-90 transition-opacity shadow-[0_0_16px_hsl(217_91%_60%_/_0.3)] hover:shadow-[0_0_24px_hsl(217_91%_60%_/_0.5)]"
           >
             Subscribe
           </button>
-          {/* Mobile hamburger */}
           <button
-            className="md:hidden p-2 text-muted-foreground hover:text-foreground transition-colors"
+            className="md:hidden p-2 text-muted-foreground hover:text-foreground transition-colors rounded-lg hover:bg-surface"
             onClick={() => setMenuOpen((v) => !v)}
             aria-label="Toggle menu"
           >
@@ -77,20 +97,34 @@ const Navbar = () => {
 
       {/* Mobile menu */}
       {menuOpen && (
-        <div className="md:hidden border-t border-border bg-background/98 backdrop-blur-sm">
-          <div className="container mx-auto px-6 py-4 flex flex-col gap-4">
-            <button onClick={() => handleAnchor("divisions")} className="text-left font-body text-xs tracking-widest uppercase text-muted-foreground hover:text-gold transition-colors py-2">
-              Divisions
-            </button>
-            <button onClick={() => handleAnchor("episodes")} className="text-left font-body text-xs tracking-widest uppercase text-muted-foreground hover:text-gold transition-colors py-2">
-              Episodes
-            </button>
-            <button onClick={() => handleAnchor("about")} className="text-left font-body text-xs tracking-widest uppercase text-muted-foreground hover:text-gold transition-colors py-2">
-              About
-            </button>
-            <Link to="/admin" onClick={() => setMenuOpen(false)} className="font-body text-xs tracking-widest uppercase text-muted-foreground hover:text-gold transition-colors py-2">
+        <div className="md:hidden border-t border-border/60 bg-background/95 backdrop-blur-xl">
+          <div className="container mx-auto px-6 py-5 flex flex-col gap-1">
+            {[
+              { label: "Divisions", id: "divisions" },
+              { label: "Episodes", id: "episodes" },
+              { label: "About", id: "about" },
+            ].map(({ label, id }) => (
+              <button
+                key={id}
+                onClick={() => handleAnchor(id)}
+                className="text-left font-body text-sm font-medium text-muted-foreground hover:text-foreground px-3 py-3 rounded-lg hover:bg-surface transition-all"
+              >
+                {label}
+              </button>
+            ))}
+            <Link
+              to="/admin"
+              onClick={() => setMenuOpen(false)}
+              className="font-body text-sm font-medium text-muted-foreground hover:text-foreground px-3 py-3 rounded-lg hover:bg-surface transition-all"
+            >
               Admin
             </Link>
+            <button
+              onClick={() => handleAnchor("subscribe")}
+              className="mt-2 gradient-blue px-5 py-3 rounded-lg font-body text-sm font-semibold text-white hover:opacity-90 transition-opacity text-center"
+            >
+              Subscribe
+            </button>
           </div>
         </div>
       )}

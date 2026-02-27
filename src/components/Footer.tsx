@@ -1,47 +1,72 @@
 import { Link } from "react-router-dom";
-import { Mic2 } from "lucide-react";
+import { Radio, Twitter, Linkedin, Youtube, Mail } from "lucide-react";
 import { divisions } from "@/data/divisions";
 
 const Footer = () => {
   return (
-    <footer className="bg-navy-deep border-t border-border pb-24">
-      <div className="container mx-auto px-6 py-16">
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-8 md:gap-12">
+    <footer className="relative bg-navy-deep border-t border-border/50 pb-24 overflow-hidden">
+      {/* Subtle mesh top */}
+      <div className="absolute top-0 left-0 right-0 h-px divider-blue" />
+      <div className="absolute inset-0 mesh-bg pointer-events-none opacity-50" />
+
+      <div className="relative container mx-auto px-6 pt-16 pb-8">
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-10 md:gap-12 mb-14">
+
           {/* Brand */}
           <div className="col-span-2 md:col-span-1">
-            <div className="flex items-center gap-3 mb-4">
-              <div className="w-8 h-8 gradient-gold flex items-center justify-center">
-                <Mic2 className="w-4 h-4 text-primary-foreground" />
+            <div className="flex items-center gap-3 mb-5">
+              <div className="w-9 h-9 gradient-blue rounded-lg flex items-center justify-center shadow-[0_0_16px_hsl(217_91%_60%_/_0.3)]">
+                <Radio className="w-4 h-4 text-white" />
               </div>
               <div>
-                <div className="font-display font-bold text-sm tracking-widest text-foreground uppercase leading-none">
+                <div className="font-display font-bold text-sm tracking-tight text-foreground leading-none">
                   Vision Podcast
                 </div>
-                <div className="font-body text-[10px] tracking-[0.2em] text-gold uppercase leading-none mt-0.5">
+                <div className="font-body text-[10px] tracking-[0.18em] text-blue uppercase leading-none mt-0.5 opacity-80">
                   Network
                 </div>
               </div>
             </div>
-            <p className="font-body text-sm text-muted-foreground leading-relaxed mt-4">
-              Industry conversations across our Infrastructure Divisions.
+            <p className="font-body text-sm text-muted-foreground leading-relaxed mb-4 max-w-xs">
+              The authoritative podcast network for infrastructure professionals across Australia.
             </p>
-            <p className="font-body text-xs text-gold mt-3 tracking-widest uppercase">
+            <p className="font-body text-xs text-blue/80 tracking-widest uppercase font-medium">
               Powered by VIGS
             </p>
+
+            {/* Social links */}
+            <div className="flex items-center gap-3 mt-5">
+              {[
+                { Icon: Twitter, href: "#", label: "Twitter" },
+                { Icon: Linkedin, href: "#", label: "LinkedIn" },
+                { Icon: Youtube, href: "#", label: "YouTube" },
+                { Icon: Mail, href: "#subscribe", label: "Newsletter" },
+              ].map(({ Icon, href, label }) => (
+                <a
+                  key={label}
+                  href={href}
+                  aria-label={label}
+                  className="w-8 h-8 rounded-lg border border-border/60 flex items-center justify-center text-muted-foreground hover:text-blue hover:border-blue/40 hover:bg-blue/5 transition-all duration-200"
+                >
+                  <Icon className="w-3.5 h-3.5" />
+                </a>
+              ))}
+            </div>
           </div>
 
           {/* Divisions col 1 */}
           <div>
-            <h4 className="font-body text-xs tracking-widest uppercase text-muted-foreground mb-4">Divisions</h4>
-            <ul className="space-y-2">
+            <h4 className="font-display font-semibold text-xs tracking-widest uppercase text-foreground/60 mb-5">Divisions</h4>
+            <ul className="space-y-3">
               {divisions.slice(0, 6).map((d) => (
                 <li key={d.id}>
                   <a
                     href={d.websiteUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="font-body text-sm text-foreground/70 hover:text-gold transition-colors"
+                    className="font-body text-sm text-muted-foreground hover:text-foreground transition-colors flex items-center gap-1.5 group"
                   >
+                    <span className="w-1 h-1 rounded-full bg-border group-hover:bg-blue transition-colors" />
                     {d.shortName}
                   </a>
                 </li>
@@ -51,16 +76,17 @@ const Footer = () => {
 
           {/* Divisions col 2 */}
           <div>
-            <h4 className="font-body text-xs tracking-widest uppercase text-muted-foreground mb-4">&nbsp;</h4>
-            <ul className="space-y-2">
+            <h4 className="font-display font-semibold text-xs tracking-widest uppercase text-foreground/60 mb-5">&nbsp;</h4>
+            <ul className="space-y-3">
               {divisions.slice(6, 12).map((d) => (
                 <li key={d.id}>
                   <a
                     href={d.websiteUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="font-body text-sm text-foreground/70 hover:text-gold transition-colors"
+                    className="font-body text-sm text-muted-foreground hover:text-foreground transition-colors flex items-center gap-1.5 group"
                   >
+                    <span className="w-1 h-1 rounded-full bg-border group-hover:bg-blue transition-colors" />
                     {d.shortName}
                   </a>
                 </li>
@@ -68,24 +94,40 @@ const Footer = () => {
             </ul>
           </div>
 
-          {/* Network */}
+          {/* Resources */}
           <div>
-            <h4 className="font-body text-xs tracking-widest uppercase text-muted-foreground mb-4">Network</h4>
-            <ul className="space-y-2">
-              {["Spotify", "Apple Podcasts", "YouTube"].map((p) => (
-                <li key={p}>
-                  <a href="#" className="font-body text-sm text-foreground/70 hover:text-gold transition-colors">
-                    {p}
+            <h4 className="font-display font-semibold text-xs tracking-widest uppercase text-foreground/60 mb-5">Resources</h4>
+            <ul className="space-y-3">
+              {[
+                { label: "Spotify", href: "#" },
+                { label: "Apple Podcasts", href: "#" },
+                { label: "YouTube", href: "#" },
+              ].map(({ label, href }) => (
+                <li key={label}>
+                  <a
+                    href={href}
+                    className="font-body text-sm text-muted-foreground hover:text-foreground transition-colors flex items-center gap-1.5 group"
+                  >
+                    <span className="w-1 h-1 rounded-full bg-border group-hover:bg-blue transition-colors" />
+                    {label}
                   </a>
                 </li>
               ))}
               <li>
-                <Link to="/admin" className="font-body text-sm text-foreground/70 hover:text-gold transition-colors">
+                <Link
+                  to="/admin"
+                  className="font-body text-sm text-muted-foreground hover:text-foreground transition-colors flex items-center gap-1.5 group"
+                >
+                  <span className="w-1 h-1 rounded-full bg-border group-hover:bg-blue transition-colors" />
                   Admin Portal
                 </Link>
               </li>
               <li>
-                <Link to="/privacy-policy" className="font-body text-sm text-foreground/70 hover:text-gold transition-colors">
+                <Link
+                  to="/privacy-policy"
+                  className="font-body text-sm text-muted-foreground hover:text-foreground transition-colors flex items-center gap-1.5 group"
+                >
+                  <span className="w-1 h-1 rounded-full bg-border group-hover:bg-blue transition-colors" />
                   Privacy Policy
                 </Link>
               </li>
@@ -93,13 +135,14 @@ const Footer = () => {
           </div>
         </div>
 
-        <div className="divider-gold my-10" />
+        {/* Divider */}
+        <div className="divider-blue mb-8" />
 
         <div className="flex flex-col md:flex-row items-center justify-between gap-4">
-          <p className="font-body text-xs text-muted-foreground">
+          <p className="font-body text-xs text-muted-foreground/60">
             © 2026 Vision Infrastructure Group Services. All rights reserved.
           </p>
-          <p className="font-body text-xs text-muted-foreground">
+          <p className="font-body text-xs text-muted-foreground/60">
             Vision Podcast Network — A VIGS Platform
           </p>
         </div>

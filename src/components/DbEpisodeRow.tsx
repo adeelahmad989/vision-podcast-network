@@ -48,24 +48,37 @@ const DbEpisodeRow = ({ episode, showDivisionTag = true }: DbEpisodeRowProps) =>
   };
 
   return (
-    <div className={`group flex items-start gap-4 p-4 border bg-surface hover:bg-surface-hover transition-all duration-200 ${isActive ? "border-gold/40" : "border-border hover:border-gold/30"}`}>
+    <div
+      className={`group flex items-start gap-4 p-4 rounded-xl border bg-surface hover:bg-surface-hover transition-all duration-200 ${
+        isActive
+          ? "border-blue/30 shadow-[0_0_12px_hsl(217_91%_60%_/_0.12)]"
+          : "border-border/60 hover:border-blue/20"
+      }`}
+    >
       {/* Thumbnail / Play Button */}
       <button
         onClick={handlePlay}
         aria-label={isActive && isPlaying ? "Pause episode" : "Play episode"}
-        className="shrink-0 relative w-16 h-16 mt-0.5 overflow-hidden"
+        className="shrink-0 relative w-16 h-16 mt-0.5 overflow-hidden rounded-xl"
       >
         {episode.thumbnail ? (
           <img
             src={episode.thumbnail}
             alt={episode.title}
             className="w-full h-full object-cover"
-            onError={(e) => { (e.currentTarget as HTMLImageElement).style.display = "none"; (e.currentTarget.nextElementSibling as HTMLElement)?.classList.remove("hidden"); }}
+            onError={(e) => {
+              (e.currentTarget as HTMLImageElement).style.display = "none";
+              (e.currentTarget.nextElementSibling as HTMLElement)?.classList.remove("hidden");
+            }}
           />
         ) : null}
-        {/* Fallback solid square */}
-        <div className={`absolute inset-0 flex items-center justify-center ${episode.thumbnail ? "hidden" : ""} ${isActive ? "bg-gold" : "bg-surface border border-gold/40"}`}>
-          <div className={isActive ? "text-primary-foreground" : "text-gold"}>
+        {/* Fallback */}
+        <div
+          className={`absolute inset-0 flex items-center justify-center ${episode.thumbnail ? "hidden" : ""} ${
+            isActive ? "gradient-blue" : "bg-surface border border-border/60"
+          }`}
+        >
+          <div className={isActive ? "text-white" : "text-blue"}>
             {isActive && isPlaying ? (
               <span className="flex items-end gap-px h-4">
                 <span className="w-0.5 bg-current animate-[bounce_0.6s_ease-in-out_infinite]" style={{ height: "60%" }} />
@@ -81,7 +94,11 @@ const DbEpisodeRow = ({ episode, showDivisionTag = true }: DbEpisodeRowProps) =>
         </div>
         {/* Hover overlay on thumbnail */}
         {episode.thumbnail && (
-          <div className={`absolute inset-0 flex items-center justify-center transition-opacity duration-150 ${isActive ? "bg-black/50 opacity-100" : "bg-black/50 opacity-0 group-hover:opacity-100"}`}>
+          <div
+            className={`absolute inset-0 flex items-center justify-center rounded-xl transition-opacity duration-150 ${
+              isActive ? "bg-black/60 opacity-100" : "bg-black/60 opacity-0 group-hover:opacity-100"
+            }`}
+          >
             {isActive && isPlaying ? (
               <span className="flex items-end gap-px h-4">
                 <span className="w-0.5 bg-white animate-[bounce_0.6s_ease-in-out_infinite]" style={{ height: "60%" }} />
@@ -102,12 +119,16 @@ const DbEpisodeRow = ({ episode, showDivisionTag = true }: DbEpisodeRowProps) =>
         {showDivisionTag && division && (
           <Link
             to={`/divisions/${division.slug}`}
-            className="inline-block font-body text-[10px] tracking-[0.2em] uppercase text-gold hover:text-gold-light mb-1 transition-colors"
+            className="inline-block font-body text-[10px] tracking-[0.18em] uppercase text-blue hover:text-blue-glow mb-1 transition-colors font-medium"
           >
             {division.shortName}
           </Link>
         )}
-        <h4 className={`font-display text-base font-semibold leading-snug mb-1 transition-colors ${isActive ? "text-gold" : "text-foreground group-hover:text-gold"}`}>
+        <h4
+          className={`font-display text-base font-semibold leading-snug mb-1 transition-colors ${
+            isActive ? "text-blue" : "text-foreground group-hover:text-blue"
+          }`}
+        >
           {episode.title}
         </h4>
         {episode.excerpt && (
@@ -119,7 +140,11 @@ const DbEpisodeRow = ({ episode, showDivisionTag = true }: DbEpisodeRowProps) =>
           {episode.publish_date && (
             <span className="flex items-center gap-1.5 font-body text-xs text-muted-foreground/60">
               <Calendar className="w-3 h-3" />
-              {new Date(episode.publish_date).toLocaleDateString("en-AU", { day: "numeric", month: "short", year: "numeric" })}
+              {new Date(episode.publish_date).toLocaleDateString("en-AU", {
+                day: "numeric",
+                month: "short",
+                year: "numeric",
+              })}
             </span>
           )}
           {episode.duration && (
@@ -133,7 +158,7 @@ const DbEpisodeRow = ({ episode, showDivisionTag = true }: DbEpisodeRowProps) =>
               href={episode.link_url}
               target="_blank"
               rel="noopener noreferrer"
-              className="flex items-center gap-1 font-body text-xs text-muted-foreground/60 hover:text-gold transition-colors"
+              className="flex items-center gap-1 font-body text-xs text-muted-foreground/60 hover:text-blue transition-colors"
             >
               <ExternalLink className="w-3 h-3" />
               Open
@@ -142,16 +167,16 @@ const DbEpisodeRow = ({ episode, showDivisionTag = true }: DbEpisodeRowProps) =>
         </div>
       </div>
 
-      {/* Add to Queue button — visible on hover */}
+      {/* Add to Queue */}
       {episode.audio_url && (
         <button
           onClick={handleAddToQueue}
           disabled={isInQueue}
           aria-label={isInQueue ? "Already in queue" : "Add to queue"}
-          className={`shrink-0 mt-0.5 w-8 h-8 flex items-center justify-center border transition-all duration-200 opacity-0 group-hover:opacity-100 ${
+          className={`shrink-0 mt-0.5 w-8 h-8 flex items-center justify-center rounded-lg border transition-all duration-200 opacity-0 group-hover:opacity-100 ${
             isInQueue
-              ? "border-green-500/40 text-green-400 cursor-default"
-              : "border-border hover:border-gold/40 text-muted-foreground hover:text-gold"
+              ? "border-emerald-500/30 text-emerald-400 cursor-default"
+              : "border-border/60 hover:border-blue/40 text-muted-foreground hover:text-blue"
           }`}
           title={isInQueue ? "In queue" : "Add to queue"}
         >
