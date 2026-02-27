@@ -144,7 +144,7 @@ const Index = () => {
           style={{ animation: "float 12s ease-in-out infinite 1s" }}
         />
 
-        <div className="relative z-10 text-center px-6 max-w-5xl mx-auto" ref={heroContentRef}>
+        <div className="relative z-10 text-center px-6 max-w-5xl mx-auto pt-24" ref={heroContentRef}>
           {/* Badge */}
           <div style={{ opacity: heroInView ? 1 : 0, transform: heroInView ? "translateY(0)" : "translateY(32px)", transition: "opacity 0.7s ease 0ms, transform 0.7s ease 0ms" }} className="flex justify-center mb-6">
             <span className="section-label"><Mic className="w-3 h-3" />Australia's Premier Infrastructure Podcast Network</span>
