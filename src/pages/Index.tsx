@@ -25,8 +25,10 @@ function useCounter(target: number, duration = 1600, trigger: boolean) {
     const step = target / (duration / 16);
     const timer = setInterval(() => {
       start += step;
-      if (start >= target) { setCount(target); clearInterval(timer); }
-      else setCount(Math.floor(start));
+      if (start >= target) {
+        setCount(target);
+        clearInterval(timer);
+      } else setCount(Math.floor(start));
     }, 16);
     return () => clearInterval(timer);
   }, [target, duration, trigger]);
@@ -35,8 +37,16 @@ function useCounter(target: number, duration = 1600, trigger: boolean) {
 
 /* ── Reveal wrapper ─────────────────────────────────────── */
 const Reveal = ({
-  children, className = "", delay = 0, inView,
-}: { children: React.ReactNode; className?: string; delay?: number; inView: boolean; }) => (
+  children,
+  className = "",
+  delay = 0,
+  inView,
+}: {
+  children: React.ReactNode;
+  className?: string;
+  delay?: number;
+  inView: boolean;
+}) => (
   <div
     className={className}
     style={{
@@ -51,8 +61,20 @@ const Reveal = ({
 
 /* ── Stat card ───────────────────────────────────────────── */
 const StatCard = ({
-  icon: Icon, value, suffix, label, triggered, delay,
-}: { icon: React.ElementType; value: number; suffix: string; label: string; triggered: boolean; delay: number; }) => {
+  icon: Icon,
+  value,
+  suffix,
+  label,
+  triggered,
+  delay,
+}: {
+  icon: React.ElementType;
+  value: number;
+  suffix: string;
+  label: string;
+  triggered: boolean;
+  delay: number;
+}) => {
   const count = useCounter(value, 1600, triggered);
   return (
     <div
@@ -67,7 +89,8 @@ const StatCard = ({
         <Icon className="w-5 h-5 text-white" />
       </div>
       <div className="font-display text-3xl font-bold text-foreground mb-1">
-        {count}{suffix}
+        {count}
+        {suffix}
       </div>
       <div className="font-body text-xs text-muted-foreground tracking-wide">{label}</div>
     </div>
@@ -79,7 +102,7 @@ const Index = () => {
   const [episodeLimit, setEpisodeLimit] = useState(8);
   const { episodes: filteredEpisodes, loading: episodesLoading } = useEpisodes(
     episodeFilter === "all" ? undefined : episodeFilter,
-    episodeLimit
+    episodeLimit,
   );
 
   const { ref: statsRef, inView: statsInView } = useInView(0.15);
@@ -146,48 +169,98 @@ const Index = () => {
 
         <div className="relative z-10 text-center px-6 max-w-5xl mx-auto pt-24" ref={heroContentRef}>
           {/* Badge */}
-          <div style={{ opacity: heroInView ? 1 : 0, transform: heroInView ? "translateY(0)" : "translateY(32px)", transition: "opacity 0.7s ease 0ms, transform 0.7s ease 0ms" }} className="flex justify-center mb-6">
-            <span className="section-label"><Mic className="w-3 h-3" />Australia's Premier Infrastructure Podcast Network</span>
+          <div
+            style={{
+              opacity: heroInView ? 1 : 0,
+              transform: heroInView ? "translateY(0)" : "translateY(32px)",
+              transition: "opacity 0.7s ease 0ms, transform 0.7s ease 0ms",
+            }}
+            className="flex justify-center mb-6"
+          >
+            <span className="section-label">
+              <Mic className="w-3 h-3" />
+              Australia's Premier Infrastructure Podcast Network
+            </span>
           </div>
 
           {/* Waveform accent */}
-          <div style={{ opacity: heroInView ? 1 : 0, transition: "opacity 0.7s ease 60ms" }} className="flex justify-center mb-5">
+          <div
+            style={{ opacity: heroInView ? 1 : 0, transition: "opacity 0.7s ease 60ms" }}
+            className="flex justify-center mb-5"
+          >
             <HeroWaveform />
           </div>
 
           {/* Headline */}
-          <div style={{ opacity: heroInView ? 1 : 0, transform: heroInView ? "translateY(0)" : "translateY(32px)", transition: "opacity 0.7s ease 140ms, transform 0.7s ease 140ms" }}>
+          <div
+            style={{
+              opacity: heroInView ? 1 : 0,
+              transform: heroInView ? "translateY(0)" : "translateY(32px)",
+              transition: "opacity 0.7s ease 140ms, transform 0.7s ease 140ms",
+            }}
+          >
             <h1 className="font-display font-extrabold text-foreground leading-[0.93] tracking-[-0.03em] mb-4">
               <span className="block text-[clamp(2.8rem,8vw,6rem)]">A Global Podcast Network</span>
-              <span className="block text-[clamp(2.8rem,8vw,6rem)] bg-gradient-to-r from-blue via-blue-glow to-violet bg-clip-text text-transparent mt-1">Powered by Vision</span>
+              <span className="block text-[clamp(2.8rem,8vw,6rem)] bg-gradient-to-r from-blue via-blue-glow to-violet bg-clip-text text-transparent mt-1">
+                Powered by Vision
+              </span>
             </h1>
           </div>
 
           {/* Tagline */}
-          <div style={{ opacity: heroInView ? 1 : 0, transform: heroInView ? "translateY(0)" : "translateY(32px)", transition: "opacity 0.7s ease 240ms, transform 0.7s ease 240ms" }}>
+          <div
+            style={{
+              opacity: heroInView ? 1 : 0,
+              transform: heroInView ? "translateY(0)" : "translateY(32px)",
+              transition: "opacity 0.7s ease 240ms, transform 0.7s ease 240ms",
+            }}
+          >
             <p className="font-display text-lg md:text-xl font-medium text-foreground/80 mb-3 max-w-xl mx-auto leading-relaxed tracking-tight">
               Building Influence, Authority &amp; Reach Through Strategic Media.
             </p>
           </div>
 
           {/* Sub */}
-          <div style={{ opacity: heroInView ? 1 : 0, transform: heroInView ? "translateY(0)" : "translateY(32px)", transition: "opacity 0.7s ease 310ms, transform 0.7s ease 310ms" }}>
+          <div
+            style={{
+              opacity: heroInView ? 1 : 0,
+              transform: heroInView ? "translateY(0)" : "translateY(32px)",
+              transition: "opacity 0.7s ease 310ms, transform 0.7s ease 310ms",
+            }}
+          >
             <p className="font-body text-sm md:text-base text-muted-foreground mb-3 max-w-2xl mx-auto leading-relaxed">
-              Expert conversations across every discipline of the built environment — architecture, civils, legal, and beyond.
+              Expert conversations across every discipline of the built environment — architecture, civils, legal, and
+              beyond.
             </p>
           </div>
 
-          <div style={{ opacity: heroInView ? 1 : 0, transform: heroInView ? "translateY(0)" : "translateY(32px)", transition: "opacity 0.7s ease 370ms, transform 0.7s ease 370ms" }}>
-            <p className="font-body text-xs tracking-[0.22em] uppercase text-blue/70 mb-8">Powered by Vision Infrastructure Group Services</p>
+          <div
+            style={{
+              opacity: heroInView ? 1 : 0,
+              transform: heroInView ? "translateY(0)" : "translateY(32px)",
+              transition: "opacity 0.7s ease 370ms, transform 0.7s ease 370ms",
+            }}
+          >
+            <p className="font-body text-xs tracking-[0.22em] uppercase text-blue/70 mb-8">
+              Powered by Vision Infrastructure Group Services
+            </p>
           </div>
 
           {/* CTAs */}
-          <div style={{ opacity: heroInView ? 1 : 0, transform: heroInView ? "translateY(0)" : "translateY(32px)", transition: "opacity 0.7s ease 440ms, transform 0.7s ease 440ms" }} className="flex flex-col sm:flex-row items-center justify-center gap-4 mb-14">
+          <div
+            style={{
+              opacity: heroInView ? 1 : 0,
+              transform: heroInView ? "translateY(0)" : "translateY(32px)",
+              transition: "opacity 0.7s ease 440ms, transform 0.7s ease 440ms",
+            }}
+            className="flex flex-col sm:flex-row items-center justify-center gap-4 mb-14"
+          >
             <a
               href="#divisions"
               className="inline-flex items-center gap-2.5 gradient-blue px-8 py-4 rounded-xl font-body text-sm font-semibold text-white hover:opacity-90 transition-all duration-300 shadow-[0_0_28px_hsl(217_91%_60%_/_0.38)] hover:shadow-[0_0_44px_hsl(217_91%_60%_/_0.58)] hover:-translate-y-0.5 active:translate-y-0"
             >
-              <Play className="w-4 h-4" />Explore Shows
+              <Play className="w-4 h-4" />
+              Explore Shows
             </a>
             <a
               href="https://www.vigs.com.au"
@@ -195,17 +268,34 @@ const Index = () => {
               rel="noopener noreferrer"
               className="inline-flex items-center gap-2.5 px-8 py-4 rounded-xl font-body text-sm font-semibold text-foreground border border-border/80 hover:border-blue/40 hover:bg-surface transition-all duration-300 hover:-translate-y-0.5 active:translate-y-0"
             >
-              Partner With Us<ChevronRight className="w-4 h-4" />
+              Partner With Us
+              <ChevronRight className="w-4 h-4" />
             </a>
           </div>
 
           {/* Stats bar */}
-          <div style={{ opacity: heroInView ? 1 : 0, transform: heroInView ? "translateY(0)" : "translateY(32px)", transition: "opacity 0.7s ease 540ms, transform 0.7s ease 540ms" }} className="flex items-center justify-center gap-8 md:gap-14 text-center">
-            <div><div className="font-display text-2xl font-bold text-foreground">12</div><div className="font-body text-xs text-muted-foreground tracking-wide mt-0.5">Expert Shows</div></div>
+          <div
+            style={{
+              opacity: heroInView ? 1 : 0,
+              transform: heroInView ? "translateY(0)" : "translateY(32px)",
+              transition: "opacity 0.7s ease 540ms, transform 0.7s ease 540ms",
+            }}
+            className="flex items-center justify-center gap-8 md:gap-14 text-center"
+          >
+            <div>
+              <div className="font-display text-2xl font-bold text-foreground">12</div>
+              <div className="font-body text-xs text-muted-foreground tracking-wide mt-0.5">Expert Shows</div>
+            </div>
             <div className="w-px h-8 bg-border" />
-            <div><div className="font-display text-2xl font-bold text-foreground">Independent</div><div className="font-body text-xs text-muted-foreground tracking-wide mt-0.5">Authority Channels</div></div>
+            <div>
+              <div className="font-display text-2xl font-bold text-foreground">Independent</div>
+              <div className="font-body text-xs text-muted-foreground tracking-wide mt-0.5">Authority Channels</div>
+            </div>
             <div className="w-px h-8 bg-border" />
-            <div><div className="font-display text-2xl font-bold text-blue">VIGS</div><div className="font-body text-xs text-muted-foreground tracking-wide mt-0.5">Platform</div></div>
+            <div>
+              <div className="font-display text-2xl font-bold text-blue">VIGS</div>
+              <div className="font-body text-xs text-muted-foreground tracking-wide mt-0.5">Platform</div>
+            </div>
           </div>
         </div>
 
@@ -229,7 +319,9 @@ const Index = () => {
             <Reveal inView={statsHeaderInView} delay={100}>
               <h2 className="font-display text-3xl md:text-4xl font-bold text-foreground mt-4 mb-3">
                 Built for Infrastructure{" "}
-                <span className="bg-gradient-to-r from-blue to-violet bg-clip-text text-transparent">Professionals</span>
+                <span className="bg-gradient-to-r from-blue to-violet bg-clip-text text-transparent">
+                  Professionals
+                </span>
               </h2>
             </Reveal>
             <Reveal inView={statsHeaderInView} delay={200}>
@@ -239,10 +331,31 @@ const Index = () => {
             </Reveal>
           </div>
           <div className="grid grid-cols-2 md:grid-cols-4 gap-4 max-w-4xl mx-auto">
-            <StatCard icon={Mic}        value={12} suffix="+"  label="Division Shows"    triggered={statsInView} delay={0}   />
-            <StatCard icon={Headphones} value={50} suffix="K+" label="Total Downloads"   triggered={statsInView} delay={100} />
-            <StatCard icon={Users}      value={15} suffix="K+" label="Active Listeners"  triggered={statsInView} delay={200} />
-            <StatCard icon={Globe2}     value={40} suffix="+"  label="Countries Reached" triggered={statsInView} delay={300} />
+            <StatCard icon={Mic} value={12} suffix="+" label="Division Shows" triggered={statsInView} delay={0} />
+            <StatCard
+              icon={Headphones}
+              value={50}
+              suffix="K+"
+              label="Total Downloads"
+              triggered={statsInView}
+              delay={100}
+            />
+            <StatCard
+              icon={Users}
+              value={15}
+              suffix="K+"
+              label="Active Listeners"
+              triggered={statsInView}
+              delay={200}
+            />
+            <StatCard
+              icon={Globe2}
+              value={40}
+              suffix="+"
+              label="Countries Reached"
+              triggered={statsInView}
+              delay={300}
+            />
           </div>
         </div>
       </section>
@@ -262,7 +375,8 @@ const Index = () => {
             </Reveal>
             <Reveal inView={divisionsHeaderInView} delay={220}>
               <p className="font-body text-base text-muted-foreground max-w-[640px] leading-relaxed">
-                Each division operates as its own independent podcast channel — a specialised voice of authority within its infrastructure discipline.
+                Each division operates as its own independent podcast channel — a specialised voice of authority within
+                its infrastructure discipline.
               </p>
             </Reveal>
           </div>
@@ -290,26 +404,28 @@ const Index = () => {
       {/* ─── LATEST EPISODES ────────────────────────────────────── */}
       <section id="episodes" className="py-20 bg-navy/60">
         <div className="container mx-auto px-6">
-          <div ref={episodesHeaderRef} className="mb-12">
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-0">
-              <div>
-                <Reveal inView={episodesHeaderInView} delay={0}>
-                  <span className="section-label">Latest Episodes</span>
-                </Reveal>
-                <Reveal inView={episodesHeaderInView} delay={100}>
-                  <h2 className="font-display text-3xl md:text-4xl font-bold text-foreground mt-4 tracking-tight">
-                    Network Feed
-                  </h2>
-                  <p className="font-body text-sm text-muted-foreground mt-2">
-                    The most recent conversations across all 12 divisions
-                  </p>
-                </Reveal>
-              </div>
+          <div className="flex flex-col md:flex-row md:items-start justify-between gap-8 mb-12" ref={episodesHeaderRef}>
+            <div>
+              <Reveal inView={episodesHeaderInView} delay={0}>
+                <span className="section-label">Latest Episodes</span>
+              </Reveal>
+              <Reveal inView={episodesHeaderInView} delay={100}>
+                <h2 className="font-display text-3xl md:text-4xl font-bold text-foreground mt-4 tracking-tight">
+                  Network Feed
+                </h2>
+                <p className="font-body text-sm text-muted-foreground mt-2">
+                  The most recent conversations across all 12 divisions
+                </p>
+              </Reveal>
+            </div>
 
-              <Reveal inView={episodesHeaderInView} delay={200} className="self-center sm:self-end">
-                <div className="flex flex-wrap gap-2 justify-end max-w-sm sm:max-w-xs md:max-w-sm lg:max-w-md">
+            <Reveal inView={episodesHeaderInView} delay={200}>
+              <div className="flex flex-wrap gap-2">
                 <button
-                  onClick={() => { setEpisodeFilter("all"); setEpisodeLimit(8); }}
+                  onClick={() => {
+                    setEpisodeFilter("all");
+                    setEpisodeLimit(8);
+                  }}
                   className={`font-body text-xs font-medium px-3.5 py-1.5 rounded-full border transition-all ${
                     episodeFilter === "all"
                       ? "border-blue/60 text-blue bg-blue/10"
@@ -321,7 +437,10 @@ const Index = () => {
                 {divisions.map((d) => (
                   <button
                     key={d.id}
-                    onClick={() => { setEpisodeFilter(d.slug); setEpisodeLimit(8); }}
+                    onClick={() => {
+                      setEpisodeFilter(d.slug);
+                      setEpisodeLimit(8);
+                    }}
                     className={`font-body text-xs font-medium px-3.5 py-1.5 rounded-full border transition-all ${
                       episodeFilter === d.slug
                         ? "border-blue/60 text-blue bg-blue/10"
@@ -331,9 +450,8 @@ const Index = () => {
                     {d.shortName}
                   </button>
                 ))}
-                </div>
-              </Reveal>
-            </div>
+              </div>
+            </Reveal>
           </div>
 
           <div className="space-y-2" ref={episodesListRef}>
@@ -361,7 +479,9 @@ const Index = () => {
                 </div>
                 <p className="font-body text-sm text-muted-foreground">
                   No episodes found. Add RSS feeds in the{" "}
-                  <Link to="/admin" className="text-blue hover:text-blue-glow underline">Admin Portal</Link>{" "}
+                  <Link to="/admin" className="text-blue hover:text-blue-glow underline">
+                    Admin Portal
+                  </Link>{" "}
                   to populate this feed.
                 </p>
               </div>
@@ -392,17 +512,18 @@ const Index = () => {
               </Reveal>
               <Reveal inView={aboutLeftInView} delay={100}>
                 <h2 className="font-display text-3xl md:text-4xl font-bold text-foreground mt-4 mb-6 tracking-tight">
-                  The Infrastructure{" "}
-                  <span className="text-blue">Intelligence</span>{" "}
-                  Platform
+                  The Infrastructure <span className="text-blue">Intelligence</span> Platform
                 </h2>
               </Reveal>
               <Reveal inView={aboutLeftInView} delay={180}>
                 <p className="font-body text-base text-muted-foreground leading-relaxed mb-5 max-w-[600px]">
-                  Vision Podcast Network is the authoritative voice of Vision Infrastructure Group Services — a platform built for professionals across every discipline of the built environment.
+                  Vision Podcast Network is the authoritative voice of Vision Infrastructure Group Services — a platform
+                  built for professionals across every discipline of the built environment.
                 </p>
                 <p className="font-body text-base text-muted-foreground leading-relaxed mb-8 max-w-[600px]">
-                  Each of our 12 independent division shows delivers specialised expertise — from architecture and surveying to advisory and legal — creating the most comprehensive infrastructure podcast network in Australia.
+                  Each of our 12 independent division shows delivers specialised expertise — from architecture and
+                  surveying to advisory and legal — creating the most comprehensive infrastructure podcast network in
+                  Australia.
                 </p>
               </Reveal>
               <Reveal inView={aboutLeftInView} delay={260}>
@@ -463,7 +584,10 @@ const Index = () => {
         {/* Shadow hierarchy */}
         <div className="absolute top-1/2 left-1/3 -translate-y-1/2 w-[500px] h-[500px] rounded-full bg-blue/10 blur-[120px] pointer-events-none" />
         <div className="absolute top-1/2 right-1/3 -translate-y-1/2 w-[400px] h-[400px] rounded-full bg-violet/10 blur-[100px] pointer-events-none" />
-        <div className="absolute top-0 left-0 right-0 h-px" style={{ background: "linear-gradient(90deg, transparent 0%, hsl(174 72% 40% / 0.4) 50%, transparent 100%)" }} />
+        <div
+          className="absolute top-0 left-0 right-0 h-px"
+          style={{ background: "linear-gradient(90deg, transparent 0%, hsl(174 72% 40% / 0.4) 50%, transparent 100%)" }}
+        />
         <div className="absolute bottom-0 left-0 right-0 h-px divider-blue" />
 
         <div className="relative container mx-auto px-6 text-center max-w-3xl">
@@ -483,7 +607,8 @@ const Index = () => {
           </Reveal>
           <Reveal inView={ctaInView} delay={220}>
             <p className="font-body text-base md:text-lg text-muted-foreground mb-10 leading-relaxed max-w-[600px] mx-auto">
-              For creators, brands and organisations ready to scale influence. Access established audience channels, professional production, and a media platform built for industry authority.
+              For creators, brands and organisations ready to scale influence. Access established audience channels,
+              professional production, and a media platform built for industry authority.
             </p>
           </Reveal>
           <Reveal inView={ctaInView} delay={320}>
