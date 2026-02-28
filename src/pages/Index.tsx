@@ -290,23 +290,24 @@ const Index = () => {
       {/* ─── LATEST EPISODES ────────────────────────────────────── */}
       <section id="episodes" className="py-20 bg-navy/60">
         <div className="container mx-auto px-6">
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-8 mb-12" ref={episodesHeaderRef}>
-            <div>
-              <Reveal inView={episodesHeaderInView} delay={0}>
-                <span className="section-label">Latest Episodes</span>
-              </Reveal>
-              <Reveal inView={episodesHeaderInView} delay={100}>
-                <h2 className="font-display text-3xl md:text-4xl font-bold text-foreground mt-4 tracking-tight">
-                  Network Feed
-                </h2>
-                <p className="font-body text-sm text-muted-foreground mt-2">
-                  The most recent conversations across all 12 divisions
-                </p>
-              </Reveal>
-            </div>
+          <div ref={episodesHeaderRef} className="mb-12">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-0">
+              <div>
+                <Reveal inView={episodesHeaderInView} delay={0}>
+                  <span className="section-label">Latest Episodes</span>
+                </Reveal>
+                <Reveal inView={episodesHeaderInView} delay={100}>
+                  <h2 className="font-display text-3xl md:text-4xl font-bold text-foreground mt-4 tracking-tight">
+                    Network Feed
+                  </h2>
+                  <p className="font-body text-sm text-muted-foreground mt-2">
+                    The most recent conversations across all 12 divisions
+                  </p>
+                </Reveal>
+              </div>
 
-            <Reveal inView={episodesHeaderInView} delay={200}>
-              <div className="flex flex-wrap gap-2">
+              <Reveal inView={episodesHeaderInView} delay={200} className="self-center sm:self-end">
+                <div className="flex flex-wrap gap-2 justify-end max-w-sm sm:max-w-xs md:max-w-sm lg:max-w-md">
                 <button
                   onClick={() => { setEpisodeFilter("all"); setEpisodeLimit(8); }}
                   className={`font-body text-xs font-medium px-3.5 py-1.5 rounded-full border transition-all ${
@@ -330,8 +331,9 @@ const Index = () => {
                     {d.shortName}
                   </button>
                 ))}
-              </div>
-            </Reveal>
+                </div>
+              </Reveal>
+            </div>
           </div>
 
           <div className="space-y-2" ref={episodesListRef}>
