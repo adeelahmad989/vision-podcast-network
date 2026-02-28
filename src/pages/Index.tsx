@@ -404,7 +404,7 @@ const Index = () => {
       {/* ─── LATEST EPISODES ────────────────────────────────────── */}
       <section id="episodes" className="py-20 bg-navy/60">
         <div className="container mx-auto px-6">
-          <div className="flex flex-col md:flex-row md:items-start justify-center gap-8 mb-12" ref={episodesHeaderRef}>
+          <div className="flex flex-col md:flex-row md:items-end justify-center gap-8 mb-12" ref={episodesHeaderRef}>
             <div>
               <Reveal inView={episodesHeaderInView} delay={0}>
                 <span className="section-label">Latest Episodes</span>
@@ -420,7 +420,7 @@ const Index = () => {
             </div>
 
             <Reveal inView={episodesHeaderInView} delay={200}>
-              <div className="flex flex-wrap gap-2 self-start">
+              <div className="flex flex-wrap gap-2 ">
                 <button
                   onClick={() => {
                     setEpisodeFilter("all");
