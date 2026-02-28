@@ -613,15 +613,14 @@ const Index = () => {
           </Reveal>
           <Reveal inView={ctaInView} delay={320}>
             <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
-              <a
-                href="https://www.vigs.com.au"
-                target="_blank"
-                rel="noopener noreferrer"
+              {/* TODO: Link this button to the chat widget once ready */}
+              <button
+                onClick={() => {/* chat widget trigger goes here */}}
                 className="inline-flex items-center gap-2.5 gradient-blue px-9 py-4 rounded-xl font-body text-sm font-semibold text-white transition-all duration-300 shadow-[0_0_36px_hsl(217_91%_60%_/_0.45)] hover:shadow-[0_0_52px_hsl(217_91%_60%_/_0.65)] hover:-translate-y-0.5 active:translate-y-0"
               >
                 Start a Conversation
                 <ChevronRight className="w-4 h-4" />
-              </a>
+              </button>
               <button
                 onClick={() => document.getElementById("subscribe")?.scrollIntoView({ behavior: "smooth" })}
                 className="inline-flex items-center gap-2 px-8 py-4 rounded-xl font-body text-sm font-semibold text-foreground border border-border/80 hover:border-blue/40 hover:bg-surface transition-all duration-300 hover:-translate-y-0.5 active:translate-y-0"
