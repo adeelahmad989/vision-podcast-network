@@ -48,7 +48,7 @@ export const divisions: Division[] = [
     longDescription: "Precision and intelligence at the boundary of every project. The Surveying Podcast covers site measurement, boundary law, compliance standards, and the technical precision that underpins development.",
     color: "gold",
     image: "https://www.vigs.com.au/assets/division-surveying-C_mLGpJj.jpg",
-    websiteUrl: "https://www.vigs.com.au/divisions",
+    websiteUrl: "https://www.vigsprojectmanagement.com.au/",
   },
   {
     id: "3",
@@ -59,7 +59,7 @@ export const divisions: Division[] = [
     longDescription: "Where the ground is shaped and infrastructure begins. The Civils Podcast covers earthmoving, excavation, site preparation, and the large-scale civil execution that makes projects possible.",
     color: "gold",
     image: "https://www.vigs.com.au/assets/division-civils-pMjVVtdg.jpg",
-    websiteUrl: "https://www.vigs.com.au/divisions",
+    websiteUrl: "https://www.southcoastremedial.com.au/",
   },
   {
     id: "4",
@@ -81,7 +81,7 @@ export const divisions: Division[] = [
     longDescription: "The foundation of permanent infrastructure. The Concreting Podcast covers pouring techniques, finishing standards, mix design, durability performance, and the structural execution that defines lasting assets.",
     color: "gold",
     image: "https://www.vigs.com.au/assets/division-concrete-S_Y5Uvu4.jpg",
-    websiteUrl: "https://www.vigs.com.au/divisions",
+    websiteUrl: "https://www.southcoastconcreting.com.au/",
   },
   {
     id: "6",
@@ -103,7 +103,7 @@ export const divisions: Division[] = [
     longDescription: "Above every structure, protecting what's below. The Roofing Podcast explores installation systems, remediation strategies, waterproofing technology, and the long-term asset lifecycle decisions that matter most.",
     color: "gold",
     image: "https://www.vigs.com.au/assets/division-roofing-DXDL2gAW.jpg",
-    websiteUrl: "https://www.vigs.com.au/divisions",
+    websiteUrl: "https://www.primelineroofing.com.au/",
   },
   {
     id: "8",
@@ -114,7 +114,7 @@ export const divisions: Division[] = [
     longDescription: "Managing movement, protecting lives. The Traffic Control Podcast covers traffic management planning, safety systems, regulatory compliance, and the real-time coordination challenges of live construction sites.",
     color: "gold",
     image: "https://www.vigs.com.au/assets/division-traffic-control-D2_EBTiM.png",
-    websiteUrl: "https://www.vigs.com.au/divisions",
+    websiteUrl: "https://www.vigsprojectmanagement.com.au/",
   },
   {
     id: "9",
@@ -158,7 +158,7 @@ export const divisions: Division[] = [
     longDescription: "Where infrastructure meets professional obligation. The Advisory & Legal Podcast covers compliance strategy, risk frameworks, contractual structures, and the legal intelligence that underpins every infrastructure project.",
     color: "gold",
     image: "https://images.unsplash.com/photo-1589829545856-d10d557cf95f?w=600&q=80",
-    websiteUrl: "https://www.vigs.com.au/divisions",
+    websiteUrl: "https://celaw.com.au/",
   },
 ];
 
