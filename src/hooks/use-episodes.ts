@@ -14,6 +14,9 @@ export interface DbEpisode {
   thumbnail: string | null;
 }
 
+// "civils-plumbing" is a virtual combined slug
+const CIVILS_PLUMBING_SLUGS = ["civils", "plumbing"];
+
 export function useEpisodes(divisionSlug?: string, limit?: number) {
   const [episodes, setEpisodes] = useState<DbEpisode[]>([]);
   const [loading, setLoading] = useState(true);
@@ -26,7 +29,11 @@ export function useEpisodes(divisionSlug?: string, limit?: number) {
         .select("*")
         .order("publish_date", { ascending: false });
 
-      if (divisionSlug) query = query.eq("division_slug", divisionSlug);
+      if (divisionSlug === "civils-plumbing") {
+        query = query.in("division_slug", CIVILS_PLUMBING_SLUGS);
+      } else if (divisionSlug) {
+        query = query.eq("division_slug", divisionSlug);
+      }
       if (limit) query = query.limit(limit);
 
       const { data } = await query;

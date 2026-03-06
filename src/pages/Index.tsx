@@ -120,6 +120,20 @@ const Index = () => {
   const filterRow1 = divisions.slice(0, 6);
   const filterRow2 = divisions.slice(6);
 
+  // Merged Civils + Plumbing for display (they share the VIGS divisions page)
+  const CIVILS_PLUMBING_SLUGS = ["civils", "plumbing"];
+  const aboutDisplayDivisions = divisions
+    .filter((d) => !CIVILS_PLUMBING_SLUGS.includes(d.slug))
+    .slice(0, 7);
+  const civilsPlumbingMerged = {
+    id: "civils-plumbing",
+    slug: "civils-plumbing",
+    shortName: "Civils & Plumbing",
+    description: "Earthmoving, excavation, plumbing services, and infrastructure continuity.",
+    websiteUrl: "https://www.vigs.com.au/divisions",
+  };
+  const aboutCards = [civilsPlumbingMerged, ...aboutDisplayDivisions];
+
   return (
     <div className="min-h-screen bg-background overflow-x-hidden">
       {/* Global noise texture */}
@@ -434,22 +448,38 @@ const Index = () => {
                 >
                   All
                 </button>
-                {divisions.map((d) => (
-                  <button
-                    key={d.id}
-                    onClick={() => {
-                      setEpisodeFilter(d.slug);
-                      setEpisodeLimit(8);
-                    }}
-                    className={`font-body text-xs font-medium px-3.5 py-1.5 rounded-full border transition-all ${
-                      episodeFilter === d.slug
-                        ? "border-blue/60 text-blue bg-blue/10"
-                        : "border-border/60 text-muted-foreground hover:border-blue/30 hover:text-foreground"
-                    }`}
-                  >
-                    {d.shortName}
-                  </button>
-                ))}
+                {/* Merged Civils & Plumbing button */}
+                <button
+                  onClick={() => {
+                    setEpisodeFilter("civils-plumbing");
+                    setEpisodeLimit(8);
+                  }}
+                  className={`font-body text-xs font-medium px-3.5 py-1.5 rounded-full border transition-all ${
+                    episodeFilter === "civils-plumbing"
+                      ? "border-blue/60 text-blue bg-blue/10"
+                      : "border-border/60 text-muted-foreground hover:border-blue/30 hover:text-foreground"
+                  }`}
+                >
+                  Civils & Plumbing
+                </button>
+                {divisions
+                  .filter((d) => !CIVILS_PLUMBING_SLUGS.includes(d.slug))
+                  .map((d) => (
+                    <button
+                      key={d.id}
+                      onClick={() => {
+                        setEpisodeFilter(d.slug);
+                        setEpisodeLimit(8);
+                      }}
+                      className={`font-body text-xs font-medium px-3.5 py-1.5 rounded-full border transition-all ${
+                        episodeFilter === d.slug
+                          ? "border-blue/60 text-blue bg-blue/10"
+                          : "border-border/60 text-muted-foreground hover:border-blue/30 hover:text-foreground"
+                      }`}
+                    >
+                      {d.shortName}
+                    </button>
+                  ))}
               </div>
             </Reveal>
           </div>
@@ -548,7 +578,7 @@ const Index = () => {
             </div>
 
             <div className="grid grid-cols-2 gap-3" ref={aboutRightRef}>
-              {divisions.slice(0, 8).map((d, i) => (
+              {aboutCards.map((d, i) => (
                 <div
                   key={d.id}
                   style={{
