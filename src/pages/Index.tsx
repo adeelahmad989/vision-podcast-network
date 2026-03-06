@@ -122,17 +122,19 @@ const Index = () => {
 
   // Merged Civils + Plumbing for display (they share the VIGS divisions page)
   const CIVILS_PLUMBING_SLUGS = ["civils", "plumbing"];
-  const aboutDisplayDivisions = divisions
-    .filter((d) => !CIVILS_PLUMBING_SLUGS.includes(d.slug))
-    .slice(0, 7);
+  const civilsBase = divisions.find((d) => d.slug === "civils")!;
   const civilsPlumbingMerged = {
+    ...civilsBase,
     id: "civils-plumbing",
     slug: "civils-plumbing",
+    name: "Civils & Plumbing Podcast",
     shortName: "Civils & Plumbing",
-    description: "Earthmoving, excavation, plumbing services, and infrastructure continuity.",
+    description: "Earthmoving, excavation, plumbing services, infrastructure preparation, and site continuity.",
     websiteUrl: "https://www.vigs.com.au/divisions",
   };
-  const aboutCards = [civilsPlumbingMerged, ...aboutDisplayDivisions];
+  const otherDivisions = divisions.filter((d) => !CIVILS_PLUMBING_SLUGS.includes(d.slug));
+  const aboutCards = [civilsPlumbingMerged, ...otherDivisions.slice(0, 7)];
+  const gridDivisions = [civilsPlumbingMerged, ...otherDivisions];
 
   return (
     <div className="min-h-screen bg-background overflow-x-hidden">
@@ -396,7 +398,7 @@ const Index = () => {
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5" ref={divisionsGridRef}>
-            {divisions.map((division, index) => (
+            {gridDivisions.map((division, index) => (
               <div
                 key={division.id}
                 style={{
