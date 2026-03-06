@@ -2,6 +2,12 @@ import { Link } from "react-router-dom";
 import { Radio, Twitter, Linkedin, Youtube, Mail } from "lucide-react";
 import { divisions } from "@/data/divisions";
 
+const CIVILS_PLUMBING_SLUGS = ["civils", "plumbing"];
+const footerDivisions = [
+  { id: "civils-plumbing", shortName: "Civils & Plumbing", websiteUrl: "https://www.vigs.com.au/divisions" },
+  ...divisions.filter((d) => !CIVILS_PLUMBING_SLUGS.includes(d.slug)),
+];
+
 const Footer = () => {
   return (
     <footer className="relative bg-[hsl(180_18%_4%)] border-t border-border/50 pb-8 overflow-hidden">
@@ -58,7 +64,7 @@ const Footer = () => {
           <div>
             <h4 className="font-display font-semibold text-xs tracking-widest uppercase text-foreground/60 mb-5">Divisions</h4>
             <ul className="space-y-3">
-              {divisions.slice(0, 6).map((d) => (
+              {footerDivisions.slice(0, 6).map((d) => (
                 <li key={d.id}>
                   <a
                     href={d.websiteUrl}
@@ -78,7 +84,7 @@ const Footer = () => {
           <div>
             <h4 className="font-display font-semibold text-xs tracking-widest uppercase text-foreground/60 mb-5">&nbsp;</h4>
             <ul className="space-y-3">
-              {divisions.slice(6, 12).map((d) => (
+              {footerDivisions.slice(6, 11).map((d) => (
                 <li key={d.id}>
                   <a
                     href={d.websiteUrl}

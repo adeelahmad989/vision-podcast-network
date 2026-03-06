@@ -38,6 +38,25 @@ const SubscribeSection = () => {
 
   const getConfig = (slug: string) => configs.find((c) => c.slug === slug);
 
+  // Civils & Plumbing are merged into one combined row
+  const CIVILS_PLUMBING_SLUGS = ["civils", "plumbing"];
+  const civilsPlumbingRow = {
+    id: "civils-plumbing",
+    slug: "civils-plumbing",
+    shortName: "Civils & Plumbing",
+    description: "Earthmoving, excavation, plumbing services, and infrastructure.",
+  };
+  // Merged spotify/apple: pick first available across the two slugs
+  const getCivilsPlumbingLinks = () => {
+    for (const s of CIVILS_PLUMBING_SLUGS) {
+      const cfg = configs.find((c) => c.slug === s);
+      if (cfg?.spotify_url || cfg?.apple_url) return cfg;
+    }
+    return null;
+  };
+
+  const displayDivisions = divisions.filter((d) => !CIVILS_PLUMBING_SLUGS.includes(d.slug));
+
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!email.trim() || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
@@ -127,7 +146,43 @@ const SubscribeSection = () => {
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
-            {divisions.map((d) => {
+            {/* Civils & Plumbing combined row */}
+            {(() => {
+              const cfg = getCivilsPlumbingLinks();
+              const spotifyUrl = cfg?.spotify_url || null;
+              const appleUrl = cfg?.apple_url || null;
+              const hasLinks = spotifyUrl || appleUrl;
+              return (
+                <div
+                  key={civilsPlumbingRow.id}
+                  className="flex items-center justify-between gap-4 p-4 rounded-xl border border-border/50 bg-surface hover:border-blue/20 hover:bg-surface-hover transition-all"
+                >
+                  <div className="min-w-0">
+                    <div className="font-body text-sm font-semibold text-foreground truncate">{civilsPlumbingRow.shortName}</div>
+                    <div className="font-body text-xs text-muted-foreground truncate mt-0.5">
+                      {civilsPlumbingRow.description.slice(0, 42)}…
+                    </div>
+                  </div>
+                  <div className="flex items-center gap-2 shrink-0">
+                    {spotifyUrl ? (
+                      <a href={spotifyUrl} target="_blank" rel="noopener noreferrer"
+                        className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border border-border/60 text-muted-foreground hover:border-blue/40 hover:text-blue transition-all font-body text-[10px] tracking-wide uppercase"
+                        title="Spotify"><SpotifyIcon /><span>Spotify</span></a>
+                    ) : null}
+                    {appleUrl ? (
+                      <a href={appleUrl} target="_blank" rel="noopener noreferrer"
+                        className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border border-border/60 text-muted-foreground hover:border-primary/40 hover:text-primary transition-all font-body text-[10px] tracking-wide uppercase"
+                        title="Apple Podcasts"><AppleIcon /><span>Apple</span></a>
+                    ) : null}
+                    {!hasLinks && (
+                      <span className="font-body text-[10px] tracking-wide uppercase text-muted-foreground/40 border border-border/30 px-2.5 py-1.5 rounded-lg">Soon</span>
+                    )}
+                  </div>
+                </div>
+              );
+            })()}
+            {/* All other divisions (excluding civils & plumbing) */}
+            {displayDivisions.map((d) => {
               const cfg = getConfig(d.slug);
               const spotifyUrl = cfg?.spotify_url || null;
               const appleUrl = cfg?.apple_url || null;
@@ -145,33 +200,17 @@ const SubscribeSection = () => {
                   </div>
                   <div className="flex items-center gap-2 shrink-0">
                     {spotifyUrl ? (
-                      <a
-                        href={spotifyUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
+                      <a href={spotifyUrl} target="_blank" rel="noopener noreferrer"
                         className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border border-border/60 text-muted-foreground hover:border-blue/40 hover:text-blue transition-all font-body text-[10px] tracking-wide uppercase"
-                        title="Spotify"
-                      >
-                        <SpotifyIcon />
-                        <span>Spotify</span>
-                      </a>
+                        title="Spotify"><SpotifyIcon /><span>Spotify</span></a>
                     ) : null}
                     {appleUrl ? (
-                      <a
-                        href={appleUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
+                      <a href={appleUrl} target="_blank" rel="noopener noreferrer"
                         className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border border-border/60 text-muted-foreground hover:border-primary/40 hover:text-primary transition-all font-body text-[10px] tracking-wide uppercase"
-                        title="Apple Podcasts"
-                      >
-                        <AppleIcon />
-                        <span>Apple</span>
-                      </a>
+                        title="Apple Podcasts"><AppleIcon /><span>Apple</span></a>
                     ) : null}
                     {!hasLinks && (
-                      <span className="font-body text-[10px] tracking-wide uppercase text-muted-foreground/40 border border-border/30 px-2.5 py-1.5 rounded-lg">
-                        Soon
-                      </span>
+                      <span className="font-body text-[10px] tracking-wide uppercase text-muted-foreground/40 border border-border/30 px-2.5 py-1.5 rounded-lg">Soon</span>
                     )}
                   </div>
                 </div>
