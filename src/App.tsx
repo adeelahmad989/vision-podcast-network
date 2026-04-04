@@ -42,6 +42,7 @@ const App = () => (
                   }
                 />
                 <Route path="/privacy-policy" element={<PrivacyPolicy />} />
+                <Route path="/sop/episodes" element={<SopPage />} />
                 {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
                 <Route path="*" element={<NotFound />} />
               </Routes>
