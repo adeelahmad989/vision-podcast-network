@@ -9,6 +9,7 @@ import DivisionPage from "./pages/DivisionPage";
 import AdminPage from "./pages/AdminPage";
 import AdminLoginPage from "./pages/AdminLoginPage";
 import PrivacyPolicy from "./pages/PrivacyPolicy";
+import SopPage from "./pages/SopPage";
 import ProtectedRoute from "./components/ProtectedRoute";
 import { AuthProvider } from "./context/AuthContext";
 import { AudioProvider } from "./context/AudioContext";
@@ -41,6 +42,7 @@ const App = () => (
                   }
                 />
                 <Route path="/privacy-policy" element={<PrivacyPolicy />} />
+                <Route path="/sop/episodes" element={<SopPage />} />
                 {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
                 <Route path="*" element={<NotFound />} />
               </Routes>
