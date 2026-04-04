@@ -9,6 +9,7 @@ import DivisionPage from "./pages/DivisionPage";
 import AdminPage from "./pages/AdminPage";
 import AdminLoginPage from "./pages/AdminLoginPage";
 import PrivacyPolicy from "./pages/PrivacyPolicy";
+import SopPage from "./pages/SopPage";
 import ProtectedRoute from "./components/ProtectedRoute";
 import { AuthProvider } from "./context/AuthContext";
 import { AudioProvider } from "./context/AudioContext";
