@@ -146,10 +146,16 @@ const Footer = () => {
 
         <div className="flex flex-col md:flex-row items-center justify-between gap-4">
           <p className="font-body text-xs text-muted-foreground/50">
-            © 2026 Vision Infrastructure Group Services. All rights reserved.
+            © 2026 Vigs IP Pty Ltd. All rights reserved.
           </p>
           <p className="font-body text-xs text-muted-foreground/50 tracking-wider">
             Vision Podcast Network — A Vision Infrastructure Brand
+          </p>
+          <p className="font-body text-xs text-muted-foreground/50">
+            Marketed by{" "}
+            <a href="https://www.digitalgracemarketing.com.au" target="_blank" rel="noopener noreferrer" className="text-teal hover:text-emerald transition-colors underline underline-offset-2">
+              www.digitalgracemarketing.com.au
+            </a>
           </p>
         </div>
       </div>
