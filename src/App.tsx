@@ -16,15 +16,17 @@ import { AudioProvider } from "./context/AudioContext";
 import AudioPlayer from "./components/AudioPlayer";
 import PageTransition from "./components/PageTransition";
 import ScrollToTop from "./components/ScrollToTop";
+import RouteHead from "./components/RouteHead";
+import { HelmetProvider } from "react-helmet-async";
 
 const queryClient = new QueryClient();
 
-const App = () => (
+export const AppContent = () => (
   <QueryClientProvider client={queryClient}>
     <TooltipProvider>
       <Toaster />
       <Sonner />
-      <BrowserRouter>
+      <RouteHead />
         <AuthProvider>
           <AudioProvider>
             <ScrollToTop />
@@ -50,10 +52,11 @@ const App = () => (
             <AudioPlayer />
           </AudioProvider>
         </AuthProvider>
-      </BrowserRouter>
     </TooltipProvider>
   </QueryClientProvider>
 );
+
+const App = () => <HelmetProvider><BrowserRouter><AppContent /></BrowserRouter></HelmetProvider>;
 
 export default App;
 

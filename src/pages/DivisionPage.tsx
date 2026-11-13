@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useContext } from "react";
 import { useParallax } from "@/hooks/use-parallax";
 import { useParams, Link } from "react-router-dom";
 import {
@@ -13,6 +13,7 @@ import Footer from "@/components/Footer";
 import { useEpisodes } from "@/hooks/use-episodes";
 import { useInView } from "@/hooks/use-in-view";
 import { supabase } from "@/integrations/supabase/client";
+import { PrerenderContext } from "@/context/PrerenderContext";
 
 /* ── SVG icons ───────────────────────────────────────────── */
 const SpotifyIcon = () => (
@@ -54,6 +55,7 @@ const Reveal = ({
 const DivisionPage = () => {
   const { slug } = useParams<{ slug: string }>();
   const division = getDivisionBySlug(slug ?? "");
+  const snapshot = useContext(PrerenderContext);
   const { episodes, loading, refetch } = useEpisodes(slug);
   const [syncing, setSyncing] = useState(false);
   const [syncStatus, setSyncStatus] = useState<"idle" | "success" | "error">("idle");
@@ -62,7 +64,7 @@ const DivisionPage = () => {
     spotify_url?: string | null;
     apple_url?: string | null;
     youtube_url?: string | null;
-  } | null>(null);
+  } | null>(snapshot?.feeds.find((feed) => feed.slug === slug) ?? null);
 
   useEffect(() => {
     if (!slug) return;

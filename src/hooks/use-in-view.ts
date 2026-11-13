@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from "react";
 
 export function useInView(threshold = 0.15, once = true) {
   const ref = useRef<HTMLDivElement>(null);
-  const [inView, setInView] = useState(false);
+  const [inView, setInView] = useState(import.meta.env.SSR);
 
   useEffect(() => {
     const el = ref.current;

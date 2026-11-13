@@ -18,7 +18,7 @@ import HeroWaveform from "@/components/HeroWaveform";
 
 /* ── Animated counter ────────────────────────────────────── */
 function useCounter(target: number, duration = 1600, trigger: boolean) {
-  const [count, setCount] = useState(0);
+  const [count, setCount] = useState(import.meta.env.SSR ? target : 0);
   useEffect(() => {
     if (!trigger) return;
     let start = 0;
@@ -122,7 +122,7 @@ const Index = () => {
 
   // Merged Civils + Plumbing for display (they share the VIGS divisions page)
   const CIVILS_PLUMBING_SLUGS = ["civils", "plumbing"];
-  const civilsBase = divisions.find((d) => d.slug === "civils")!;
+  const civilsBase = divisions.find((d) => d.slug === "civils");
   const civilsPlumbingMerged = {
     ...civilsBase,
     id: "civils-plumbing",
@@ -134,7 +134,7 @@ const Index = () => {
   };
   const otherDivisions = divisions.filter((d) => !CIVILS_PLUMBING_SLUGS.includes(d.slug));
   const aboutCards = [civilsPlumbingMerged, ...otherDivisions.slice(0, 7)];
-  const gridDivisions = [civilsPlumbingMerged, ...otherDivisions];
+  const gridDivisions = divisions;
 
   return (
     <div className="min-h-screen bg-background overflow-x-hidden">

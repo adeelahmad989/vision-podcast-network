@@ -71,12 +71,6 @@ const Navbar = () => {
               {label}
             </button>
           ))}
-          <Link
-            to="/admin"
-            className="font-body text-sm font-medium text-muted-foreground hover:text-foreground px-4 py-2 rounded-lg hover:bg-surface transition-all duration-200"
-          >
-            Admin
-          </Link>
         </div>
 
         {/* Now Playing mini bar */}
@@ -161,13 +155,6 @@ const Navbar = () => {
                 {label}
               </button>
             ))}
-            <Link
-              to="/admin"
-              onClick={() => setMenuOpen(false)}
-              className="font-body text-sm font-medium text-muted-foreground hover:text-foreground px-3 py-3 rounded-lg hover:bg-surface transition-all"
-            >
-              Admin
-            </Link>
             <button
               onClick={() => handleAnchor("subscribe")}
               className="mt-2 gradient-blue px-5 py-3 rounded-lg font-body text-sm font-semibold text-white hover:opacity-90 transition-opacity text-center"

@@ -121,15 +121,6 @@ const Footer = () => {
               ))}
               <li>
                 <Link
-                  to="/admin"
-                  className="font-body text-sm text-muted-foreground hover:text-foreground transition-colors flex items-center gap-1.5 group"
-                >
-                  <span className="w-1 h-1 rounded-full bg-border group-hover:bg-blue transition-colors" />
-                  Admin Portal
-                </Link>
-              </li>
-              <li>
-                <Link
                   to="/privacy-policy"
                   className="font-body text-sm text-muted-foreground hover:text-foreground transition-colors flex items-center gap-1.5 group"
                 >

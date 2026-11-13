@@ -1,5 +1,6 @@
-import { useEffect, useState } from "react";
+import { useContext, useEffect, useState } from "react";
 import { supabase } from "@/integrations/supabase/client";
+import { PrerenderContext } from "@/context/PrerenderContext";
 
 export interface DbEpisode {
   id: string;
@@ -18,8 +19,14 @@ export interface DbEpisode {
 const CIVILS_PLUMBING_SLUGS = ["civils", "plumbing"];
 
 export function useEpisodes(divisionSlug?: string, limit?: number) {
-  const [episodes, setEpisodes] = useState<DbEpisode[]>([]);
-  const [loading, setLoading] = useState(true);
+  const snapshot = useContext(PrerenderContext);
+  const [episodes, setEpisodes] = useState<DbEpisode[]>(() => {
+    if (!snapshot) return [];
+    const filtered = snapshot.episodes.filter((episode) => !divisionSlug ||
+      (divisionSlug === "civils-plumbing" ? CIVILS_PLUMBING_SLUGS.includes(episode.division_slug) : episode.division_slug === divisionSlug));
+    return limit ? filtered.slice(0, limit) : filtered;
+  });
+  const [loading, setLoading] = useState(!snapshot);
 
   useEffect(() => {
     const fetchEpisodes = async () => {
