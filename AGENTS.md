@@ -1,5 +1,5 @@
 # Rendering rules
-- Maintain the explicit 14-route public allowlist in the shared metadata module; private and virtual slugs must never enter pre-render output or the sitemap.
+- Maintain the explicit public route allowlist (count asserted in tests) in the shared metadata module; private and virtual slugs must never enter pre-render output or the sitemap.
 - Pre-render the same AppContent through StaticRouter and HelmetProvider in a production-only server bundle during Vite builds; this keeps crawler content aligned with the actual pages without changing hosted routing.
 - Manage route metadata centrally outside page components; private screens remain untouched and carry noindex while public canonicals remain self-referencing.
 - Sitemap lastmod values must come from verified page-specific content revisions, never the current date or build time; update them only for significant content changes.

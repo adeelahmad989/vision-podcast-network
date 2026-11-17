@@ -10,6 +10,8 @@ import AdminPage from "./pages/AdminPage";
 import AdminLoginPage from "./pages/AdminLoginPage";
 import PrivacyPolicy from "./pages/PrivacyPolicy";
 import SopPage from "./pages/SopPage";
+import StudioHirePage from "./pages/StudioHirePage";
+import BookPage from "./pages/BookPage";
 import ProtectedRoute from "./components/ProtectedRoute";
 import { AuthProvider } from "./context/AuthContext";
 import { AudioProvider } from "./context/AudioContext";
@@ -44,6 +46,8 @@ export const AppContent = () => (
                   }
                 />
                 <Route path="/privacy-policy" element={<PrivacyPolicy />} />
+                <Route path="/studio-hire" element={<StudioHirePage />} />
+                <Route path="/book" element={<BookPage />} />
                 <Route path="/sop/episodes" element={<SopPage />} />
                 {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
                 <Route path="*" element={<NotFound />} />

@@ -1,6 +1,6 @@
 import { Helmet } from "react-helmet-async";
 import { useLocation } from "react-router-dom";
-import { networkSchema, publicPage, SITE_URL } from "@/lib/public-pages";
+import { networkSchema, pageSchema, publicPage, SITE_URL } from "@/lib/public-pages";
 
 export default function RouteHead() {
   const { pathname } = useLocation();
@@ -28,5 +28,6 @@ export default function RouteHead() {
     <meta name="twitter:description" content={page.description} />
     {pathname === "/" && <meta name="twitter:image" content={`${SITE_URL}/network-share.jpg`} />}
     <script type="application/ld+json">{JSON.stringify(networkSchema)}</script>
+    {(pathname === "/studio-hire" || pathname === "/book") && <script type="application/ld+json">{JSON.stringify(pageSchema(pathname, pathname === "/book" ? "Book the Studio" : "Studio Hire"))}</script>}
   </Helmet>;
 }

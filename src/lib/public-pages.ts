@@ -6,7 +6,7 @@ export const publicPaths = [
   "/divisions/electrical", "/divisions/roofing", "/divisions/traffic-control",
   "/divisions/residential-development", "/divisions/commercial-development",
   "/divisions/strata-remedial", "/divisions/advisory-legal", "/divisions/civils",
-  "/divisions/plumbing", "/privacy-policy",
+  "/divisions/plumbing", "/privacy-policy", "/studio-hire", "/book",
 ] as const;
 
 export function publicPage(pathname: string) {
@@ -18,6 +18,14 @@ export function publicPage(pathname: string) {
   if (pathname === "/privacy-policy") return {
     title: "Privacy Policy | Vision Podcast Network",
     description: "When you subscribe to the Vision Podcast Network newsletter, we collect your email address. This is the only personal information we collect through our subscription form.",
+  };
+  if (pathname === "/studio-hire") return {
+    title: "Podcast Studio Hire Wollongong | Wollongong Podcast Studio",
+    description: "Hire a podcast recording studio in Wollongong, NSW. See what a studio session involves and how to book your recording time.",
+  };
+  if (pathname === "/book") return {
+    title: "Book Podcast Studio Wollongong | Studio Bookings",
+    description: "Book podcast studio time in Wollongong. Choose a date and session for your recording and send your booking request online.",
   };
   const division = divisions.find((item) => pathname === `/divisions/${item.slug}`);
   if (!division) return undefined;
@@ -31,3 +39,12 @@ export const networkSchema = [
     parentOrganization: { "@type": "Organization", url: "https://www.vigs.com.au" },
   },
 ];
+export function pageSchema(pathname: string, name: string) {
+  return {
+    "@context": "https://schema.org", "@type": "WebPage", name, url: `${SITE_URL}${pathname}`,
+    breadcrumb: { "@type": "BreadcrumbList", itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Home", item: `${SITE_URL}/` },
+      { "@type": "ListItem", position: 2, name, item: `${SITE_URL}${pathname}` },
+    ] },
+  };
+}
