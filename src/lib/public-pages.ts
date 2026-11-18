@@ -1,4 +1,5 @@
 import { divisions } from "@/data/divisions";
+import { studioLocation, studioHours } from "@/lib/studio-details";
 
 export const SITE_URL = "https://wollongongpodcaststudio.com.au";
 export const publicPaths = [
@@ -21,11 +22,11 @@ export function publicPage(pathname: string) {
   };
   if (pathname === "/studio-hire") return {
     title: "Podcast Studio Hire Wollongong | Wollongong Podcast Studio",
-    description: "Hire a podcast recording studio in Wollongong, NSW. See what a studio session involves and how to book your recording time.",
+    description: `Podcast studio hire in ${studioLocation}. ${studioHours}. Contact us to enquire about a session; availability is confirmed individually.`,
   };
   if (pathname === "/book") return {
     title: "Book Podcast Studio Wollongong | Studio Bookings",
-    description: "Book podcast studio time in Wollongong. Choose a date and session for your recording and send your booking request online.",
+    description: `Enquire about podcast studio bookings in ${studioLocation}. ${studioHours}. The exact address is shared privately after booking and deposit payment confirmation.`,
   };
   const division = divisions.find((item) => pathname === `/divisions/${item.slug}`);
   if (!division) return undefined;

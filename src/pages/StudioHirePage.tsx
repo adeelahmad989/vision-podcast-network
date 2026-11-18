@@ -1,13 +1,14 @@
 import { Link } from "react-router-dom";
-import { Mic, CalendarCheck, Clock, Headphones } from "lucide-react";
+import { Mic, CalendarCheck, Clock, MapPin, Phone } from "lucide-react";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
+import { studioDetails, studioLocation, studioHours } from "@/lib/studio-details";
 
 const steps = [
-  { icon: CalendarCheck, title: "Choose your session", text: "Pick a date and session time that suits your recording." },
+  { icon: CalendarCheck, title: "Enquire about a session", text: "Send your preferred date and time. Session availability is confirmed individually." },
+  { icon: MapPin, title: "Confirm your booking", text: "The exact studio address is shared privately only after your booking and deposit payment have been confirmed." },
   { icon: Clock, title: "Arrive and set up", text: "Settle in before recording so your session starts smoothly." },
   { icon: Mic, title: "Record", text: "Capture your conversation in a dedicated podcast studio in Wollongong." },
-  { icon: Headphones, title: "Take it home", text: "Leave with your recording, ready for your next steps." },
 ];
 
 const StudioHirePage = () => (
@@ -16,13 +17,18 @@ const StudioHirePage = () => (
     <main>
       <section className="relative mesh-bg pt-32 pb-16 md:pt-40 md:pb-20">
         <div className="container mx-auto px-6 max-w-4xl">
-          <span className="section-label mb-6">Wollongong, NSW</span>
+          <span className="section-label mb-6">{studioLocation}</span>
           <h1 className="font-display text-4xl md:text-6xl font-bold text-foreground leading-tight mt-6">
             Podcast Studio Hire in Wollongong
           </h1>
           <p className="font-body text-lg text-muted-foreground mt-6 max-w-2xl leading-relaxed">
-            A dedicated space to record your podcast, interviews and conversations, right here in the Illawarra.
+            A dedicated space to record your podcast, interviews and conversations in {studioLocation}, right here in the Illawarra.
           </p>
+          <p className="font-body text-foreground mt-4">{studioHours}</p>
+          <p className="font-body text-sm text-muted-foreground mt-2">Session times are subject to confirmation, not guaranteed availability.</p>
+          <a href={`tel:${studioDetails.telephone}`} className="inline-flex items-center gap-2 font-body text-teal hover:underline mt-4">
+            <Phone className="w-4 h-4" aria-hidden /> {studioDetails.displayTelephone} · Digital Grace Marketing
+          </a>
           <div className="flex flex-col sm:flex-row gap-3 mt-10">
             <Link to="/book" className="gradient-blue inline-flex justify-center items-center px-7 py-3.5 rounded-lg font-body font-semibold text-primary-foreground hover:opacity-90 transition-opacity">
               Book the Studio
@@ -57,11 +63,11 @@ const StudioHirePage = () => (
           <div>
             <h2 id="sessions-h" className="font-display text-2xl md:text-3xl font-bold text-foreground mb-4">Facilities, packages and pricing</h2>
             <p className="font-body text-muted-foreground leading-relaxed">
-              Full details of studio equipment, session packages and pricing are being finalised and will be published here shortly.
+              Studio photos, session packages, pricing, equipment and the cancellation policy are pending confirmation. The booking system is also awaiting confirmation.
             </p>
           </div>
           <div className="glass rounded-xl p-6 flex flex-col justify-between gap-6">
-            <p className="font-body text-foreground leading-relaxed">Ready to record? Send a booking request and we'll confirm your session.</p>
+            <p className="font-body text-foreground leading-relaxed">Ready to record? Enquire about a session. The exact address is shared privately only after your booking and deposit payment have been confirmed.</p>
             <Link to="/book" className="gradient-blue inline-flex justify-center items-center px-6 py-3 rounded-lg font-body font-semibold text-primary-foreground hover:opacity-90 transition-opacity">
               Book Studio Time
             </Link>
