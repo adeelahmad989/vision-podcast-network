@@ -1,5 +1,5 @@
 import { divisions } from "@/data/divisions";
-import { studioLocation, studioHours } from "@/lib/studio-details";
+import { studioDetails, studioLocation, studioHours } from "@/lib/studio-details";
 
 export const SITE_URL = "https://wollongongpodcaststudio.com.au";
 export const publicPaths = [
@@ -25,8 +25,8 @@ export function publicPage(pathname: string) {
     description: `Podcast studio hire in ${studioLocation}. ${studioHours}. Contact us to enquire about a session; availability is confirmed individually.`,
   };
   if (pathname === "/book") return {
-    title: "Book Podcast Studio Wollongong | Studio Bookings",
-    description: `Enquire about podcast studio bookings in ${studioLocation}. ${studioHours}. The exact address is shared privately after booking and deposit payment confirmation.`,
+    title: "Book a Podcast Studio in Wollongong | Studio Hire",
+    description: "Book a podcast recording studio in Bellambi, Wollongong. Explore self-record, assisted and done-for-you packages with flexible booking availability.",
   };
   const division = divisions.find((item) => pathname === `/divisions/${item.slug}`);
   if (!division) return undefined;
@@ -43,6 +43,7 @@ export const networkSchema = [
 export function pageSchema(pathname: string, name: string) {
   return {
     "@context": "https://schema.org", "@type": "WebPage", name, url: `${SITE_URL}${pathname}`,
+    ...(pathname === "/book" ? { about: { "@type": "Place", name: "Wollongong Podcast Studio", address: { "@type": "PostalAddress", ...studioDetails.address } } } : {}),
     breadcrumb: { "@type": "BreadcrumbList", itemListElement: [
       { "@type": "ListItem", position: 1, name: "Home", item: `${SITE_URL}/` },
       { "@type": "ListItem", position: 2, name, item: `${SITE_URL}${pathname}` },

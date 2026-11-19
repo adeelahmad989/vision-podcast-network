@@ -1,8 +1,8 @@
 import { Link } from "react-router-dom";
-import { Mic, CalendarCheck, Clock, MapPin, Phone } from "lucide-react";
+import { Mic, CalendarCheck, Clock, MapPin } from "lucide-react";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
-import { studioDetails, studioLocation, studioHours } from "@/lib/studio-details";
+import { studioLocation, studioHours } from "@/lib/studio-details";
 
 const steps = [
   { icon: CalendarCheck, title: "Enquire about a session", text: "Send your preferred date and time. Session availability is confirmed individually." },
@@ -26,9 +26,6 @@ const StudioHirePage = () => (
           </p>
           <p className="font-body text-foreground mt-4">{studioHours}</p>
           <p className="font-body text-sm text-muted-foreground mt-2">Session times are subject to confirmation, not guaranteed availability.</p>
-          <a href={`tel:${studioDetails.telephone}`} className="inline-flex items-center gap-2 font-body text-teal hover:underline mt-4">
-            <Phone className="w-4 h-4" aria-hidden /> {studioDetails.displayTelephone} · Digital Grace Marketing
-          </a>
           <div className="flex flex-col sm:flex-row gap-3 mt-10">
             <Link to="/book" className="gradient-blue inline-flex justify-center items-center px-7 py-3.5 rounded-lg font-body font-semibold text-primary-foreground hover:opacity-90 transition-opacity">
               Book the Studio
@@ -63,7 +60,7 @@ const StudioHirePage = () => (
           <div>
             <h2 id="sessions-h" className="font-display text-2xl md:text-3xl font-bold text-foreground mb-4">Facilities, packages and pricing</h2>
             <p className="font-body text-muted-foreground leading-relaxed">
-              Studio photos, session packages, pricing, equipment and the cancellation policy are pending confirmation. The booking system is also awaiting confirmation.
+              Explore self-record, assisted and done-for-you packages, subscription plans and booking terms on our booking page. All prices include GST. Studio photos and equipment specifications are awaiting confirmation.
             </p>
           </div>
           <div className="glass rounded-xl p-6 flex flex-col justify-between gap-6">

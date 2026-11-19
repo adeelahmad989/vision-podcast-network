@@ -16,7 +16,8 @@ describe("confirmed public studio facts", () => {
     expect(studioDetails.daysPerWeek).toBe(7);
     expect(studioDetails.appointmentOnly).toBe(true);
   });
-  it("uses Digital Grace Marketing's verified official phone number", () => {
-    expect(studioDetails.telephone).toBe("+61421174495");
+  it("withholds the studio phone until Taylah confirms it", () => {
+    expect(studioDetails).not.toHaveProperty("telephone");
+    expect(studioDetails).not.toHaveProperty("displayTelephone");
   });
 });

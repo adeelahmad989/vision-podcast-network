@@ -3,6 +3,7 @@ import { Radio, Menu, X, Pause, Play } from "lucide-react";
 import { useState, useEffect } from "react";
 import EpisodeSearchBar from "@/components/EpisodeSearchBar";
 import { useAudio } from "@/context/AudioContext";
+import { Button } from "@/components/ui/button";
 
 const scrollToSection = (id: string) => {
   const el = document.getElementById(id);
@@ -71,6 +72,9 @@ const Navbar = () => {
               {label}
             </button>
           ))}
+          <Button asChild variant="link" className="px-2 font-body text-sm whitespace-normal text-center max-w-[180px] h-auto">
+            <Link to="/book" onClick={() => setMenuOpen(false)}>Book a Podcast Room Now</Link>
+          </Button>
         </div>
 
         {/* Now Playing mini bar */}
@@ -155,6 +159,9 @@ const Navbar = () => {
                 {label}
               </button>
             ))}
+            <Button asChild variant="link" className="justify-start px-3 py-3 h-auto whitespace-normal font-body">
+              <Link to="/book" onClick={() => setMenuOpen(false)}>Book a Podcast Room Now</Link>
+            </Button>
             <button
               onClick={() => handleAnchor("subscribe")}
               className="mt-2 gradient-blue px-5 py-3 rounded-lg font-body text-sm font-semibold text-white hover:opacity-90 transition-opacity text-center"

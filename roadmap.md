@@ -8,3 +8,10 @@
 # Studio facts update (unpublished)
 - [x] Update only studio pages and their metadata with confirmed location, appointment hours, verified contact and address privacy.
 - [x] Keep unsupplied details pending; verify both pages and save without publishing.
+
+# Final studio booking update (unpublished)
+- [x] Add the desktop/mobile booking header link without changing existing homepage content.
+- [x] Update the existing booking page with confirmed prices, terms, live GHL calendar and booking SEO; remove studio phone displays.
+- [x] Test prices, privacy, public pre-render output, navigation and desktop/tablet/mobile calendar flow.
+- [ ] Verify Taylah Baird/Mia notification recipients, deposit/payment and instruction workflow in GHL; no GHL account connection is available. Review the live calendar's 30-minute duration against two-hour studio sessions.
+- [x] Save changes without publishing and report review links and remaining setup.

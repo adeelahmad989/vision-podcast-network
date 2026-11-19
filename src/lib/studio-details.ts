@@ -9,8 +9,6 @@ export const studioDetails = {
   hoursPerDay: 24,
   daysPerWeek: 7,
   appointmentOnly: true,
-  telephone: "+61421174495",
-  displayTelephone: "0421 174 495",
 } as const;
 
 export const studioLocation = `${studioDetails.address.addressLocality}, ${studioDetails.address.addressRegion} ${studioDetails.address.postalCode}`;
