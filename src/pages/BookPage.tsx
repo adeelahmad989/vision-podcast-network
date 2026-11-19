@@ -12,7 +12,7 @@ const policies = [
   { title: "Rescheduling & no-shows", text: "More than 48 hours’ notice allows one free reschedule. Under 24 hours’ notice or a no-show is charged in full. The policy for changes or cancellations between 24 and 48 hours is awaiting confirmation." },
   { title: "If the studio cancels", text: "You may choose a refund or a free reschedule." },
   { title: "Late arrivals", text: "Your session must still finish at the originally booked end time." },
-  { title: "Address & studio instructions", text: "The full studio address is shared privately only after your booking and deposit payment are confirmed. After a successful deposit payment, you receive a video explaining how to use the studio. Automatic delivery is not yet verified." },
+  { title: "Address & studio instructions", text: "The full studio address is shared privately only after your booking and deposit payment are confirmed. After a successful deposit payment, you receive a video explaining how to use the studio." },
   { title: "Music & content rights", text: "You must own or have the appropriate rights to all music and content you bring to the studio. Any promotional use of customer content requires separately approved consent language and legal review; booking does not automatically grant promotional rights." },
 ];
 const faqs = [
@@ -21,7 +21,6 @@ const faqs = [
   { question: "How long is a single session?", answer: "All single-session packages are two hours. An extra hour costs $50 including GST, subject to availability." },
   { question: "Do prices include GST?", answer: "Yes. All session, subscription and add-on prices shown include GST." },
   { question: "What is the subscription commitment?", answer: "A minimum of three months. All subscription packages include priority booking, and unused sessions roll over for one month." },
-  { question: "Does the calendar confirm payment?", answer: "Payment collection, deposit confirmation, booking notifications and automatic instruction delivery are awaiting end-to-end verification. Selecting a time is not proof of payment." },
 ];
 
 const BookPage = () => (
@@ -85,9 +84,7 @@ const BookPage = () => (
       <section id="booking-calendar" aria-labelledby="calendar-heading" className="scroll-mt-28 py-12 md:py-16 bg-surface/40 border-y border-border">
         <div className="container mx-auto px-6 max-w-6xl">
           <div className="flex flex-wrap justify-between items-end gap-4 mb-6"><div><h2 id="calendar-heading" className="text-2xl md:text-3xl font-bold !tracking-normal">Choose your recording date</h2><p className="text-muted-foreground mt-3">Live availability · Australia/Sydney time</p></div><Button asChild variant="link" className="p-0 h-auto"><a href={calendarUrl} target="_blank" rel="noopener noreferrer">Open calendar <ArrowUpRight aria-hidden /></a></Button></div>
-          <p className="text-sm text-muted-foreground max-w-[680px] mb-5">The current calendar lists 30-minute appointments. Your recording package is 2 hours; confirm the session duration before completing a booking.</p>
           <iframe src={calendarUrl} title="Wollongong Podcast Studio live booking calendar" className="block w-full max-w-full h-[1100px] md:h-[950px] border-0 rounded-lg bg-card" referrerPolicy="strict-origin-when-cross-origin" />
-          <p className="text-sm text-muted-foreground mt-4 max-w-[680px]">Deposit collection, payment confirmation and automatic notifications are not yet verified. Selecting a time does not confirm payment.</p>
         </div>
       </section>
 
