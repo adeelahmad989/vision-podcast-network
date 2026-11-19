@@ -3,7 +3,7 @@ import { ArrowDown, ArrowUpRight, Check, Clock, MapPin, CalendarDays } from "luc
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import { Button } from "@/components/ui/button";
-import { studioLocation } from "@/lib/studio-details";
+import { studioLocation, studioHours } from "@/lib/studio-details";
 import { singleSessions, sessionHours, subscriptionPlans, subscriptionTerms, addOns, bookingCalendar, formatStudioPrice } from "@/lib/studio-booking";
 
 const calendarUrl = `${bookingCalendar.url}?timezone=${encodeURIComponent(bookingCalendar.timezone)}`;
@@ -34,7 +34,7 @@ const BookPage = () => (
           <p className="font-body text-lg text-muted-foreground mt-5 leading-relaxed max-w-[680px]">Record your next podcast in Bellambi, Wollongong. Choose from self-recording, assisted recording or done-for-you podcast production packages.</p>
           <div className="flex flex-col sm:flex-row flex-wrap gap-x-8 gap-y-3 mt-6 text-sm text-foreground">
             <span className="inline-flex items-center gap-2"><MapPin className="w-4 h-4 text-primary" aria-hidden />{studioLocation}, Australia</span>
-            <span className="inline-flex items-center gap-2"><Clock className="w-4 h-4 text-primary" aria-hidden />24/7, subject to calendar availability</span>
+            <span className="inline-flex items-start gap-2"><Clock className="w-4 h-4 text-primary shrink-0 mt-0.5" aria-hidden />{studioHours}</span>
           </div>
           <p className="text-sm text-muted-foreground mt-4 max-w-[680px]">The full address is shared privately after booking and deposit payment confirmation.</p>
           <Button asChild size="lg" className="mt-7 gradient-blue"><a href="#booking-calendar"><CalendarDays aria-hidden /> Choose a date <ArrowDown aria-hidden /></a></Button>
@@ -84,6 +84,12 @@ const BookPage = () => (
       <section id="booking-calendar" aria-labelledby="calendar-heading" className="scroll-mt-28 py-12 md:py-16 bg-surface/40 border-y border-border">
         <div className="container mx-auto px-6 max-w-6xl">
           <div className="flex flex-wrap justify-between items-end gap-4 mb-6"><div><h2 id="calendar-heading" className="text-2xl md:text-3xl font-bold !tracking-normal">Choose your recording date</h2><p className="text-muted-foreground mt-3">Live availability · Australia/Sydney time</p></div><Button asChild variant="link" className="p-0 h-auto"><a href={calendarUrl} target="_blank" rel="noopener noreferrer">Open calendar <ArrowUpRight aria-hidden /></a></Button></div>
+          <div className="border-l-2 border-primary pl-4 mb-6 space-y-2 max-w-[680px]" role="note" aria-label="Before you book">
+            <h3 className="font-semibold">Before you book</h3>
+            <p className="text-sm text-muted-foreground leading-relaxed">Packages include a 2-hour recording session, but the calendar currently shows 30-minute appointments. Confirm the full session duration with the studio before finalising your booking.</p>
+            <p className="text-sm text-muted-foreground leading-relaxed">The Good, Better and Best buttons open the same calendar; they do not select a package. Confirm your preferred package with the studio.</p>
+            <p className="text-sm text-muted-foreground leading-relaxed">Choosing a time does not confirm your deposit or payment. Confirm payment arrangements with the studio before paying, and wait for booking and deposit confirmation before attending. If your instruction video has not arrived after payment confirmation, request it from the studio.</p>
+          </div>
           <iframe src={calendarUrl} title="Wollongong Podcast Studio live booking calendar" className="block w-full max-w-full h-[1100px] md:h-[950px] border-0 rounded-lg bg-card" referrerPolicy="strict-origin-when-cross-origin" />
         </div>
       </section>

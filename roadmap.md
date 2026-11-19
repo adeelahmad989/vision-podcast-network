@@ -15,3 +15,8 @@
 - [x] Test prices, privacy, public pre-render output, navigation and desktop/tablet/mobile calendar flow.
 - [ ] Verify Taylah Baird/Mia notification recipients, deposit/payment and instruction workflow in GHL; no GHL account connection is available. Review the live calendar's 30-minute duration against two-hour studio sessions.
 - [x] Save changes without publishing and report review links and remaining setup.
+
+# Focused studio page review (unpublished)
+- [x] Review booking actions and readability on both studio pages without changing shared navigation, SEO or other pages.
+- [x] Inspect the live calendar: no package selector or verified package-prefill support; retain clear customer guidance without claiming selection or payment confirmation.
+- [x] Check desktop/mobile layouts at 1280px, 390px and 320px, verify date/time progression to the GHL form without submission, run 28 tests and save without publishing.
