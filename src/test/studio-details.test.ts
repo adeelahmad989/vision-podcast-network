@@ -1,6 +1,6 @@
 // @vitest-environment node
 import { describe, expect, it } from "vitest";
-import { studioDetails } from "../lib/studio-details";
+import { studioDetails, studioEquipment, studioPhotos, studioTour, studioBrand, studioHours } from "../lib/studio-details";
 import { pageSchema } from "../lib/public-pages";
 
 describe("confirmed public studio facts", () => {
@@ -19,5 +19,21 @@ describe("confirmed public studio facts", () => {
   it("withholds the studio phone until Taylah confirms it", () => {
     expect(studioDetails).not.toHaveProperty("telephone");
     expect(studioDetails).not.toHaveProperty("displayTelephone");
+  });
+  it("limits equipment to the four approved studio features", () => {
+    expect([...studioEquipment]).toEqual(["Sony ZV-E10 II camera", "Two-person recording setup", "Acoustic panelling", "Studio curtains"]);
+  });
+  it("keeps unverified studio photographs and tour videos unconfigured", () => {
+    expect(studioPhotos).toEqual([]);
+    expect(studioTour).toBeNull();
+  });
+  it("does not assert guaranteed all-hours booking availability", () => {
+    expect(studioHours).toBe("Available by appointment. View our booking calendar for available sessions.");
+  });
+  it.each(["/book", "/studio-hire"])("uses the approved primary studio identity without private data in %s schema", route => {
+    const schema = pageSchema(route, "Studio");
+    expect(schema.about?.name).toBe(studioBrand.name);
+    expect(schema.about?.description).toBe(studioBrand.attribution);
+    expect(schema.about?.address).toEqual({ "@type": "PostalAddress", ...studioDetails.address });
   });
 });

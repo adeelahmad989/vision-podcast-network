@@ -1,6 +1,6 @@
 // @vitest-environment node
 import { describe, expect, it } from "vitest";
-import { bookingCalendar, singleSessions, sessionHours, subscriptionPlans, subscriptionTerms, addOns, bookingTerms } from "../lib/studio-booking";
+import { bookingCalendar, singleSessions, sessionHours, subscriptionPlans, subscriptionTerms, addOns, bookingTerms, getBookingUrl, packageBookingLinks } from "../lib/studio-booking";
 
 describe("confirmed booking rules", () => {
   it("uses Taylah's existing calendar in Sydney time", () => {
@@ -39,4 +39,10 @@ describe("confirmed booking rules", () => {
   it("does not extend the end time for late arrivals", () => { expect(bookingTerms.lateArrivalExtendsSession).toBe(false); });
   it("requires both booking and deposit confirmation before privately sharing the address", () => { expect(bookingTerms.addressRelease).toEqual(["booking-confirmed", "deposit-confirmed"]); });
   it("does not assume promotional consent", () => { expect(bookingTerms.promotionalConsentApproved).toBe(false); });
+  it.each(["Good", "Better", "Best"] as const)("keeps %s on the verified Sydney calendar without speculative package parameters", tier => {
+    expect(packageBookingLinks).toEqual({});
+    const url = new URL(getBookingUrl(tier));
+    expect(`${url.origin}${url.pathname}`).toBe(bookingCalendar.url);
+    expect([...url.searchParams.entries()]).toEqual([["timezone", "Australia/Sydney"]]);
+  });
 });

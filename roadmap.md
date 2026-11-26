@@ -13,7 +13,7 @@
 - [x] Add the desktop/mobile booking header link without changing existing homepage content.
 - [x] Update the existing booking page with confirmed prices, terms, live GHL calendar and booking SEO; remove studio phone displays.
 - [x] Test prices, privacy, public pre-render output, navigation and desktop/tablet/mobile calendar flow.
-- [ ] Verify Taylah Baird/Mia notification recipients, deposit/payment and instruction workflow in GHL; no GHL account connection is available. Review the live calendar's 30-minute duration against two-hour studio sessions.
+- [ ] Verify Taylah Baird/Mia notification recipients, deposit/payment and instruction workflow in GHL; no GHL account connection is available. The calendar now offers 1 hr and 2 hr but defaults to 1 hr; rename its Global Podcast Network heading and verify mobile slot/form progression in GHL.
 - [x] Save changes without publishing and report review links and remaining setup.
 
 # Focused studio page review (unpublished)
@@ -22,8 +22,9 @@
 - [x] Check desktop/mobile layouts at 1280px, 390px and 320px, verify date/time progression to the GHL form without submission, run 28 tests and save without publishing.
 
 # Approved studio improvements (unpublished)
-- [ ] Apply approved studio branding, appointment availability, confirmed equipment and hidden media support to the two studio pages.
-- [ ] Add package selection, selected-price summary and supported-link configuration; retain the existing calendar and confirmed pricing/terms.
-- [ ] Add Studio Hire navigation, studio metadata and meaningful content-revision sitemap dates; preserve unrelated pages and integrations.
-- [ ] Prepare deduplicated analytics without unverified conversion events; test rules, production rendering and desktop/tablet/mobile booking flow.
-- [ ] Save without publishing and report external booking requirements and missing approved media.
+- [x] Apply approved studio branding, appointment availability, confirmed equipment and hidden media support to the two studio pages.
+- [x] Add package selection, selected-price summary and supported-link configuration; retain the existing calendar and confirmed pricing/terms.
+- [x] Add Studio Hire navigation, studio metadata and meaningful content-revision sitemap dates; preserve unrelated pages and integrations.
+- [x] Prepare deduplicated analytics without unverified conversion events; pass 47 tests including production rendering and check desktop/tablet/mobile layout and selection.
+- [ ] Supply approved actual studio photographs/tour, public contact details, deposit amount and 24–48 hour cancellation terms; awaiting business approval. Unconfirmed sections remain hidden.
+- [x] Save without publishing and report external booking requirements and missing approved media.
