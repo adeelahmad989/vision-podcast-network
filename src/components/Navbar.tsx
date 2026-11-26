@@ -58,7 +58,7 @@ const Navbar = () => {
         </Link>
 
         {/* Desktop nav */}
-        <div className="hidden md:flex items-center gap-1">
+        <div className="hidden xl:flex items-center gap-1">
           {[
             { label: "Divisions", id: "divisions" },
             { label: "Episodes", id: "episodes" },
@@ -72,14 +72,17 @@ const Navbar = () => {
               {label}
             </button>
           ))}
-          <Button asChild variant="link" className="px-2 font-body text-sm whitespace-normal text-center max-w-[180px] h-auto">
+          <Button asChild variant="ghost" className="px-3 font-body text-sm">
+            <Link to="/studio-hire" onClick={() => setMenuOpen(false)}>Studio Hire</Link>
+          </Button>
+          <Button asChild className="px-4 font-body text-sm gradient-blue">
             <Link to="/book" onClick={() => setMenuOpen(false)}>Book a Podcast Room Now</Link>
           </Button>
         </div>
 
         {/* Now Playing mini bar */}
         <div
-          className={`hidden md:flex items-center gap-3 px-4 py-2 rounded-xl border border-border/50 bg-surface/60 backdrop-blur-sm overflow-hidden transition-all duration-500 ease-out ${
+          className={`hidden 2xl:flex items-center gap-3 px-4 py-2 rounded-xl border border-border/50 bg-surface/60 backdrop-blur-sm overflow-hidden transition-all duration-500 ease-out ${
             episode ? "max-w-[260px] opacity-100" : "max-w-0 opacity-0 px-0 border-transparent"
           }`}
           style={{ minWidth: episode ? undefined : 0 }}
@@ -133,7 +136,7 @@ const Navbar = () => {
             Subscribe
           </button>
           <button
-            className="md:hidden p-2 text-muted-foreground hover:text-foreground transition-colors rounded-lg hover:bg-surface"
+            className="xl:hidden p-2 text-muted-foreground hover:text-foreground transition-colors rounded-lg hover:bg-surface"
             onClick={() => setMenuOpen((v) => !v)}
             aria-label="Toggle menu"
           >
@@ -144,7 +147,7 @@ const Navbar = () => {
 
       {/* Mobile menu */}
       {menuOpen && (
-        <div className="md:hidden border-t border-border/60 bg-background/95 backdrop-blur-xl">
+        <div className="xl:hidden border-t border-border/60 bg-background/95 backdrop-blur-xl">
           <div className="container mx-auto px-6 py-5 flex flex-col gap-1">
             {[
               { label: "Divisions", id: "divisions" },
@@ -159,7 +162,10 @@ const Navbar = () => {
                 {label}
               </button>
             ))}
-            <Button asChild variant="link" className="justify-start px-3 py-3 h-auto whitespace-normal font-body">
+            <Button asChild variant="ghost" className="justify-start px-3 font-body">
+              <Link to="/studio-hire" onClick={() => setMenuOpen(false)}>Studio Hire</Link>
+            </Button>
+            <Button asChild className="mt-2 gradient-blue font-body">
               <Link to="/book" onClick={() => setMenuOpen(false)}>Book a Podcast Room Now</Link>
             </Button>
             <button

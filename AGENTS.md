@@ -6,3 +6,6 @@
 - Populate pre-rendering from one anonymous public episode/feed snapshot through a server-only provider; never read auth or newsletter data, and leave browser fetching unchanged.
 - Keep shared studio public facts in a public-only module consumed by the studio pages and central metadata; never put private address data in client or pre-render inputs, to prevent public disclosure.
 - Keep confirmed booking prices and terms in a public-only booking module, covered by value-based tests; embed the existing GHL calendar instead of duplicating its booking rules or customer storage.
+- Keep package selection local to the studio booking page and resolve calendar links from a verified-link map; this allows future provider links without speculative prefill parameters.
+- Share studio equipment and optional approved media through public studio facts and reusable studio sections; hide the gallery until real approved assets exist.
+- Use studio-specific dataLayer helpers without adding analytics tags; conversion events require verified provider confirmation and deduplication, never button clicks or iframe loads.

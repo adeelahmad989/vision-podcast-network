@@ -28,3 +28,21 @@ export const bookingTerms = {
   addressRelease: ["booking-confirmed", "deposit-confirmed"], promotionalConsentApproved: false,
 } as const;
 export const formatStudioPrice = (price: number) => `$${price.toLocaleString("en-AU")}`;
+
+export type StudioPackage = typeof singleSessions[number];
+export type PackageTier = StudioPackage["tier"];
+// Add only provider-verified package-specific links; no speculative prefill parameters.
+export const packageBookingLinks: Partial<Record<PackageTier, string>> = {};
+export function getBookingUrl(tier?: PackageTier) {
+  const packageUrl = tier ? packageBookingLinks[tier] : undefined;
+  return packageUrl ?? `${bookingCalendar.url}?timezone=${encodeURIComponent(bookingCalendar.timezone)}`;
+}
+
+export const publicBookingPolicies = [
+  { title: "Deposits & payment", text: "Deposits are non-refundable. The remaining payment is due on the day of your podcast session." },
+  { title: "Rescheduling & no-shows", text: "More than 48 hours’ notice allows one free reschedule. Under 24 hours’ notice or a no-show is charged in full." },
+  { title: "If the studio cancels", text: "You may choose a refund or a free reschedule." },
+  { title: "Late arrivals", text: "Your session must still finish at the originally booked end time." },
+  { title: "Address & studio instructions", text: "The full studio address is shared privately only after your booking and deposit payment are confirmed. Studio instructions are provided after confirmed deposit payment." },
+  { title: "Music & content rights", text: "You must own or have the appropriate rights to all music and content you bring to the studio. Booking does not automatically grant promotional rights to your content." },
+] as const;

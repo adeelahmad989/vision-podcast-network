@@ -1,58 +1,66 @@
+import { useState } from "react";
 import { Link } from "react-router-dom";
 import { ArrowDown, ArrowUpRight, Check, Clock, MapPin, CalendarDays } from "lucide-react";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import { Button } from "@/components/ui/button";
-import { studioLocation, studioHours } from "@/lib/studio-details";
-import { singleSessions, sessionHours, subscriptionPlans, subscriptionTerms, addOns, bookingCalendar, formatStudioPrice } from "@/lib/studio-booking";
+import { studioBrand, studioHours, studioAddressNote } from "@/lib/studio-details";
+import { singleSessions, sessionHours, subscriptionPlans, subscriptionTerms, addOns, getBookingUrl, formatStudioPrice, publicBookingPolicies, type StudioPackage } from "@/lib/studio-booking";
+import { StudioEquipment, StudioGallery } from "@/components/StudioFeatures";
+import { trackPackageSelection, trackStudioEvent } from "@/lib/studio-analytics";
 
-const calendarUrl = `${bookingCalendar.url}?timezone=${encodeURIComponent(bookingCalendar.timezone)}`;
-const policies = [
-  { title: "Deposits & payment", text: "Deposits are non-refundable. The remaining payment is due on the day of your podcast session. The deposit amount is confirmed during booking." },
-  { title: "Rescheduling & no-shows", text: "More than 48 hours’ notice allows one free reschedule. Under 24 hours’ notice or a no-show is charged in full. The policy for changes or cancellations between 24 and 48 hours is awaiting confirmation." },
-  { title: "If the studio cancels", text: "You may choose a refund or a free reschedule." },
-  { title: "Late arrivals", text: "Your session must still finish at the originally booked end time." },
-  { title: "Address & studio instructions", text: "The full studio address is shared privately only after your booking and deposit payment are confirmed. After a successful deposit payment, you receive a video explaining how to use the studio." },
-  { title: "Music & content rights", text: "You must own or have the appropriate rights to all music and content you bring to the studio. Any promotional use of customer content requires separately approved consent language and legal review; booking does not automatically grant promotional rights." },
-];
 const faqs = [
   { question: "Where is the studio?", answer: "Bellambi, NSW 2518, Australia. The exact street address is shared privately after booking and deposit payment confirmation." },
-  { question: "Can I book at any time?", answer: "The studio operates 24/7, subject to the live calendar’s availability. Only the dates and times shown by the calendar are available to select." },
+  { question: "When can I book?", answer: "Available by appointment. View our booking calendar for available sessions." },
   { question: "How long is a single session?", answer: "All single-session packages are two hours. An extra hour costs $50 including GST, subject to availability." },
   { question: "Do prices include GST?", answer: "Yes. All session, subscription and add-on prices shown include GST." },
   { question: "What is the subscription commitment?", answer: "A minimum of three months. All subscription packages include priority booking, and unused sessions roll over for one month." },
 ];
 
-const BookPage = () => (
+const BookPage = () => {
+  const [selectedPackage, setSelectedPackage] = useState<StudioPackage | null>(null);
+  const calendarUrl = getBookingUrl(selectedPackage?.tier);
+  const openCalendar = () => trackStudioEvent({ event: "booking_calendar_open", package: selectedPackage?.tier });
+  const selectPackage = (session: StudioPackage) => {
+    if (selectedPackage?.tier !== session.tier) trackPackageSelection(session);
+    setSelectedPackage(session);
+    trackStudioEvent({ event: "booking_calendar_open", package: session.tier });
+  };
+  return (
   <div className="min-h-screen bg-background">
     <Navbar />
     <main>
       <section className="mesh-bg pt-32 pb-12 md:pt-40 md:pb-16 border-b border-border">
         <div className="container mx-auto px-6 max-w-6xl">
-          <span className="section-label">Wollongong Podcast Studio</span>
-          <h1 className="font-display text-4xl md:text-5xl font-bold text-foreground leading-tight mt-6 max-w-3xl !tracking-normal">Book a Podcast Room in Wollongong</h1>
+          <span className="section-label">Book a podcast room</span>
+          <h1 className="font-display text-4xl md:text-5xl font-bold text-foreground leading-tight mt-6 max-w-3xl !tracking-normal">{studioBrand.name}</h1>
+          <p className="text-sm text-muted-foreground mt-3">{studioBrand.attribution}</p>
           <p className="font-body text-lg text-muted-foreground mt-5 leading-relaxed max-w-[680px]">Record your next podcast in Bellambi, Wollongong. Choose from self-recording, assisted recording or done-for-you podcast production packages.</p>
           <div className="flex flex-col sm:flex-row flex-wrap gap-x-8 gap-y-3 mt-6 text-sm text-foreground">
-            <span className="inline-flex items-center gap-2"><MapPin className="w-4 h-4 text-primary" aria-hidden />{studioLocation}, Australia</span>
+            <span className="inline-flex items-start gap-2 max-w-[680px]"><MapPin className="w-4 h-4 text-primary shrink-0 mt-0.5" aria-hidden />{studioAddressNote}</span>
             <span className="inline-flex items-start gap-2"><Clock className="w-4 h-4 text-primary shrink-0 mt-0.5" aria-hidden />{studioHours}</span>
           </div>
-          <p className="text-sm text-muted-foreground mt-4 max-w-[680px]">The full address is shared privately after booking and deposit payment confirmation.</p>
-          <Button asChild size="lg" className="mt-7 gradient-blue"><a href="#booking-calendar"><CalendarDays aria-hidden /> Choose a date <ArrowDown aria-hidden /></a></Button>
+          <Button asChild size="lg" className="mt-7 gradient-blue"><a href="#sessions-heading"><CalendarDays aria-hidden /> Choose your package <ArrowDown aria-hidden /></a></Button>
+          <ol aria-label="Booking process" className="grid sm:grid-cols-3 gap-5 mt-9 border-t border-border pt-6">
+            {["Choose your package", "Select your date and time", "Complete your booking"].map((step, index) => <li key={step} className="flex items-center gap-3 text-sm font-medium"><span className="text-primary tabular-nums font-semibold">0{index + 1}</span>{step}</li>)}
+          </ol>
         </div>
       </section>
 
+      <StudioGallery />
+
       <section aria-labelledby="sessions-heading" className="py-12 md:py-16">
         <div className="container mx-auto px-6 max-w-6xl">
-          <div className="flex flex-wrap items-end justify-between gap-3 mb-7"><h2 id="sessions-heading" className="text-2xl md:text-3xl font-bold !tracking-normal">Single sessions</h2><p className="text-sm text-muted-foreground">{sessionHours} hours · All prices include GST</p></div>
+          <div className="flex flex-wrap items-end justify-between gap-3 mb-7"><h2 id="sessions-heading" className="text-2xl md:text-3xl font-bold !tracking-normal scroll-mt-28">Single sessions</h2><p className="text-sm text-muted-foreground">{sessionHours} hours · All prices include GST</p></div>
           <div className="grid md:grid-cols-3 gap-5">
-            {singleSessions.map((session) => <article key={session.tier} className="rounded-lg border border-border bg-card p-6 flex flex-col">
+            {singleSessions.map((session) => <article key={session.tier} className={`rounded-lg border bg-card p-6 flex flex-col transition-colors ${selectedPackage?.tier === session.tier ? "border-primary ring-1 ring-primary" : "border-border"}`}>
               <span className="text-sm font-semibold text-primary uppercase">{session.tier}</span>
               <h3 className="text-xl font-semibold mt-2 !tracking-normal">{session.name}</h3>
               <p className="text-4xl font-display font-bold mt-5">{formatStudioPrice(session.price)}</p>
               <p className="text-xs text-muted-foreground mt-2">Per 2-hour session · GST included</p>
               <p className="text-sm text-muted-foreground leading-relaxed mt-5">{session.description}</p>
               <ul className="space-y-3 mt-5 mb-7">{session.features.map(feature => <li key={feature} className="flex items-start gap-2 text-sm"><Check className="w-4 h-4 text-primary shrink-0 mt-0.5" aria-hidden />{feature}</li>)}</ul>
-              <Button asChild variant="outline" className="mt-auto w-full"><a href="#booking-calendar">Book {session.tier}<ArrowDown aria-hidden /></a></Button>
+              <Button asChild variant={selectedPackage?.tier === session.tier ? "default" : "outline"} className="mt-auto w-full"><a href="#booking-calendar" onClick={() => selectPackage(session)} aria-current={selectedPackage?.tier === session.tier ? "true" : undefined}>Book {session.tier}{selectedPackage?.tier === session.tier ? <Check aria-hidden /> : <ArrowDown aria-hidden />}</a></Button>
             </article>)}
           </div>
         </div>
@@ -61,7 +69,7 @@ const BookPage = () => (
       <section aria-labelledby="subscriptions-heading" className="py-12 md:py-16 bg-surface/40 border-y border-border">
         <div className="container mx-auto px-6 max-w-6xl">
           <h2 id="subscriptions-heading" className="text-2xl md:text-3xl font-bold !tracking-normal">Subscription packages</h2>
-          <p className="text-muted-foreground mt-3">Minimum commitment: {subscriptionTerms.minimumMonths} months. All prices include GST.</p>
+          <p className="text-muted-foreground mt-3">Prices are per month, include GST and require a {subscriptionTerms.minimumMonths === 3 ? "three" : subscriptionTerms.minimumMonths}-month minimum commitment.</p>
           <div className="overflow-x-auto mt-7">
             <table className="w-full text-sm text-left border-collapse">
               <caption className="sr-only">Subscription package prices including GST</caption>
@@ -81,23 +89,23 @@ const BookPage = () => (
         </div>
       </section>
 
+      <StudioEquipment />
+
       <section id="booking-calendar" aria-labelledby="calendar-heading" className="scroll-mt-28 py-12 md:py-16 bg-surface/40 border-y border-border">
         <div className="container mx-auto px-6 max-w-6xl">
-          <div className="flex flex-wrap justify-between items-end gap-4 mb-6"><div><h2 id="calendar-heading" className="text-2xl md:text-3xl font-bold !tracking-normal">Choose your recording date</h2><p className="text-muted-foreground mt-3">Live availability · Australia/Sydney time</p></div><Button asChild variant="link" className="p-0 h-auto"><a href={calendarUrl} target="_blank" rel="noopener noreferrer">Open calendar <ArrowUpRight aria-hidden /></a></Button></div>
-          <div className="border-l-2 border-primary pl-4 mb-6 space-y-2 max-w-[680px]" role="note" aria-label="Before you book">
-            <h3 className="font-semibold">Before you book</h3>
-            <p className="text-sm text-muted-foreground leading-relaxed">Packages include a 2-hour recording session, but the calendar currently shows 30-minute appointments. Confirm the full session duration with the studio before finalising your booking.</p>
-            <p className="text-sm text-muted-foreground leading-relaxed">The Good, Better and Best buttons open the same calendar; they do not select a package. Confirm your preferred package with the studio.</p>
-            <p className="text-sm text-muted-foreground leading-relaxed">Choosing a time does not confirm your deposit or payment. Confirm payment arrangements with the studio before paying, and wait for booking and deposit confirmation before attending. If your instruction video has not arrived after payment confirmation, request it from the studio.</p>
+          <div className="flex flex-wrap justify-between items-end gap-4 mb-6"><div><h2 id="calendar-heading" className="text-2xl md:text-3xl font-bold !tracking-normal">Choose your recording date</h2><p className="text-muted-foreground mt-3">Live availability · Australia/Sydney time</p></div><Button asChild variant="link" className="p-0 h-auto"><a href={calendarUrl} target="_blank" rel="noopener noreferrer" onClick={openCalendar}>Open calendar <ArrowUpRight aria-hidden /></a></Button></div>
+          <div aria-live="polite" aria-atomic="true" className="border-t border-border pt-5 mb-6 flex flex-wrap items-start justify-between gap-4">
+            <div><p className="text-xs uppercase text-primary font-semibold">Your preferred package</p><h3 className="text-lg font-semibold mt-2 !tracking-normal">{selectedPackage ? `${selectedPackage.tier} – ${selectedPackage.name}` : "Choose a package above"}</h3>{selectedPackage && <p className="text-sm text-muted-foreground mt-1">{sessionHours}-hour session · GST included</p>}</div>
+            {selectedPackage && <p className="text-3xl font-display font-bold">{formatStudioPrice(selectedPackage.price)}</p>}
           </div>
-          <iframe src={calendarUrl} title="Wollongong Podcast Studio live booking calendar" className="block w-full max-w-full h-[1100px] md:h-[950px] border-0 rounded-lg bg-card" referrerPolicy="strict-origin-when-cross-origin" />
+          <iframe src={calendarUrl} title="Wollongong Podcast Studio live booking calendar" className="block w-full max-w-full h-[1050px] sm:h-[900px] border-0 rounded-lg bg-card" referrerPolicy="strict-origin-when-cross-origin" />
         </div>
       </section>
 
       <section aria-labelledby="terms-heading" className="py-12 md:py-16">
         <div className="container mx-auto px-6 max-w-6xl">
           <h2 id="terms-heading" className="text-2xl md:text-3xl font-bold !tracking-normal">Booking & cancellation terms</h2>
-          <div className="grid md:grid-cols-2 gap-x-12 gap-y-7 mt-7">{policies.map(policy => <div key={policy.title} className="border-t border-border pt-5"><h3 className="font-semibold text-lg !tracking-normal">{policy.title}</h3><p className="text-sm text-muted-foreground leading-relaxed mt-2 max-w-[680px]">{policy.text}</p></div>)}</div>
+          <div className="grid md:grid-cols-2 gap-x-12 gap-y-7 mt-7">{publicBookingPolicies.map(policy => <div key={policy.title} className="border-t border-border pt-5"><h3 className="font-semibold text-lg !tracking-normal">{policy.title}</h3><p className="text-sm text-muted-foreground leading-relaxed mt-2 max-w-[680px]">{policy.text}</p></div>)}</div>
         </div>
       </section>
 
@@ -105,10 +113,11 @@ const BookPage = () => (
         <div className="container mx-auto px-6 max-w-6xl"><h2 id="faq-heading" className="text-2xl md:text-3xl font-bold !tracking-normal">Frequently asked questions</h2><div className="mt-6">{faqs.map(faq => <details key={faq.question} className="border-b border-border py-4"><summary className="cursor-pointer font-medium focus-visible:outline-primary">{faq.question}</summary><p className="mt-3 text-sm leading-relaxed text-muted-foreground max-w-[680px]">{faq.answer}</p></details>)}</div></div>
       </section>
 
-      <section className="py-12 md:py-16"><div className="container mx-auto px-6 max-w-6xl flex flex-col sm:flex-row justify-between items-start gap-6"><div><h2 className="text-2xl font-bold !tracking-normal">Your next conversation starts here.</h2><Button asChild variant="link" className="p-0 mt-3 h-auto"><Link to="/studio-hire">Explore studio hire <ArrowUpRight aria-hidden /></Link></Button></div><Button asChild size="lg" className="gradient-blue"><a href="#booking-calendar">Book a Podcast Room Now <ArrowDown aria-hidden /></a></Button></div></section>
+      <section className="py-12 md:py-16"><div className="container mx-auto px-6 max-w-6xl flex flex-col sm:flex-row justify-between items-start gap-6"><div><h2 className="text-2xl font-bold !tracking-normal">Your next conversation starts here.</h2><Button asChild variant="link" className="p-0 mt-3 h-auto"><Link to="/studio-hire">Explore studio hire <ArrowUpRight aria-hidden /></Link></Button></div><Button asChild size="lg" className="gradient-blue"><a href="#booking-calendar" onClick={openCalendar}>Book a Podcast Room Now <ArrowDown aria-hidden /></a></Button></div></section>
     </main>
     <Footer />
   </div>
-);
+  );
+};
 
 export default BookPage;

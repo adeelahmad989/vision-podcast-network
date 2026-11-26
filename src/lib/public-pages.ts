@@ -1,5 +1,5 @@
 import { divisions } from "@/data/divisions";
-import { studioDetails, studioLocation, studioHours } from "@/lib/studio-details";
+import { studioDetails, studioLocation, studioBrand } from "@/lib/studio-details";
 
 export const SITE_URL = "https://wollongongpodcaststudio.com.au";
 export const publicPaths = [
@@ -21,12 +21,12 @@ export function publicPage(pathname: string) {
     description: "When you subscribe to the Vision Podcast Network newsletter, we collect your email address. This is the only personal information we collect through our subscription form.",
   };
   if (pathname === "/studio-hire") return {
-    title: "Podcast Studio Hire Wollongong | Wollongong Podcast Studio",
-    description: `Podcast studio hire in ${studioLocation}. ${studioHours}. Contact us to enquire about a session; availability is confirmed individually.`,
+    title: `Podcast Studio Hire Wollongong | ${studioBrand.name} – ${studioBrand.attribution}`,
+    description: `Podcast studio hire in ${studioLocation}, serving the Illawarra. Explore two-person recording with a Sony ZV-E10 II camera. Available by appointment.`,
   };
   if (pathname === "/book") return {
-    title: "Book a Podcast Studio in Wollongong | Studio Hire",
-    description: "Book a podcast recording studio in Bellambi, Wollongong. Explore self-record, assisted and done-for-you packages with flexible booking availability.",
+    title: `Book a Podcast Room | ${studioBrand.name} – ${studioBrand.attribution}`,
+    description: "Book your podcast recording studio in Bellambi, Wollongong. Choose a two-hour self-record, assisted or done-for-you session and view available dates.",
   };
   const division = divisions.find((item) => pathname === `/divisions/${item.slug}`);
   if (!division) return undefined;
@@ -43,7 +43,7 @@ export const networkSchema = [
 export function pageSchema(pathname: string, name: string) {
   return {
     "@context": "https://schema.org", "@type": "WebPage", name, url: `${SITE_URL}${pathname}`,
-    ...(pathname === "/book" ? { about: { "@type": "Place", name: "Wollongong Podcast Studio", address: { "@type": "PostalAddress", ...studioDetails.address } } } : {}),
+    ...((pathname === "/book" || pathname === "/studio-hire") ? { about: { "@type": "Place", "@id": `${SITE_URL}/studio-hire#studio`, name: studioBrand.name, description: studioBrand.attribution, address: { "@type": "PostalAddress", ...studioDetails.address } } } : {}),
     breadcrumb: { "@type": "BreadcrumbList", itemListElement: [
       { "@type": "ListItem", position: 1, name: "Home", item: `${SITE_URL}/` },
       { "@type": "ListItem", position: 2, name, item: `${SITE_URL}${pathname}` },

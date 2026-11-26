@@ -3,11 +3,13 @@ import { Mic, CalendarCheck, Clock, MapPin } from "lucide-react";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import { Button } from "@/components/ui/button";
-import { studioLocation, studioHours } from "@/lib/studio-details";
+import { studioLocation, studioHours, studioBrand, studioAddressNote } from "@/lib/studio-details";
+import { singleSessions, sessionHours, formatStudioPrice } from "@/lib/studio-booking";
+import { StudioEquipment, StudioGallery } from "@/components/StudioFeatures";
 
 const steps = [
-  { icon: CalendarCheck, title: "Choose a session", text: "Explore the packages and calendar on our booking page. Confirm your package and full session duration with the studio before finalising your booking." },
-  { icon: MapPin, title: "Confirm your booking", text: "The exact studio address is shared privately only after your booking and deposit payment have been confirmed." },
+  { icon: CalendarCheck, title: "Choose a session", text: "Choose your package, then select an available date and time on our booking page." },
+  { icon: MapPin, title: "Complete your booking", text: "The exact studio address is shared privately only after your booking and deposit payment have been confirmed." },
   { icon: Clock, title: "Arrive and set up", text: "Settle in before recording so your session starts smoothly." },
   { icon: Mic, title: "Record", text: "Capture your conversation in a dedicated podcast studio in Wollongong." },
 ];
@@ -20,13 +22,14 @@ const StudioHirePage = () => (
         <div className="container mx-auto px-6 max-w-4xl">
           <span className="section-label mb-6">{studioLocation}</span>
           <h1 className="font-display text-4xl md:text-5xl font-bold text-foreground leading-tight mt-6 !tracking-normal">
-            Podcast Studio Hire in Wollongong
+            {studioBrand.name}
           </h1>
+          <p className="text-sm text-muted-foreground mt-3">{studioBrand.attribution}</p>
           <p className="font-body text-lg text-muted-foreground mt-6 max-w-[680px] leading-relaxed">
-            A dedicated space to record your podcast, interviews and conversations in {studioLocation}, right here in the Illawarra.
+             Podcast studio hire in Wollongong: a dedicated space for your podcast, interviews and conversations in {studioLocation}, right here in the Illawarra.
           </p>
           <p className="font-body text-foreground mt-4">{studioHours}</p>
-          <p className="font-body text-sm text-muted-foreground mt-2">Session times are subject to confirmation, not guaranteed availability.</p>
+          <p className="font-body text-sm text-muted-foreground mt-3">{studioAddressNote}</p>
           <div className="flex flex-col sm:flex-row gap-3 mt-10">
             <Button asChild size="lg" className="gradient-blue"><Link to="/book">
               Book the Studio
@@ -37,6 +40,9 @@ const StudioHirePage = () => (
           </div>
         </div>
       </section>
+
+      <StudioGallery />
+      <StudioEquipment />
 
       <section className="py-12 md:py-16" aria-labelledby="journey">
         <div className="container mx-auto px-6 max-w-5xl">
@@ -61,8 +67,9 @@ const StudioHirePage = () => (
           <div>
             <h2 id="sessions-h" className="font-display text-2xl md:text-3xl font-bold text-foreground mb-4">Facilities, packages and pricing</h2>
             <p className="font-body text-muted-foreground leading-relaxed">
-              Explore self-record, assisted and done-for-you packages, subscription plans and booking terms on our booking page. All prices include GST. Studio photos and equipment specifications are awaiting confirmation.
+               Choose self-record, assisted or done-for-you recording. Every single session includes {sessionHours} hours and GST. Explore subscription plans and booking terms on our booking page.
             </p>
+             <ul className="mt-6 space-y-3">{singleSessions.map(session => <li key={session.tier} className="flex flex-wrap justify-between gap-2 border-t border-border pt-3 text-sm"><span>{session.tier} – {session.name}</span><span className="font-semibold">{formatStudioPrice(session.price)}</span></li>)}</ul>
           </div>
           <div className="border-t border-border pt-6 flex flex-col justify-between gap-6">
             <p className="font-body text-foreground leading-relaxed">Ready to record? Choose your package and review the booking information. The exact address is shared privately only after your booking and deposit payment have been confirmed.</p>

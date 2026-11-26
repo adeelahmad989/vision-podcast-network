@@ -12,4 +12,14 @@ export const studioDetails = {
 } as const;
 
 export const studioLocation = `${studioDetails.address.addressLocality}, ${studioDetails.address.addressRegion} ${studioDetails.address.postalCode}`;
-export const studioHours = `Open ${studioDetails.hoursPerDay}/${studioDetails.daysPerWeek} – Bookings by appointment`;
+export const studioBrand = { name: "Wollongong Podcast Studio", attribution: "Marketed by Digital Grace Marketing" } as const;
+export const studioHours = "Available by appointment. View our booking calendar for available sessions.";
+export const studioAddressNote = `${studioLocation}. Full address sent after your deposit is confirmed.`;
+export const studioEquipment = [
+  "Sony ZV-E10 II camera", "Two-person recording setup", "Acoustic panelling", "Studio curtains",
+] as const;
+
+// Populate only with verified, approved actual studio media; no stock or generated substitutes.
+export type StudioPhoto = { url: string; alt: string; width: number; height: number };
+export const studioPhotos: readonly StudioPhoto[] = [];
+export const studioTour: { url: string; title: string } | null = null;

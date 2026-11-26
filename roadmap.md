@@ -20,3 +20,10 @@
 - [x] Review booking actions and readability on both studio pages without changing shared navigation, SEO or other pages.
 - [x] Inspect the live calendar: no package selector or verified package-prefill support; retain clear customer guidance without claiming selection or payment confirmation.
 - [x] Check desktop/mobile layouts at 1280px, 390px and 320px, verify date/time progression to the GHL form without submission, run 28 tests and save without publishing.
+
+# Approved studio improvements (unpublished)
+- [ ] Apply approved studio branding, appointment availability, confirmed equipment and hidden media support to the two studio pages.
+- [ ] Add package selection, selected-price summary and supported-link configuration; retain the existing calendar and confirmed pricing/terms.
+- [ ] Add Studio Hire navigation, studio metadata and meaningful content-revision sitemap dates; preserve unrelated pages and integrations.
+- [ ] Prepare deduplicated analytics without unverified conversion events; test rules, production rendering and desktop/tablet/mobile booking flow.
+- [ ] Save without publishing and report external booking requirements and missing approved media.
