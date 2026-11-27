@@ -1,3 +1,7 @@
+# Approved studio photography (unpublished)
+- [x] Add the two confirmed actual studio photographs and 12-second video to the existing studio gallery.
+- [x] Use a sharing-sized studio photograph on the homepage, studio hire and booking previews; verify media, playback and pre-rendered metadata without publishing.
+
 # Division image repair (unpublished)
 - [x] Confirm all 11 obsolete division image URLs return HTTP 404 and inspect the current source VIGS project for originals.
 - [ ] Recover the 11 approved original division images and replace obsolete external references; blocked on an upload of the approved originals, which are absent from the current VIGS source project.
@@ -45,5 +49,5 @@
 - [x] Add package selection, selected-price summary and supported-link configuration; retain the existing calendar and confirmed pricing/terms.
 - [x] Add Studio Hire navigation, studio metadata and meaningful content-revision sitemap dates; preserve unrelated pages and integrations.
 - [x] Prepare deduplicated analytics without unverified conversion events; pass 47 tests including production rendering and check desktop/tablet/mobile layout and selection.
-- [ ] Supply approved actual studio photographs/tour, public contact details, deposit amount and 24–48 hour cancellation terms; awaiting business approval. Unconfirmed sections remain hidden.
+- [ ] Supply public contact details, deposit amount and 24–48 hour cancellation terms; awaiting business approval. Actual studio photographs and video are now supplied and approved; other unconfirmed sections remain hidden.
 - [x] Save without publishing and report external booking requirements and missing approved media.

@@ -1,6 +1,6 @@
 // @vitest-environment node
 import { describe, expect, it } from "vitest";
-import { studioDetails, studioEquipment, studioPhotos, studioTour, studioBrand, studioHours, studioLocation } from "../lib/studio-details";
+import { studioDetails, studioEquipment, studioPhotos, studioTour, studioShareImage, studioBrand, studioHours, studioLocation } from "../lib/studio-details";
 import { pageSchema, publicPage } from "../lib/public-pages";
 
 describe("confirmed public studio facts", () => {
@@ -27,9 +27,12 @@ describe("confirmed public studio facts", () => {
   it("limits equipment to the four approved studio features", () => {
     expect([...studioEquipment]).toEqual(["Sony ZV-E10 II camera", "Two-person recording setup", "Acoustic panelling", "Studio curtains"]);
   });
-  it("keeps unverified studio photographs and tour videos unconfigured", () => {
-    expect(studioPhotos).toEqual([]);
-    expect(studioTour).toBeNull();
+  it("includes exactly the two user-confirmed actual studio photographs and supplied video", () => {
+    expect(studioPhotos).toHaveLength(2);
+    expect(studioPhotos.map(photo => [photo.width, photo.height])).toEqual([[1280, 720], [1280, 720]]);
+    expect(studioTour.url).toMatch(/^\/__l5e\/assets-v1\/.+\/studio-tour\.mp4$/);
+    expect(studioTour.poster).toBe(studioPhotos[0]?.url);
+    expect([studioShareImage.width, studioShareImage.height]).toEqual([1200, 630]);
   });
   it("does not assert guaranteed all-hours booking availability", () => {
     expect(studioHours).toBe("Available by appointment. View our booking calendar for available sessions.");

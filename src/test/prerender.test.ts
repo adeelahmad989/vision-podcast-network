@@ -7,6 +7,7 @@ import { prerender } from "../../scripts/prerender";
 import react from "@vitejs/plugin-react-swc";
 import path from "node:path";
 import { publicPaths, publicPage, SITE_URL, networkSchema } from "../lib/public-pages";
+import { studioShareImage } from "../lib/studio-details";
 
 it("produces crawler-readable production HTML for every allowed page and no private content", async () => {
   const output = await mkdtemp(path.join(process.cwd(), "node_modules/.prerender-test-"));
@@ -35,6 +36,10 @@ it("produces crawler-readable production HTML for every allowed page and no priv
       }
       expect(JSON.parse(doc.querySelector('script[type="application/ld+json"]')?.textContent || "null")).toEqual(networkSchema);
       expect(doc.querySelectorAll("[data-lov-id]")).toHaveLength(0);
+      if (["/", "/studio-hire", "/book"].includes(route)) {
+        expect(doc.querySelector('meta[property="og:image"]')?.getAttribute("content")).toBe(`${SITE_URL}${studioShareImage.url}`);
+        expect(doc.querySelector('meta[name="twitter:image"]')?.getAttribute("content")).toBe(`${SITE_URL}${studioShareImage.url}`);
+      }
       expect(html).not.toContain("Lovable Generated Project");
       expect(html).toContain('"ybb394z2wj"');
       if (route === "/") {

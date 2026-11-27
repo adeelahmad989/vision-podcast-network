@@ -1,3 +1,8 @@
+import roomPhoto from "@/assets/studio/studio-room-1.webp.asset.json";
+import equipmentPhoto from "@/assets/studio/studio-room-2.webp.asset.json";
+import sharingPhoto from "@/assets/studio/studio-sharing.jpg.asset.json";
+import tourVideo from "@/assets/studio/studio-tour.mp4.asset.json";
+
 // Public facts only: never add the private street address to this client bundle.
 export const studioDetails = {
   address: {
@@ -20,8 +25,12 @@ export const studioEquipment = [
 
 // Populate only with verified, approved actual studio media; no stock or generated substitutes.
 export type StudioPhoto = { url: string; alt: string; width: number; height: number };
-export const studioPhotos: readonly StudioPhoto[] = [];
-export const studioTour: { url: string; title: string } | null = null;
+export const studioPhotos: readonly StudioPhoto[] = [
+  { url: roomPhoto.url, alt: "Wollongong Podcast Studio recording room with microphones and seating", width: 1280, height: 720 },
+  { url: equipmentPhoto.url, alt: "Camera and lighting overlooking the Wollongong Podcast Studio recording table", width: 1280, height: 720 },
+];
+export const studioShareImage = { url: sharingPhoto.url, width: 1200, height: 630, alt: studioPhotos[0]?.alt ?? studioBrand.name };
+export const studioTour = { url: tourVideo.url, title: "Wollongong Podcast Studio video", poster: roomPhoto.url };
 
 export const studioSocialLinks = [
   { name: "Facebook", url: "https://www.facebook.com/wollongongpodcaststudio/" },

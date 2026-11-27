@@ -6,12 +6,12 @@ export function StudioGallery() {
   return <section aria-labelledby="studio-gallery-heading" className="py-12 md:py-16 border-b border-border">
     <div className="container mx-auto px-6 max-w-6xl">
       <h2 id="studio-gallery-heading" className="text-2xl md:text-3xl font-bold !tracking-normal">Take a look inside</h2>
-      {studioPhotos.length > 0 && <div className="flex overflow-x-auto snap-x snap-mandatory gap-5 mt-7 md:grid md:grid-cols-3">
+      {studioPhotos.length > 0 && <div className="flex overflow-x-auto snap-x snap-mandatory gap-5 mt-7 md:grid md:grid-cols-2">
         {studioPhotos.map(photo => <figure key={photo.url} className="w-[85%] shrink-0 snap-center md:w-auto">
-          <img src={photo.url} alt={photo.alt} width={photo.width} height={photo.height} loading="lazy" decoding="async" className="aspect-[4/3] w-full object-cover rounded-lg" />
+          <img src={photo.url} alt={photo.alt} width={photo.width} height={photo.height} loading="lazy" decoding="async" className="aspect-video w-full object-cover rounded-lg" />
         </figure>)}
       </div>}
-      {studioTour && <iframe src={studioTour.url} title={studioTour.title} loading="lazy" allow="fullscreen" allowFullScreen referrerPolicy="strict-origin-when-cross-origin" className="w-full aspect-video border-0 mt-7 rounded-lg" />}
+      {studioTour && <video src={studioTour.url} aria-label={studioTour.title} poster={studioTour.poster} controls playsInline preload="none" className="w-full aspect-video object-contain mt-7 rounded-lg" />}
     </div>
   </section>;
 }
