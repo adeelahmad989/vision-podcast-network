@@ -88,7 +88,8 @@ const EpisodeSearchBar = () => {
           )}
           <input
             ref={inputRef}
-            type="text"
+            type="search"
+            aria-label="Search episodes"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             placeholder="Search episodes…"
@@ -130,7 +131,7 @@ const EpisodeSearchBar = () => {
                         className="shrink-0 w-12 h-12 relative overflow-hidden"
                       >
                         {ep.thumbnail ? (
-                          <img src={ep.thumbnail} alt={ep.title} className="w-full h-full object-cover" />
+                          <img src={ep.thumbnail} alt={ep.title} loading="lazy" decoding="async" className="w-full h-full object-cover" />
                         ) : (
                           <div className={`w-full h-full flex items-center justify-center ${isActive ? "bg-gold" : "bg-surface border border-gold/30"}`}>
                             <Play className={`w-4 h-4 ml-0.5 ${isActive ? "text-primary-foreground" : "text-gold"}`} />

@@ -2,7 +2,7 @@ import { useState, useEffect } from "react";
 import { useParallax } from "@/hooks/use-parallax";
 import { Link } from "react-router-dom";
 import { ArrowDown, ChevronRight, Play, Users, Headphones, Globe2, TrendingUp, Mic } from "lucide-react";
-import heroBg from "@/assets/hero-bg.jpg";
+import heroBg from "@/assets/hero-bg.webp";
 import { divisions } from "@/data/divisions";
 import { useEpisodes } from "@/hooks/use-episodes";
 import { useInView } from "@/hooks/use-in-view";
@@ -149,6 +149,7 @@ const Index = () => {
       />
 
       <Navbar />
+      <main>
 
       {/* ─── HERO ──────────────────────────────────────────────── */}
       <section className="relative min-h-screen flex items-center justify-center overflow-hidden">
@@ -209,11 +210,7 @@ const Index = () => {
 
           {/* Headline */}
           <div
-            style={{
-              opacity: heroInView ? 1 : 0,
-              transform: heroInView ? "translateY(0)" : "translateY(32px)",
-              transition: "opacity 0.7s ease 140ms, transform 0.7s ease 140ms",
-            }}
+            
           >
             <h1 className="font-display font-extrabold text-foreground leading-[0.93] tracking-[-0.03em] mb-4">
               <span className="block text-[clamp(2.8rem,8vw,6rem)]">Podcast Studio Wollongong</span>
@@ -225,11 +222,7 @@ const Index = () => {
 
           {/* Tagline */}
           <div
-            style={{
-              opacity: heroInView ? 1 : 0,
-              transform: heroInView ? "translateY(0)" : "translateY(32px)",
-              transition: "opacity 0.7s ease 240ms, transform 0.7s ease 240ms",
-            }}
+            
           >
             <p className="font-display text-lg md:text-xl font-medium text-foreground/80 mb-3 max-w-xl mx-auto leading-relaxed tracking-tight">
               Your Voice. Your Story. Professionally Recorded.
@@ -238,11 +231,7 @@ const Index = () => {
 
           {/* Sub */}
           <div
-            style={{
-              opacity: heroInView ? 1 : 0,
-              transform: heroInView ? "translateY(0)" : "translateY(32px)",
-              transition: "opacity 0.7s ease 310ms, transform 0.7s ease 310ms",
-            }}
+            
           >
             <p className="font-body text-sm md:text-base text-muted-foreground mb-3 max-w-2xl mx-auto leading-relaxed">
               A dedicated podcast and video recording studio serving Wollongong, the Illawarra and the South Coast.
@@ -663,6 +652,7 @@ const Index = () => {
       </section>
 
       <SubscribeSection />
+      </main>
       <Footer />
     </div>
   );

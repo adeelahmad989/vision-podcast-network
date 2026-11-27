@@ -149,6 +149,7 @@ const DivisionPage = () => {
   return (
     <div className="min-h-screen bg-background overflow-x-hidden">
       <Navbar />
+      <main>
 
       {/* ─── CINEMATIC HERO ──────────────────────────────────────── */}
       <section className="relative min-h-[70vh] flex items-end overflow-hidden">
@@ -466,6 +467,7 @@ const DivisionPage = () => {
         </div>
       </section>
 
+      </main>
       <Footer />
     </div>
   );

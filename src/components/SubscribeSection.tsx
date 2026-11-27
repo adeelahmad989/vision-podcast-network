@@ -109,7 +109,12 @@ const SubscribeSection = () => {
             </div>
           ) : (
             <form onSubmit={handleSubmit} className="flex gap-0 rounded-xl overflow-hidden border border-border/60 focus-within:border-blue/40 transition-colors">
+              <label htmlFor="newsletter-email" className="sr-only">Email address</label>
               <input
+                id="newsletter-email"
+                name="email"
+                autoComplete="email"
+                aria-label="Email address"
                 type="email"
                 value={email}
                 onChange={(e) => { setEmail(e.target.value); setErrorMsg(""); setStatus("idle"); }}

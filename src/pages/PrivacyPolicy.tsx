@@ -5,6 +5,7 @@ const PrivacyPolicy = () => {
   return (
     <div className="min-h-screen bg-background">
       <Navbar />
+      <main>
       <div className="container mx-auto px-6 py-24 max-w-3xl">
         <div className="mb-12">
           <div className="flex items-center gap-4 mb-4">
@@ -70,6 +71,7 @@ const PrivacyPolicy = () => {
           </section>
         </div>
       </div>
+      </main>
       <Footer />
     </div>
   );
