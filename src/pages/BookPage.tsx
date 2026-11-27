@@ -8,6 +8,7 @@ import { studioBrand, studioHours, studioAddressNote } from "@/lib/studio-detail
 import { singleSessions, sessionHours, subscriptionPlans, subscriptionTerms, addOns, getBookingUrl, formatStudioPrice, publicBookingPolicies, type StudioPackage } from "@/lib/studio-booking";
 import { StudioEquipment, StudioGallery } from "@/components/StudioFeatures";
 import { trackPackageSelection, trackStudioEvent } from "@/lib/studio-analytics";
+import StudioSocialLinks from "@/components/StudioSocialLinks";
 
 const faqs = [
   { question: "Where is the studio?", answer: "Bellambi, NSW 2518, Australia. The exact street address is shared privately after booking and deposit payment confirmation." },
@@ -114,6 +115,7 @@ const BookPage = () => {
       </section>
 
       <section className="py-12 md:py-16"><div className="container mx-auto px-6 max-w-6xl flex flex-col sm:flex-row justify-between items-start gap-6"><div><h2 className="text-2xl font-bold !tracking-normal">Your next conversation starts here.</h2><Button asChild variant="link" className="p-0 mt-3 h-auto"><Link to="/studio-hire">Explore studio hire <ArrowUpRight aria-hidden /></Link></Button></div><Button asChild size="lg" className="gradient-blue"><a href="#booking-calendar" onClick={openCalendar}>Book a Podcast Room Now <ArrowDown aria-hidden /></a></Button></div></section>
+      <StudioSocialLinks />
     </main>
     <Footer />
   </div>

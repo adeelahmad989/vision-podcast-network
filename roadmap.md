@@ -1,3 +1,7 @@
+# Studio social links (unpublished)
+- [x] Add all seven supplied profiles to both studio pages with a public LinkedIn company destination.
+- [x] Verify links and mobile layout; save without publishing.
+
 # Requested unpublished SEO update
 - [x] Pre-render exactly 14 public routes with real page content and unique metadata.
 - [x] Add restricted schema, sitemap with page-specific revision dates, robots and exact IndexNow key.

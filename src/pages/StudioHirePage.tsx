@@ -6,6 +6,7 @@ import { Button } from "@/components/ui/button";
 import { studioLocation, studioHours, studioBrand, studioAddressNote } from "@/lib/studio-details";
 import { singleSessions, sessionHours, formatStudioPrice } from "@/lib/studio-booking";
 import { StudioEquipment, StudioGallery } from "@/components/StudioFeatures";
+import StudioSocialLinks from "@/components/StudioSocialLinks";
 
 const steps = [
   { icon: CalendarCheck, title: "Choose a session", text: "Choose your package, then select an available date and time on our booking page." },
@@ -79,6 +80,7 @@ const StudioHirePage = () => (
           </div>
         </div>
       </section>
+      <StudioSocialLinks />
     </main>
     <Footer />
   </div>

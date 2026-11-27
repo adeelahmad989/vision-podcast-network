@@ -23,3 +23,13 @@ export const studioEquipment = [
 export type StudioPhoto = { url: string; alt: string; width: number; height: number };
 export const studioPhotos: readonly StudioPhoto[] = [];
 export const studioTour: { url: string; title: string } | null = null;
+
+export const studioSocialLinks = [
+  { name: "Facebook", url: "https://www.facebook.com/wollongongpodcaststudio/" },
+  { name: "Instagram", url: "https://www.instagram.com/wollongong_podcast_studio/" },
+  { name: "LinkedIn", url: "https://www.linkedin.com/company/144199047/" },
+  { name: "TikTok", url: "https://www.tiktok.com/@wollongongpodcaststudio" },
+  { name: "YouTube", url: "https://www.youtube.com/@WollongongsPodcastMedia" },
+  { name: "Pinterest", url: "https://www.pinterest.com/Wollongong_Podcast_Studio/" },
+  { name: "X (Twitter)", url: "https://x.com/podcaststudio95" },
+] as const;
