@@ -1,0 +1,20 @@
+{
+  "version": "7",
+  "dialect": "postgresql",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "7",
+      "when": 1795745705211,
+      "tag": "0000_restrict_feed_config_writes_to_admin",
+      "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1795745792080,
+      "tag": "0001_limit_role_table_privileges",
+      "breakpoints": true
+    }
+  ]
+}

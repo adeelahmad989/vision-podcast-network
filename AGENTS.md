@@ -9,3 +9,4 @@
 - Keep package selection local to the studio booking page and resolve calendar links from a verified-link map; this allows future provider links without speculative prefill parameters.
 - Share studio equipment and optional approved media through public studio facts and reusable studio sections; hide the gallery until real approved assets exist.
 - Use studio-specific dataLayer helpers without adding analytics tags; conversion events require verified provider confirmation and deduplication, never button clicks or iframe loads.
+- Feed configuration writes require a server-verified admin role in protected `public.user_roles`; public feed reads remain open so listening and pre-rendering continue to work.
