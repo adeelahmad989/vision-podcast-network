@@ -1,6 +1,8 @@
 import { Link } from "react-router-dom";
-import { Radio, Twitter, Linkedin, Youtube, Mail } from "lucide-react";
+import { Radio, ArrowUpRight, Mail } from "lucide-react";
 import { divisions } from "@/data/divisions";
+import { studioSocialLinks } from "@/lib/studio-details";
+import { Button } from "@/components/ui/button";
 
 const CIVILS_PLUMBING_SLUGS = ["civils", "plumbing"];
 const footerDivisions = [
@@ -41,23 +43,19 @@ const Footer = () => {
             </p>
 
             {/* Social links */}
-            <div className="flex items-center gap-3 mt-5">
-              {[
-                { Icon: Twitter, href: "#", label: "Twitter" },
-                { Icon: Linkedin, href: "#", label: "LinkedIn" },
-                { Icon: Youtube, href: "#", label: "YouTube" },
-                { Icon: Mail, href: "#subscribe", label: "Newsletter" },
-              ].map(({ Icon, href, label }) => (
-                <a
-                  key={label}
-                  href={href}
-                  aria-label={label}
-                  className="w-8 h-8 rounded-lg border border-border/60 flex items-center justify-center text-muted-foreground hover:text-blue hover:border-blue/40 hover:bg-blue/5 transition-all duration-200"
-                >
-                  <Icon className="w-3.5 h-3.5" />
-                </a>
+            <p className="font-body text-xs text-foreground font-medium mt-5">Wollongong Podcast Studio</p>
+            <nav aria-label="Footer studio social media" className="flex flex-wrap gap-x-3 gap-y-2 mt-3">
+              {studioSocialLinks.map(({ name, url }) => (
+                <Button key={name} asChild variant="link" className="p-0 h-8 text-muted-foreground hover:text-primary text-xs">
+                  <a href={url} target="_blank" rel="noopener noreferrer" aria-label={`${name} (opens in a new tab)`}>
+                    {name}<ArrowUpRight aria-hidden="true" />
+                  </a>
+                </Button>
               ))}
-            </div>
+            </nav>
+            <Button asChild variant="link" className="p-0 h-8 mt-2 text-muted-foreground hover:text-primary text-xs">
+              <a href="#subscribe"><Mail aria-hidden="true" />Newsletter</a>
+            </Button>
           </div>
 
           {/* Divisions col 1 */}
