@@ -21,11 +21,11 @@ export function publicPage(pathname: string) {
     description: "When you subscribe to the Vision Podcast Network newsletter, we collect your email address. This is the only personal information we collect through our subscription form.",
   };
   if (pathname === "/studio-hire") return {
-    title: `Podcast Studio Hire Wollongong | ${studioBrand.name} – ${studioBrand.attribution}`,
+    title: "Podcast Studio Hire Wollongong | Facilities & Pricing",
     description: `Podcast studio hire in ${studioLocation}. Explore two-person recording with a Sony ZV-E10 II camera. Available by appointment.`,
   };
   if (pathname === "/book") return {
-    title: `Book a Podcast Room | ${studioBrand.name} – ${studioBrand.attribution}`,
+    title: "Book a Podcast Studio in Wollongong | Recording Sessions",
     description: "Book your podcast recording studio in Wollongong, serving the Illawarra and South Coast. Choose a one-hour self-record, assisted or done-for-you session, plus GST.",
   };
   const division = divisions.find((item) => pathname === `/divisions/${item.slug}`);
