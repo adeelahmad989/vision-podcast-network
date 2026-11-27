@@ -1,3 +1,8 @@
+# Google Tag Manager (unpublished)
+- [x] Check existing tracking and add one official GTM container bootstrap globally while preserving Clarity and booking events.
+- [x] Inspect the existing container's GA4 history tracking; avoid adding duplicate manual route events or a separate GA4 installation.
+- [x] Verify one GTM load and actual GA4 page-view requests for SPA navigation and browser Back; preserve booking events and Clarity, and save without publishing.
+
 # Studio pricing and public location (unpublished)
 - [x] Update one-hour Good/Better/Best prices to $199/$399/$599 plus GST; retain subscription/add-on amounts and policies.
 - [x] Use broader Wollongong/Illawarra/South Coast wording and keep the exact address private in public pages and metadata.
