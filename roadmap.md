@@ -1,3 +1,8 @@
+# Division image repair (unpublished)
+- [x] Confirm all 11 obsolete division image URLs return HTTP 404 and inspect the current source VIGS project for originals.
+- [ ] Recover the 11 approved original division images and replace obsolete external references; blocked on an upload of the approved originals, which are absent from the current VIGS source project.
+- [ ] Verify replacement URLs, division cards and page backgrounds and report every corrected reference without publishing; blocked on the missing approved image files.
+
 # Google Tag Manager (unpublished)
 - [x] Check existing tracking and add one official GTM container bootstrap globally while preserving Clarity and booking events.
 - [x] Inspect the existing container's GA4 history tracking; avoid adding duplicate manual route events or a separate GA4 installation.
