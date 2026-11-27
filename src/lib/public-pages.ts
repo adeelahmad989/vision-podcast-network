@@ -13,8 +13,8 @@ export const publicPaths = [
 export function publicPage(pathname: string) {
   if (!publicPaths.some((path) => path === pathname)) return undefined;
   if (pathname === "/") return {
-    title: "Vision Podcast Network | Australia's Premier Infrastructure Podcast",
-    description: "Expert conversations across every discipline of the built environment — architecture, civils, legal, and beyond.",
+    title: "Podcast Studio Wollongong | Marketed by Digital Grace Marketing",
+    description: "Professional podcast and video recording studio serving Wollongong, the Illawarra and South Coast. Explore our recording packages and book your session.",
   };
   if (pathname === "/privacy-policy") return {
     title: "Privacy Policy | Vision Podcast Network",
@@ -40,6 +40,12 @@ export const networkSchema = [
     parentOrganization: { "@type": "Organization", url: "https://www.vigs.com.au" },
   },
 ];
+export const studioHomeSchema = {
+  "@context": "https://schema.org", "@type": "LocalBusiness", "@id": `${SITE_URL}/studio-hire#studio`,
+  name: studioBrand.name, description: "Professional podcast and video recording studio serving Wollongong, the Illawarra and South Coast.",
+  url: SITE_URL, areaServed: ["Wollongong", "Illawarra", "South Coast NSW"],
+  address: { "@type": "PostalAddress", ...studioDetails.address },
+};
 export function pageSchema(pathname: string, name: string) {
   return {
     "@context": "https://schema.org", "@type": "WebPage", name, url: `${SITE_URL}${pathname}`,

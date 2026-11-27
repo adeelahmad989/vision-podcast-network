@@ -28,22 +28,23 @@ const Footer = () => {
               </div>
               <div>
                 <div className="font-display font-bold text-sm tracking-tight text-foreground leading-none">
-                  Vision Podcast
+                  Wollongong Podcast
                 </div>
                 <div className="font-body text-[10px] tracking-[0.18em] text-blue uppercase leading-none mt-0.5 opacity-80">
-                  Network
+                  Studio
                 </div>
               </div>
             </div>
             <p className="font-body text-sm text-muted-foreground leading-relaxed mb-4 max-w-xs">
-              The authoritative podcast network for infrastructure professionals across Australia.
+              Professional podcast and video recording studio serving Wollongong, the Illawarra and the South Coast.
             </p>
+            <p className="font-body text-xs text-muted-foreground mb-2">Home of the Vision Podcast Network</p>
         <p className="font-body text-xs text-blue/80 tracking-widest uppercase font-medium">
               Powered by VIGS
             </p>
 
             {/* Social links */}
-            <p className="font-body text-xs text-foreground font-medium mt-5">Wollongong Podcast Studio</p>
+            <p className="font-body text-xs text-foreground font-medium mt-5">Follow the studio</p>
             <nav aria-label="Footer studio social media" className="flex flex-wrap gap-x-3 gap-y-2 mt-3">
               {studioSocialLinks.map(({ name, url }) => (
                 <Button key={name} asChild variant="link" className="p-0 h-8 text-muted-foreground hover:text-primary text-xs">
@@ -143,7 +144,7 @@ const Footer = () => {
           <p className="font-body text-xs text-muted-foreground/50">
             Marketed by{" "}
             <a href="https://www.digitalgracemarketing.com.au" target="_blank" rel="noopener noreferrer" className="text-teal hover:text-emerald transition-colors underline underline-offset-2">
-              www.digitalgracemarketing.com.au
+              Digital Grace Marketing
             </a>
           </p>
         </div>

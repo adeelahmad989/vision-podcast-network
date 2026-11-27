@@ -195,7 +195,7 @@ const Index = () => {
           >
             <span className="section-label">
               <Mic className="w-3 h-3" />
-              Australia's Premier Infrastructure Podcast Network
+              Professional Podcast &amp; Video Recording Studio
             </span>
           </div>
 
@@ -216,9 +216,9 @@ const Index = () => {
             }}
           >
             <h1 className="font-display font-extrabold text-foreground leading-[0.93] tracking-[-0.03em] mb-4">
-              <span className="block text-[clamp(2.8rem,8vw,6rem)]">A Global Podcast Network</span>
+              <span className="block text-[clamp(2.8rem,8vw,6rem)]">Podcast Studio Wollongong</span>
               <span className="block text-[clamp(2.8rem,8vw,6rem)] bg-gradient-to-r from-blue via-blue-glow to-violet bg-clip-text text-transparent mt-1">
-                Powered by Vision
+                Marketed by Digital Grace Marketing
               </span>
             </h1>
           </div>
@@ -232,7 +232,7 @@ const Index = () => {
             }}
           >
             <p className="font-display text-lg md:text-xl font-medium text-foreground/80 mb-3 max-w-xl mx-auto leading-relaxed tracking-tight">
-              Building Influence, Authority &amp; Reach Through Strategic Media.
+              Your Voice. Your Story. Professionally Recorded.
             </p>
           </div>
 
@@ -245,8 +245,8 @@ const Index = () => {
             }}
           >
             <p className="font-body text-sm md:text-base text-muted-foreground mb-3 max-w-2xl mx-auto leading-relaxed">
-              Expert conversations across every discipline of the built environment — architecture, civils, legal, and
-              beyond.
+              A dedicated podcast and video recording studio serving Wollongong, the Illawarra and the South Coast.
+              Professional recording packages for creators, businesses and industry professionals.
             </p>
           </div>
 
@@ -271,22 +271,20 @@ const Index = () => {
             }}
             className="flex flex-col sm:flex-row items-center justify-center gap-4 mb-14"
           >
-            <a
-              href="#divisions"
-              className="inline-flex items-center gap-2.5 gradient-blue px-8 py-4 rounded-xl font-body text-sm font-semibold text-white hover:opacity-90 transition-all duration-300 shadow-[0_0_28px_hsl(217_91%_60%_/_0.38)] hover:shadow-[0_0_44px_hsl(217_91%_60%_/_0.58)] hover:-translate-y-0.5 active:translate-y-0"
+            <Link
+              to="/book"
+              className="inline-flex items-center gap-2.5 gradient-blue px-8 py-4 rounded-xl font-body text-sm font-semibold text-white hover:opacity-90 transition-all duration-300 hover:-translate-y-0.5 active:translate-y-0"
             >
               <Play className="w-4 h-4" />
-              Explore Shows
-            </a>
-            <a
-              href="https://www.vigs.com.au"
-              target="_blank"
-              rel="noopener noreferrer"
+              Book a Podcast Session
+            </Link>
+            <Link
+              to="/studio-hire"
               className="inline-flex items-center gap-2.5 px-8 py-4 rounded-xl font-body text-sm font-semibold text-foreground border border-border/80 hover:border-blue/40 hover:bg-surface transition-all duration-300 hover:-translate-y-0.5 active:translate-y-0"
             >
-              Partner With Us
+              Explore Studio &amp; Pricing
               <ChevronRight className="w-4 h-4" />
-            </a>
+            </Link>
           </div>
 
           {/* Stats bar */}

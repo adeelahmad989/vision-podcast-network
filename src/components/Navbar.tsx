@@ -49,10 +49,10 @@ const Navbar = () => {
           </div>
           <div>
             <div className="font-display font-bold text-sm tracking-tight text-foreground leading-none">
-              Vision Podcast
+              Wollongong Podcast
             </div>
             <div className="font-body text-[10px] tracking-[0.18em] text-blue uppercase leading-none mt-0.5 opacity-80">
-              Network
+              Studio
             </div>
           </div>
         </Link>
