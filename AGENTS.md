@@ -9,6 +9,6 @@
 - Keep package selection local to the studio booking page and resolve calendar links from a verified-link map; this allows future provider links without speculative prefill parameters.
 - Share studio equipment and optional approved media through public studio facts and reusable studio sections; hide the gallery until real approved assets exist.
 - Render studio social destinations from public studio facts in the studio sections and shared site footer; use public company URLs rather than admin links so visitors can access profiles.
-- Keep one GTM bootstrap per HTML document, including the standalone 404; rely on the container's verified GA4 history tracking rather than adding manual SPA page-view events to avoid duplicates.
+- Keep one GTM loader and guarded dataLayer initialization immediately after each HTML document's opening head, including the standalone 404; configure GA4 SPA history tracking in the container, not manual page-view events in the app, to avoid duplicates.
 - Preserve studio-specific dataLayer helpers; conversion events require verified provider confirmation and deduplication, never button clicks or iframe loads.
 - Feed configuration writes require a server-verified admin role in protected `public.user_roles`; public feed reads remain open so listening and pre-rendering continue to work.
