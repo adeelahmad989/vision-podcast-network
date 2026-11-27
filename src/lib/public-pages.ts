@@ -22,11 +22,11 @@ export function publicPage(pathname: string) {
   };
   if (pathname === "/studio-hire") return {
     title: `Podcast Studio Hire Wollongong | ${studioBrand.name} – ${studioBrand.attribution}`,
-    description: `Podcast studio hire in ${studioLocation}, serving the Illawarra. Explore two-person recording with a Sony ZV-E10 II camera. Available by appointment.`,
+    description: `Podcast studio hire in ${studioLocation}. Explore two-person recording with a Sony ZV-E10 II camera. Available by appointment.`,
   };
   if (pathname === "/book") return {
     title: `Book a Podcast Room | ${studioBrand.name} – ${studioBrand.attribution}`,
-    description: "Book your podcast recording studio in Bellambi, Wollongong. Choose a two-hour self-record, assisted or done-for-you session and view available dates.",
+    description: "Book your podcast recording studio in Wollongong, serving the Illawarra and South Coast. Choose a one-hour self-record, assisted or done-for-you session, plus GST.",
   };
   const division = divisions.find((item) => pathname === `/divisions/${item.slug}`);
   if (!division) return undefined;

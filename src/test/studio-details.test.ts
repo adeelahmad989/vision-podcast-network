@@ -1,15 +1,19 @@
 // @vitest-environment node
 import { describe, expect, it } from "vitest";
-import { studioDetails, studioEquipment, studioPhotos, studioTour, studioBrand, studioHours } from "../lib/studio-details";
-import { pageSchema } from "../lib/public-pages";
+import { studioDetails, studioEquipment, studioPhotos, studioTour, studioBrand, studioHours, studioLocation } from "../lib/studio-details";
+import { pageSchema, publicPage } from "../lib/public-pages";
 
 describe("confirmed public studio facts", () => {
-  it("exposes only the suburb, state, postcode and country, never a street address", () => {
-    expect(studioDetails.address).toEqual({ addressLocality: "Bellambi", addressRegion: "NSW", postalCode: "2518", addressCountry: "Australia" });
+  it("exposes only the broad Wollongong location, never the suburb, postcode or street address", () => {
+    expect(studioDetails.address).toEqual({ addressLocality: "Wollongong", addressRegion: "NSW", addressCountry: "Australia" });
     expect(studioDetails.address).not.toHaveProperty("streetAddress");
     for (const route of ["/studio-hire", "/book"]) {
       expect(JSON.stringify(pageSchema(route, "Studio"))).not.toContain("streetAddress");
+      expect(JSON.stringify([pageSchema(route, "Studio"), publicPage(route)])).not.toMatch(/Bellambi|2518/);
     }
+  });
+  it("uses Wollongong, Illawarra and South Coast NSW in public location wording", () => {
+    expect(studioLocation).toBe("Wollongong · Illawarra · South Coast NSW");
   });
   it("has 24-hour, seven-day opening subject to appointments", () => {
     expect(studioDetails.hoursPerDay).toBe(24);

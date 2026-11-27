@@ -1,3 +1,8 @@
+# Studio pricing and public location (unpublished)
+- [x] Update one-hour Good/Better/Best prices to $199/$399/$599 plus GST; retain subscription/add-on amounts and policies.
+- [x] Use broader Wollongong/Illawarra/South Coast wording and keep the exact address private in public pages and metadata.
+- [x] Verify prices, selection and desktop/mobile pages; save without publishing.
+
 # Studio social links (unpublished)
 - [x] Add all seven supplied profiles to both studio pages with a public LinkedIn company destination.
 - [x] Verify links and mobile layout; save without publishing.

@@ -6,10 +6,11 @@ export const bookingCalendar = {
 
 export const singleSessions = [
   { tier: "Good", name: "Self-Record", price: 199, description: "Operate the studio equipment yourself.", features: ["Access to the full studio kit", "Self-operated recording session", "Raw video files", "Raw audio files"], captionedClips: 0, episodeEdit: false },
-  { tier: "Better", name: "Assisted", price: 299, description: "Record with camera and sound support.", features: ["Camera and sound operator", "Audio level monitoring", "All raw video and audio files", "3 captioned clips"], captionedClips: 3, episodeEdit: false },
-  { tier: "Best", name: "Done For You", price: 499, description: "From recording to a finished episode.", features: ["Studio operator", "Full episode edit", "5 captioned clips"], captionedClips: 5, episodeEdit: true },
+  { tier: "Better", name: "Assisted", price: 399, description: "Record with camera and sound support.", features: ["Camera and sound operator", "Audio level monitoring", "All raw video and audio files", "3 captioned clips"], captionedClips: 3, episodeEdit: false },
+  { tier: "Best", name: "Done For You", price: 599, description: "From recording to a finished episode.", features: ["Studio operator", "Full episode edit", "5 captioned clips"], captionedClips: 5, episodeEdit: true },
 ] as const;
-export const sessionHours = 2;
+export const sessionHours = 1;
+export const sessionDuration = `${sessionHours} hour`;
 export const subscriptionPlans = [
   { frequency: "Fortnightly", sessionsPerMonth: 2, prices: [169, 509, 849] },
   { frequency: "Weekly", sessionsPerMonth: 4, prices: [319, 959, 1599] },
@@ -21,7 +22,7 @@ export const addOns = [
   { name: "Episode edit on a Good session", price: 199, unit: "per edit" },
 ] as const;
 export const bookingTerms = {
-  gstIncluded: true, depositRefundable: false, depositAmount: null, balanceDue: "session-day",
+  gstIncluded: false, depositRefundable: false, depositAmount: null, balanceDue: "session-day",
   freeRescheduleNoticeHours: 48, freeReschedules: 1, fullChargeUnderHours: 24,
   noShowCharge: "full", between24And48Hours: null,
   studioCancellationOptions: ["refund", "free-reschedule"], lateArrivalExtendsSession: false,

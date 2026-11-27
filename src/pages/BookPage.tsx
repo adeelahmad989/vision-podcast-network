@@ -4,17 +4,17 @@ import { ArrowDown, ArrowUpRight, Check, Clock, MapPin, CalendarDays } from "luc
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import { Button } from "@/components/ui/button";
-import { studioBrand, studioHours, studioAddressNote } from "@/lib/studio-details";
-import { singleSessions, sessionHours, subscriptionPlans, subscriptionTerms, addOns, getBookingUrl, formatStudioPrice, publicBookingPolicies, type StudioPackage } from "@/lib/studio-booking";
+import { studioBrand, studioHours, studioAddressNote, studioLocation } from "@/lib/studio-details";
+import { singleSessions, sessionHours, sessionDuration, subscriptionPlans, subscriptionTerms, addOns, getBookingUrl, formatStudioPrice, publicBookingPolicies, type StudioPackage } from "@/lib/studio-booking";
 import { StudioEquipment, StudioGallery } from "@/components/StudioFeatures";
 import { trackPackageSelection, trackStudioEvent } from "@/lib/studio-analytics";
 import StudioSocialLinks from "@/components/StudioSocialLinks";
 
 const faqs = [
-  { question: "Where is the studio?", answer: "Bellambi, NSW 2518, Australia. The exact street address is shared privately after booking and deposit payment confirmation." },
+  { question: "Where is the studio?", answer: `${studioLocation}. The exact street address is shared privately after booking and deposit payment confirmation.` },
   { question: "When can I book?", answer: "Available by appointment. View our booking calendar for available sessions." },
-  { question: "How long is a single session?", answer: "All single-session packages are two hours. An extra hour costs $50 including GST, subject to availability." },
-  { question: "Do prices include GST?", answer: "Yes. All session, subscription and add-on prices shown include GST." },
+  { question: "How long is a single session?", answer: `All single-session packages are ${sessionDuration}. An extra hour costs $50 plus GST, subject to availability.` },
+  { question: "Do prices include GST?", answer: "No. All session, subscription and add-on prices shown are plus GST." },
   { question: "What is the subscription commitment?", answer: "A minimum of three months. All subscription packages include priority booking, and unused sessions roll over for one month." },
 ];
 
@@ -36,7 +36,7 @@ const BookPage = () => {
           <span className="section-label">Book a podcast room</span>
           <h1 className="font-display text-4xl md:text-5xl font-bold text-foreground leading-tight mt-6 max-w-3xl !tracking-normal">{studioBrand.name}</h1>
           <p className="text-sm text-muted-foreground mt-3">{studioBrand.attribution}</p>
-          <p className="font-body text-lg text-muted-foreground mt-5 leading-relaxed max-w-[680px]">Record your next podcast in Bellambi, Wollongong. Choose from self-recording, assisted recording or done-for-you podcast production packages.</p>
+          <p className="font-body text-lg text-muted-foreground mt-5 leading-relaxed max-w-[680px]">Record your next podcast in Wollongong, serving the Illawarra and South Coast. Choose from self-recording, assisted recording or done-for-you podcast production packages.</p>
           <div className="flex flex-col sm:flex-row flex-wrap gap-x-8 gap-y-3 mt-6 text-sm text-foreground">
             <span className="inline-flex items-start gap-2 max-w-[680px]"><MapPin className="w-4 h-4 text-primary shrink-0 mt-0.5" aria-hidden />{studioAddressNote}</span>
             <span className="inline-flex items-start gap-2"><Clock className="w-4 h-4 text-primary shrink-0 mt-0.5" aria-hidden />{studioHours}</span>
@@ -52,13 +52,13 @@ const BookPage = () => {
 
       <section aria-labelledby="sessions-heading" className="py-12 md:py-16">
         <div className="container mx-auto px-6 max-w-6xl">
-          <div className="flex flex-wrap items-end justify-between gap-3 mb-7"><h2 id="sessions-heading" className="text-2xl md:text-3xl font-bold !tracking-normal scroll-mt-28">Single sessions</h2><p className="text-sm text-muted-foreground">{sessionHours} hours · All prices include GST</p></div>
+          <div className="flex flex-wrap items-end justify-between gap-3 mb-7"><h2 id="sessions-heading" className="text-2xl md:text-3xl font-bold !tracking-normal scroll-mt-28">Single sessions</h2><p className="text-sm text-muted-foreground">{sessionDuration} · All prices plus GST</p></div>
           <div className="grid md:grid-cols-3 gap-5">
             {singleSessions.map((session) => <article key={session.tier} className={`rounded-lg border bg-card p-6 flex flex-col transition-colors ${selectedPackage?.tier === session.tier ? "border-primary ring-1 ring-primary" : "border-border"}`}>
               <span className="text-sm font-semibold text-primary uppercase">{session.tier}</span>
               <h3 className="text-xl font-semibold mt-2 !tracking-normal">{session.name}</h3>
               <p className="text-4xl font-display font-bold mt-5">{formatStudioPrice(session.price)}</p>
-              <p className="text-xs text-muted-foreground mt-2">Per 2-hour session · GST included</p>
+              <p className="text-xs text-muted-foreground mt-2">Per {sessionHours}-hour session · Plus GST</p>
               <p className="text-sm text-muted-foreground leading-relaxed mt-5">{session.description}</p>
               <ul className="space-y-3 mt-5 mb-7">{session.features.map(feature => <li key={feature} className="flex items-start gap-2 text-sm"><Check className="w-4 h-4 text-primary shrink-0 mt-0.5" aria-hidden />{feature}</li>)}</ul>
               <Button asChild variant={selectedPackage?.tier === session.tier ? "default" : "outline"} className="mt-auto w-full"><a href="#booking-calendar" onClick={() => selectPackage(session)} aria-current={selectedPackage?.tier === session.tier ? "true" : undefined}>Book {session.tier}{selectedPackage?.tier === session.tier ? <Check aria-hidden /> : <ArrowDown aria-hidden />}</a></Button>
@@ -70,10 +70,10 @@ const BookPage = () => {
       <section aria-labelledby="subscriptions-heading" className="py-12 md:py-16 bg-surface/40 border-y border-border">
         <div className="container mx-auto px-6 max-w-6xl">
           <h2 id="subscriptions-heading" className="text-2xl md:text-3xl font-bold !tracking-normal">Subscription packages</h2>
-          <p className="text-muted-foreground mt-3">Prices are per month, include GST and require a {subscriptionTerms.minimumMonths === 3 ? "three" : subscriptionTerms.minimumMonths}-month minimum commitment.</p>
+          <p className="text-muted-foreground mt-3">Prices are per month, plus GST and require a {subscriptionTerms.minimumMonths === 3 ? "three" : subscriptionTerms.minimumMonths}-month minimum commitment.</p>
           <div className="overflow-x-auto mt-7">
             <table className="w-full text-sm text-left border-collapse">
-              <caption className="sr-only">Subscription package prices including GST</caption>
+              <caption className="sr-only">Subscription package prices plus GST</caption>
               <thead><tr className="border-b border-border">{["Frequency", "Good", "Better", "Best"].map(label => <th key={label} scope="col" className="py-4 pr-3 text-primary font-semibold">{label}</th>)}</tr></thead>
               <tbody>{subscriptionPlans.map(plan => <tr key={plan.frequency} className="border-b border-border"><th scope="row" className="py-5 pr-3 font-medium">{plan.frequency}<span className="block text-xs text-muted-foreground font-normal mt-1">{plan.sessionsPerMonth} sessions/month</span></th>{plan.prices.map((price, i) => <td key={i} className="py-5 pr-3 font-semibold tabular-nums">{formatStudioPrice(price)}</td>)}</tr>)}</tbody>
             </table>
@@ -85,7 +85,7 @@ const BookPage = () => {
       <section aria-labelledby="addons-heading" className="py-12 md:py-16">
         <div className="container mx-auto px-6 max-w-6xl">
           <h2 id="addons-heading" className="text-2xl md:text-3xl font-bold !tracking-normal">Optional add-ons</h2>
-          <p className="text-sm text-muted-foreground mt-3">All prices include GST.</p>
+          <p className="text-sm text-muted-foreground mt-3">All prices plus GST.</p>
           <dl className="grid md:grid-cols-3 gap-6 mt-6">{addOns.map(addon => <div key={addon.name} className="border-t border-border pt-5"><dt className="text-sm text-muted-foreground">{addon.name}</dt><dd className="font-display text-2xl font-semibold mt-2">{formatStudioPrice(addon.price)} <span className="text-sm text-muted-foreground font-body font-normal">{addon.unit}</span></dd></div>)}</dl>
         </div>
       </section>
@@ -96,7 +96,7 @@ const BookPage = () => {
         <div className="container mx-auto px-6 max-w-6xl">
           <div className="flex flex-wrap justify-between items-end gap-4 mb-6"><div><h2 id="calendar-heading" className="text-2xl md:text-3xl font-bold !tracking-normal">Choose your recording date</h2><p className="text-muted-foreground mt-3">Live availability · Australia/Sydney time</p></div><Button asChild variant="link" className="p-0 h-auto"><a href={calendarUrl} target="_blank" rel="noopener noreferrer" onClick={openCalendar}>Open calendar <ArrowUpRight aria-hidden /></a></Button></div>
           <div aria-live="polite" aria-atomic="true" className="border-t border-border pt-5 mb-6 flex flex-wrap items-start justify-between gap-4">
-            <div><p className="text-xs uppercase text-primary font-semibold">Your preferred package</p><h3 className="text-lg font-semibold mt-2 !tracking-normal">{selectedPackage ? `${selectedPackage.tier} – ${selectedPackage.name}` : "Choose a package above"}</h3>{selectedPackage && <p className="text-sm text-muted-foreground mt-1">{sessionHours}-hour session · GST included</p>}</div>
+            <div><p className="text-xs uppercase text-primary font-semibold">Your preferred package</p><h3 className="text-lg font-semibold mt-2 !tracking-normal">{selectedPackage ? `${selectedPackage.tier} – ${selectedPackage.name}` : "Choose a package above"}</h3>{selectedPackage && <p className="text-sm text-muted-foreground mt-1">{sessionHours}-hour session · Plus GST</p>}</div>
             {selectedPackage && <p className="text-3xl font-display font-bold">{formatStudioPrice(selectedPackage.price)}</p>}
           </div>
           <iframe src={calendarUrl} title="Wollongong Podcast Studio live booking calendar" className="block w-full max-w-full h-[1050px] sm:h-[900px] border-0 rounded-lg bg-card" referrerPolicy="strict-origin-when-cross-origin" />

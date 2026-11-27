@@ -1,9 +1,8 @@
 // Public facts only: never add the private street address to this client bundle.
 export const studioDetails = {
   address: {
-    addressLocality: "Bellambi",
+    addressLocality: "Wollongong",
     addressRegion: "NSW",
-    postalCode: "2518",
     addressCountry: "Australia",
   },
   hoursPerDay: 24,
@@ -11,10 +10,10 @@ export const studioDetails = {
   appointmentOnly: true,
 } as const;
 
-export const studioLocation = `${studioDetails.address.addressLocality}, ${studioDetails.address.addressRegion} ${studioDetails.address.postalCode}`;
+export const studioLocation = "Wollongong · Illawarra · South Coast NSW";
 export const studioBrand = { name: "Wollongong Podcast Studio", attribution: "Marketed by Digital Grace Marketing" } as const;
 export const studioHours = "Available by appointment. View our booking calendar for available sessions.";
-export const studioAddressNote = `${studioLocation}. Full address sent after your deposit is confirmed.`;
+export const studioAddressNote = `${studioLocation}. Full address shared privately after your booking and deposit payment are confirmed.`;
 export const studioEquipment = [
   "Sony ZV-E10 II camera", "Two-person recording setup", "Acoustic panelling", "Studio curtains",
 ] as const;

@@ -6,9 +6,11 @@ describe("confirmed booking rules", () => {
   it("uses Taylah's existing calendar in Sydney time", () => {
     expect(bookingCalendar).toEqual({ url: "https://link.digitalgracemarketing.com.au/widget/bookings/global-podcast-network", timezone: "Australia/Sydney" });
   });
-  it("prices two-hour Good, Better and Best sessions correctly", () => {
-    expect(sessionHours).toBe(2);
-    expect(singleSessions.map(s => [s.tier, s.price])).toEqual([["Good", 199], ["Better", 299], ["Best", 499]]);
+  it("sets single sessions to one hour", () => {
+    expect(sessionHours).toBe(1);
+  });
+  it.each([["Good", 199], ["Better", 399], ["Best", 599]] as const)("prices %s at $%i before GST", (tier, price) => {
+    expect(singleSessions.find(session => session.tier === tier)?.price).toBe(price);
   });
   it("includes three clips in Better and an episode edit plus five clips in Best", () => {
     expect(singleSessions.map(s => [s.captionedClips, s.episodeEdit])).toEqual([[0, false], [3, false], [5, true]]);
@@ -20,7 +22,7 @@ describe("confirmed booking rules", () => {
     expect(subscriptionTerms).toEqual({ minimumMonths: 3, rolloverMonths: 1, priorityBooking: true });
   });
   it("preserves all three add-on prices", () => { expect(addOns.map(a => a.price)).toEqual([50, 45, 199]); });
-  it("includes GST in every published price", () => { expect(bookingTerms.gstIncluded).toBe(true); });
+  it("adds GST rather than including it in published prices", () => { expect(bookingTerms.gstIncluded).toBe(false); });
   it("requires non-refundable deposits without inventing an amount", () => {
     expect(bookingTerms.depositRefundable).toBe(false);
     expect(bookingTerms.depositAmount).toBeNull();

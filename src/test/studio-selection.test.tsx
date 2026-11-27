@@ -28,7 +28,7 @@ afterEach(() => {
 });
 
 describe("preferred booking package selection", () => {
-  it.each([["Good", "Self-Record", 199], ["Better", "Assisted", 299], ["Best", "Done For You", 499]] as const)("selects %s and its approved price without claiming a provider booking", (tier, name, price) => {
+  it.each([["Good", "Self-Record", 199], ["Better", "Assisted", 399], ["Best", "Done For You", 599]] as const)("selects %s and its approved price without claiming a provider booking", (tier, name, price) => {
     const click = renderBookingPage();
     click(`Book ${tier}`);
     const events = (window as Window & { dataLayer?: Array<Record<string, unknown>> }).dataLayer ?? [];
@@ -45,6 +45,6 @@ describe("preferred booking package selection", () => {
     click("Book Good");
     click("Book Best");
     const events = (window as Window & { dataLayer?: Array<Record<string, unknown>> }).dataLayer ?? [];
-    expect(events.filter(event => event.event === "select_podcast_package").map(event => [event.package, event.value])).toEqual([["Good", 199], ["Best", 499]]);
+    expect(events.filter(event => event.event === "select_podcast_package").map(event => [event.package, event.value])).toEqual([["Good", 199], ["Best", 599]]);
   });
 });

@@ -4,7 +4,7 @@ import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import { Button } from "@/components/ui/button";
 import { studioLocation, studioHours, studioBrand, studioAddressNote } from "@/lib/studio-details";
-import { singleSessions, sessionHours, formatStudioPrice } from "@/lib/studio-booking";
+import { singleSessions, sessionDuration, formatStudioPrice } from "@/lib/studio-booking";
 import { StudioEquipment, StudioGallery } from "@/components/StudioFeatures";
 import StudioSocialLinks from "@/components/StudioSocialLinks";
 
@@ -27,7 +27,7 @@ const StudioHirePage = () => (
           </h1>
           <p className="text-sm text-muted-foreground mt-3">{studioBrand.attribution}</p>
           <p className="font-body text-lg text-muted-foreground mt-6 max-w-[680px] leading-relaxed">
-             Podcast studio hire in Wollongong: a dedicated space for your podcast, interviews and conversations in {studioLocation}, right here in the Illawarra.
+             Podcast studio hire in Wollongong: a dedicated space for your podcast, interviews and conversations, serving the Illawarra and South Coast.
           </p>
           <p className="font-body text-foreground mt-4">{studioHours}</p>
           <p className="font-body text-sm text-muted-foreground mt-3">{studioAddressNote}</p>
@@ -68,9 +68,9 @@ const StudioHirePage = () => (
           <div>
             <h2 id="sessions-h" className="font-display text-2xl md:text-3xl font-bold text-foreground mb-4">Facilities, packages and pricing</h2>
             <p className="font-body text-muted-foreground leading-relaxed">
-               Choose self-record, assisted or done-for-you recording. Every single session includes {sessionHours} hours and GST. Explore subscription plans and booking terms on our booking page.
+               Choose self-record, assisted or done-for-you recording. Every single session includes {sessionDuration}. All prices are plus GST. Explore subscription plans and booking terms on our booking page.
             </p>
-             <ul className="mt-6 space-y-3">{singleSessions.map(session => <li key={session.tier} className="flex flex-wrap justify-between gap-2 border-t border-border pt-3 text-sm"><span>{session.tier} – {session.name}</span><span className="font-semibold">{formatStudioPrice(session.price)}</span></li>)}</ul>
+             <ul className="mt-6 space-y-3">{singleSessions.map(session => <li key={session.tier} className="flex flex-wrap justify-between gap-2 border-t border-border pt-3 text-sm"><span>{session.tier} – {session.name}</span><span className="font-semibold">{formatStudioPrice(session.price)} + GST</span></li>)}</ul>
           </div>
           <div className="border-t border-border pt-6 flex flex-col justify-between gap-6">
             <p className="font-body text-foreground leading-relaxed">Ready to record? Choose your package and review the booking information. The exact address is shared privately only after your booking and deposit payment have been confirmed.</p>
