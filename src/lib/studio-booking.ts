@@ -25,7 +25,7 @@ export const bookingTerms = {
   gstIncluded: false, depositRefundable: false, depositAmount: null, balanceDue: "session-day",
   freeRescheduleNoticeHours: 48, freeReschedules: 1, fullChargeUnderHours: 24,
   noShowCharge: "full", between24And48Hours: null,
-  studioCancellationOptions: ["refund", "free-reschedule"], lateArrivalExtendsSession: false,
+  studioCancellationOptions: ["refund", "free-reschedule"], lateArrivalExtendsSession: false, earlyArrivalAllowed: true, earlyArrivalMinutes: null, termsAcceptanceRequired: true,
   addressRelease: ["booking-confirmed", "deposit-confirmed"], promotionalConsentApproved: false,
 } as const;
 export const formatStudioPrice = (price: number) => `$${price.toLocaleString("en-AU")}`;
@@ -44,6 +44,7 @@ export const publicBookingPolicies = [
   { title: "Rescheduling & no-shows", text: "More than 48 hours’ notice allows one free reschedule. Under 24 hours’ notice or a no-show is charged in full." },
   { title: "If the studio cancels", text: "You may choose a refund or a free reschedule." },
   { title: "Late arrivals", text: "Your session must still finish at the originally booked end time." },
+  { title: "Early arrival", text: "You may arrive before your scheduled session to prepare and set up equipment. The early arrival time is confirmed by studio management with your booking." },
   { title: "Address & studio instructions", text: "The full studio address is shared privately only after your booking and deposit payment are confirmed. Studio instructions are provided after confirmed deposit payment." },
   { title: "Music & content rights", text: "You must own or have the appropriate rights to all music and content you bring to the studio. Booking does not automatically grant promotional rights to your content." },
 ] as const;

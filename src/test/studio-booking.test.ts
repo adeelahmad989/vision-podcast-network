@@ -47,4 +47,10 @@ describe("confirmed booking rules", () => {
     expect(`${url.origin}${url.pathname}`).toBe(bookingCalendar.url);
     expect([...url.searchParams.entries()]).toEqual([["timezone", "Australia/Sydney"]]);
   });
+});describe("booking terms acceptance", () => {
+  it("requires acceptance and allows early arrival without inventing a time", () => {
+    expect(bookingTerms.termsAcceptanceRequired).toBe(true);
+    expect(bookingTerms.earlyArrivalAllowed).toBe(true);
+    expect(bookingTerms.earlyArrivalMinutes).toBeNull();
+  });
 });
