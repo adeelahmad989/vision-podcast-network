@@ -1,8 +1,6 @@
 import { useState, useEffect } from "react";
-import { useParallax } from "@/hooks/use-parallax";
 import { Link } from "react-router-dom";
 import { ArrowDown, ChevronRight, Play, Users, Headphones, Globe2, TrendingUp, Mic } from "lucide-react";
-import heroBg from "@/assets/hero-bg.webp";
 import { studioTour } from "@/lib/studio-details";
 import { divisions } from "@/data/divisions";
 import { useEpisodes } from "@/hooks/use-episodes";
@@ -116,7 +114,6 @@ const Index = () => {
   const { ref: aboutRightRef, inView: aboutRightInView } = useInView(0.1);
   const { ref: ctaRef, inView: ctaInView } = useInView(0.2);
 
-  const parallax = useParallax(0.4);
   const { ref: heroContentRef, inView: heroInView } = useInView(0.05);
   const filterRow1 = divisions.slice(0, 6);
   const filterRow2 = divisions.slice(6);
@@ -154,16 +151,11 @@ const Index = () => {
 
       {/* ─── HERO ──────────────────────────────────────────────── */}
       <section className="relative min-h-screen flex items-center justify-center overflow-hidden">
-        {/* BG parallax */}
-        <div
-          className="absolute inset-0 bg-cover bg-center bg-no-repeat scale-110"
-          style={{
-            backgroundImage: `url(${heroBg})`,
-            transform: `scale(1.1) translateY(${parallax}px)`,
-            willChange: "transform",
-          }}
-        />
-        <div className="absolute inset-0 bg-[hsl(180_15%_5%_/_0.84)]" />
+        {/* Background studio video (muted autoplay approved), studio photo fallback */}
+        <div className="absolute inset-0 bg-cover bg-center" style={{ backgroundImage: `url(${studioTour.poster})` }} aria-hidden="true">
+          <video src={studioTour.url} poster={studioTour.poster} autoPlay muted loop playsInline preload="metadata" aria-hidden="true" tabIndex={-1} className="h-full w-full object-cover" />
+        </div>
+        <div className="absolute inset-0 bg-[hsl(180_15%_5%_/_0.72)]" />
         <div className="absolute inset-0 bg-gradient-to-b from-[hsl(180_15%_5%_/_0.3)] via-transparent to-background" />
         <div className="absolute inset-0 mesh-bg pointer-events-none" />
 
@@ -275,11 +267,6 @@ const Index = () => {
               Explore Studio &amp; Pricing
               <ChevronRight className="w-4 h-4" />
             </Link>
-          </div>
-
-          {/* Studio video preview: muted autoplay approved for this hero video only */}
-          <div className="mx-auto mb-12 w-full max-w-3xl overflow-hidden rounded-xl border border-border shadow-2xl aspect-video bg-card">
-            <video src={studioTour.url} poster={studioTour.poster} autoPlay muted loop playsInline preload="metadata" aria-label={studioTour.title} className="h-full w-full object-cover" />
           </div>
 
           {/* Stats bar */}

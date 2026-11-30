@@ -2,7 +2,7 @@ import { Helmet } from "react-helmet-async";
 import { useLocation } from "react-router-dom";
 import { networkSchema, pageSchema, studioHomeSchema, publicPage, SITE_URL } from "@/lib/public-pages";
 import { studioShareImage } from "@/lib/studio-details";
-import heroBg from "@/assets/hero-bg.webp";
+import { studioTour as heroStudio } from "@/lib/studio-details";
 
 export default function RouteHead() {
   const { pathname } = useLocation();
@@ -22,7 +22,7 @@ export default function RouteHead() {
     <meta name="description" content={page.description} />
     <meta name="robots" content="index, follow" />
     <link rel="canonical" href={canonical} />
-    {pathname === "/" && <link rel="preload" as="image" href={heroBg} type="image/webp" fetchPriority="high" />}
+    {pathname === "/" && <link rel="preload" as="image" href={heroStudio.poster} type="image/webp" fetchPriority="high" />}
     <meta property="og:title" content={page.title} />
     <meta property="og:description" content={page.description} />
     <meta property="og:url" content={canonical} />
