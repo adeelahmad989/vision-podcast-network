@@ -3,6 +3,7 @@ import { useParallax } from "@/hooks/use-parallax";
 import { Link } from "react-router-dom";
 import { ArrowDown, ChevronRight, Play, Users, Headphones, Globe2, TrendingUp, Mic } from "lucide-react";
 import heroBg from "@/assets/hero-bg.webp";
+import { studioTour } from "@/lib/studio-details";
 import { divisions } from "@/data/divisions";
 import { useEpisodes } from "@/hooks/use-episodes";
 import { useInView } from "@/hooks/use-in-view";
@@ -274,6 +275,11 @@ const Index = () => {
               Explore Studio &amp; Pricing
               <ChevronRight className="w-4 h-4" />
             </Link>
+          </div>
+
+          {/* Studio video preview: muted autoplay approved for this hero video only */}
+          <div className="mx-auto mb-12 w-full max-w-3xl overflow-hidden rounded-xl border border-border shadow-2xl aspect-video bg-card">
+            <video src={studioTour.url} poster={studioTour.poster} autoPlay muted loop playsInline preload="metadata" aria-label={studioTour.title} className="h-full w-full object-cover" />
           </div>
 
           {/* Stats bar */}
