@@ -177,7 +177,7 @@ const Index = () => {
           style={{ animation: "float 12s ease-in-out infinite 1s" }}
         />
 
-        <div className="relative z-10 text-center px-6 max-w-5xl mx-auto pt-24" ref={heroContentRef}>
+        <div className="relative z-10 text-center px-6 max-w-5xl mx-auto pt-32 pb-36 md:pt-36 md:pb-40" ref={heroContentRef}>
           {/* Badge */}
           <div
             style={{
@@ -297,7 +297,7 @@ const Index = () => {
 
         {/* Hero bottom divider */}
         <div className="absolute bottom-0 left-0 right-0 h-px divider-blue" />
-        <div className="absolute bottom-10 left-1/2 -translate-x-1/2 animate-bounce opacity-40">
+        <div className="absolute bottom-8 left-1/2 -translate-x-1/2 animate-bounce opacity-40">
           <ArrowDown className="w-5 h-5 text-muted-foreground" />
         </div>
       </section>
