@@ -76,7 +76,7 @@ const Navbar = () => {
           <Button asChild variant="ghost" className="px-3 font-body text-sm">
             <Link to="/studio-hire" onClick={() => setMenuOpen(false)}>Studio Hire</Link>
           </Button>
-          <BookingPricingDialog className="px-4 font-body text-sm gradient-blue" />
+          <BookingPricingDialog className="px-4 font-body text-sm gradient-blue" openFromLink />
         </div>
 
         {/* Now Playing mini bar */}

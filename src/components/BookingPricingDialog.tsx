@@ -1,5 +1,5 @@
-import { useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { useEffect, useState } from "react";
+import { useLocation, useNavigate } from "react-router-dom";
 import { ArrowRight, CalendarDays, Check, Clock, MapPin } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogDescription, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
@@ -7,8 +7,15 @@ import { singleSessions, sessionDuration, subscriptionPlans, subscriptionTerms, 
 import { studioLocation, studioBrand } from "@/lib/studio-details";
 import { trackPackageSelection } from "@/lib/studio-analytics";
 
-export default function BookingPricingDialog({ className, onOpen }: { className?: string; onOpen?: () => void }) {
+export default function BookingPricingDialog({ className, onOpen, openFromLink }: { className?: string; onOpen?: () => void; openFromLink?: boolean }) {
   const [open, setOpen] = useState(false);
+  const location = useLocation();
+  // Ad landing link: any page with ?pricing=open opens this popup once.
+  useEffect(() => {
+    if (!openFromLink) return;
+    const params = new URLSearchParams(location.search);
+    if (params.get("pricing") === "open") { setOpen(true); onOpen?.(); }
+  }, [openFromLink, location.search]);
   const [selected, setSelected] = useState<StudioPackage | null>(null);
   const navigate = useNavigate();
   const choose = (session: StudioPackage) => {
