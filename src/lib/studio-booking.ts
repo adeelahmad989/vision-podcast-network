@@ -12,14 +12,16 @@ export const singleSessions = [
 export const sessionHours = 1;
 export const sessionDuration = `${sessionHours} hour`;
 export const subscriptionPlans = [
-  { frequency: "Fortnightly", sessionsPerMonth: 2, prices: [169, 509, 849] },
-  { frequency: "Weekly", sessionsPerMonth: 4, prices: [319, 959, 1599] },
+  { frequency: "Weekly", sessionsPerMonth: 4, prices: [699, 1399, 2099] },
+  { frequency: "Monthly", sessionsPerMonth: 1, prices: [179, 359, 539] },
 ] as const;
+export const membershipPackageNames = ["Self-record", "With operator", "Operator plus edited video"] as const;
+export const getMembershipSavings = (price: number, sessionsPerMonth: number, casualPrice: number) => casualPrice * sessionsPerMonth - price;
 export const subscriptionTerms = { minimumMonths: 3, rolloverMonths: 1, priorityBooking: true } as const;
 export const addOns = [
-  { name: "Extra hour", price: 50, unit: "per hour" },
-  { name: "Extra captioned clip", price: 45, unit: "each" },
-  { name: "Episode edit on a Good session", price: 199, unit: "per edit" },
+  { name: "Extra hour", price: null, unit: "per hour" },
+  { name: "Extra captioned clip", price: null, unit: "each" },
+  { name: "Full episode editing", price: null, unit: "per edit" },
 ] as const;
 export const bookingTerms = {
   gstIncluded: false, depositRefundable: false, depositAmount: null, balanceDue: "session-day",
@@ -29,6 +31,7 @@ export const bookingTerms = {
   addressRelease: ["booking-confirmed", "deposit-confirmed"], promotionalConsentApproved: false,
 } as const;
 export const formatStudioPrice = (price: number) => `$${price.toLocaleString("en-AU")}`;
+export const formatAddOnPrice = (price: number | null) => price === null ? "Quoted" : `${formatStudioPrice(price)} plus GST`;
 
 export type StudioPackage = typeof singleSessions[number];
 export type PackageTier = StudioPackage["tier"];

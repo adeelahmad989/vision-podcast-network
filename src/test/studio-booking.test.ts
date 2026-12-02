@@ -1,6 +1,6 @@
 // @vitest-environment node
 import { describe, expect, it } from "vitest";
-import { bookingCalendar, singleSessions, sessionHours, subscriptionPlans, subscriptionTerms, addOns, bookingTerms, getBookingUrl, packageBookingLinks } from "../lib/studio-booking";
+import { bookingCalendar, singleSessions, sessionHours, subscriptionPlans, subscriptionTerms, addOns, bookingTerms, getBookingUrl, packageBookingLinks, getMembershipSavings } from "../lib/studio-booking";
 
 describe("confirmed booking rules", () => {
   it("uses Taylah's existing calendar in Sydney time", () => {
@@ -15,13 +15,23 @@ describe("confirmed booking rules", () => {
   it("includes three clips in Better and an episode edit plus five clips in Best", () => {
     expect(singleSessions.map(s => [s.captionedClips, s.episodeEdit])).toEqual([[0, false], [3, false], [5, true]]);
   });
-  it("preserves the confirmed subscription frequencies and prices", () => {
-    expect(subscriptionPlans.map(p => [p.sessionsPerMonth, [...p.prices]])).toEqual([[2, [169, 509, 849]], [4, [319, 959, 1599]]]);
+  it("sets weekly membership prices for four sessions", () => {
+    expect(subscriptionPlans.find(p => p.frequency === "Weekly")).toEqual({ frequency: "Weekly", sessionsPerMonth: 4, prices: [699, 1399, 2099] });
+  });
+  it("sets monthly membership prices for one session and removes fortnightly", () => {
+    expect(subscriptionPlans.map(p => p.frequency)).toEqual(["Weekly", "Monthly"]);
+    expect(subscriptionPlans.find(p => p.frequency === "Monthly")).toEqual({ frequency: "Monthly", sessionsPerMonth: 1, prices: [179, 359, 539] });
+  });
+  it("calculates weekly savings against casual rates", () => {
+    expect([getMembershipSavings(699, 4, 199), getMembershipSavings(1399, 4, 399), getMembershipSavings(2099, 4, 599)]).toEqual([97, 197, 297]);
+  });
+  it("calculates monthly savings against casual rates", () => {
+    expect([getMembershipSavings(179, 1, 199), getMembershipSavings(359, 1, 399), getMembershipSavings(539, 1, 599)]).toEqual([20, 40, 60]);
   });
   it("requires three months and gives priority booking with one-month rollover", () => {
     expect(subscriptionTerms).toEqual({ minimumMonths: 3, rolloverMonths: 1, priorityBooking: true });
   });
-  it("preserves all three add-on prices", () => { expect(addOns.map(a => a.price)).toEqual([50, 45, 199]); });
+  it("requires quotes for all three add-ons without fixed prices", () => { expect(addOns.map(a => [a.name, a.price])).toEqual([["Extra hour", null], ["Extra captioned clip", null], ["Full episode editing", null]]); });
   it("adds GST rather than including it in published prices", () => { expect(bookingTerms.gstIncluded).toBe(false); });
   it("requires non-refundable deposits without inventing an amount", () => {
     expect(bookingTerms.depositRefundable).toBe(false);

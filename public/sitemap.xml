@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- Page-specific content revisions; studio pages revised against the approved November 27, 2026 pricing, session length and public location changes. Not build dates. -->
+<!-- Page-specific content revisions; booking memberships revised December 2, 2026. Other dates retain their verified content revisions, not build dates. -->
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://wollongongpodcaststudio.com.au/</loc><lastmod>2026-11-13</lastmod></url>
   <url><loc>https://wollongongpodcaststudio.com.au/divisions/architecture</loc><lastmod>2026-02-27</lastmod></url>
@@ -16,5 +16,5 @@
   <url><loc>https://wollongongpodcaststudio.com.au/divisions/plumbing</loc><lastmod>2026-02-27</lastmod></url>
   <url><loc>https://wollongongpodcaststudio.com.au/privacy-policy</loc><lastmod>2026-02-27</lastmod></url>
   <url><loc>https://wollongongpodcaststudio.com.au/studio-hire</loc><lastmod>2026-11-27</lastmod></url>
-  <url><loc>https://wollongongpodcaststudio.com.au/book</loc><lastmod>2026-11-27</lastmod></url>
+  <url><loc>https://wollongongpodcaststudio.com.au/book</loc><lastmod>2026-12-02</lastmod></url>
 </urlset>

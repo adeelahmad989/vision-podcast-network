@@ -51,3 +51,6 @@
 - [x] Prepare deduplicated analytics without unverified conversion events; pass 47 tests including production rendering and check desktop/tablet/mobile layout and selection.
 - [ ] Supply public contact details, deposit amount and 24–48 hour cancellation terms; awaiting business approval. Actual studio photographs and video are now supplied and approved; other unconfirmed sections remain hidden.
 - [x] Save without publishing and report external booking requirements and missing approved media.
+# Membership replacement (unpublished)
+- [x] Replace fortnightly with monthly and weekly memberships at the supplied prices; keep casual rates and three-month minimum, and mark add-ons quoted.
+- [x] Synchronise public pricing guidance and verify booking page and tests without publishing.

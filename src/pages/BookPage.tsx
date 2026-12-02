@@ -5,7 +5,7 @@ import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import { Button } from "@/components/ui/button";
 import { studioBrand, studioHours, studioAddressNote, studioLocation } from "@/lib/studio-details";
-import { singleSessions, sessionHours, sessionDuration, subscriptionPlans, subscriptionTerms, addOns, getBookingUrl, formatStudioPrice, publicBookingPolicies, type StudioPackage } from "@/lib/studio-booking";
+import { singleSessions, sessionHours, sessionDuration, subscriptionPlans, subscriptionTerms, membershipPackageNames, getMembershipSavings, addOns, getBookingUrl, formatStudioPrice, formatAddOnPrice, publicBookingPolicies, type StudioPackage } from "@/lib/studio-booking";
 import { StudioEquipment, StudioGallery } from "@/components/StudioFeatures";
 import { trackPackageSelection, trackStudioEvent } from "@/lib/studio-analytics";
 import StudioSocialLinks from "@/components/StudioSocialLinks";
@@ -13,9 +13,9 @@ import StudioSocialLinks from "@/components/StudioSocialLinks";
 const faqs = [
   { question: "Where is the studio?", answer: `${studioLocation}. The exact street address is shared privately after booking and deposit payment confirmation.` },
   { question: "When can I book?", answer: "Available by appointment. View our booking calendar for available sessions." },
-  { question: "How long is a single session?", answer: `All single-session packages are ${sessionDuration}. An extra hour costs $50 plus GST, subject to availability.` },
+  { question: "How long is a single session?", answer: `All single-session packages are ${sessionDuration}. Extra hours are ${formatAddOnPrice(addOns[0].price).toLowerCase()}, subject to availability.` },
   { question: "Do prices include GST?", answer: "No. All session, subscription and add-on prices shown are plus GST." },
-  { question: "What is the subscription commitment?", answer: "A minimum of three months. All subscription packages include priority booking, and unused sessions roll over for one month." },
+  { question: "What is the membership commitment?", answer: `A minimum of ${subscriptionTerms.minimumMonths} months. All memberships include priority booking, and unused sessions roll over for ${subscriptionTerms.rolloverMonths} month.` },
 ];
 
 const BookPage = () => {
@@ -70,13 +70,13 @@ const BookPage = () => {
 
       <section aria-labelledby="subscriptions-heading" className="py-12 md:py-16 bg-surface/40 border-y border-border">
         <div className="container mx-auto px-6 max-w-6xl">
-          <h2 id="subscriptions-heading" className="text-2xl md:text-3xl font-bold !tracking-normal">Subscription packages</h2>
+          <h2 id="subscriptions-heading" className="text-2xl md:text-3xl font-bold !tracking-normal">Memberships</h2>
           <p className="text-muted-foreground mt-3">Prices are per month, plus GST and require a {subscriptionTerms.minimumMonths === 3 ? "three" : subscriptionTerms.minimumMonths}-month minimum commitment.</p>
           <div className="overflow-x-auto mt-7">
             <table className="w-full text-sm text-left border-collapse">
-              <caption className="sr-only">Subscription package prices plus GST</caption>
-              <thead><tr className="border-b border-border">{["Frequency", "Good", "Better", "Best"].map(label => <th key={label} scope="col" className="py-4 pr-3 text-primary font-semibold">{label}</th>)}</tr></thead>
-              <tbody>{subscriptionPlans.map(plan => <tr key={plan.frequency} className="border-b border-border"><th scope="row" className="py-5 pr-3 font-medium">{plan.frequency}<span className="block text-xs text-muted-foreground font-normal mt-1">{plan.sessionsPerMonth} sessions/month</span></th>{plan.prices.map((price, i) => <td key={i} className="py-5 pr-3 font-semibold tabular-nums">{formatStudioPrice(price)}</td>)}</tr>)}</tbody>
+              <caption className="sr-only">Monthly membership prices plus GST and savings compared with casual sessions</caption>
+              <thead><tr className="border-b border-border">{["Frequency", ...membershipPackageNames].map(label => <th key={label} scope="col" className="py-4 pr-3 text-primary font-semibold">{label}</th>)}</tr></thead>
+              <tbody>{subscriptionPlans.map(plan => <tr key={plan.frequency} className="border-b border-border"><th scope="row" className="py-5 pr-3 font-medium">{plan.frequency}<span className="block text-xs text-muted-foreground font-normal mt-1">{plan.sessionsPerMonth} {plan.sessionsPerMonth === 1 ? "session" : "sessions"}/month</span></th>{plan.prices.map((price, i) => <td key={i} className="py-5 pr-3 font-semibold tabular-nums">{formatStudioPrice(price)}<span className="block text-xs text-muted-foreground font-normal mt-1">per month</span><span className="block text-xs text-primary font-normal mt-2">Save {formatStudioPrice(getMembershipSavings(price, plan.sessionsPerMonth, singleSessions[i]?.price ?? 0))}/month</span></td>)}</tr>)}</tbody>
             </table>
           </div>
           <ul className="flex flex-col sm:flex-row gap-4 sm:gap-8 mt-5 text-sm"><li className="flex gap-2"><Check className="w-4 h-4 text-primary" aria-hidden />Priority booking</li><li className="flex gap-2"><Check className="w-4 h-4 text-primary shrink-0" aria-hidden />Unused sessions roll over for one month</li></ul>
@@ -86,8 +86,8 @@ const BookPage = () => {
       <section aria-labelledby="addons-heading" className="py-12 md:py-16">
         <div className="container mx-auto px-6 max-w-6xl">
           <h2 id="addons-heading" className="text-2xl md:text-3xl font-bold !tracking-normal">Optional add-ons</h2>
-          <p className="text-sm text-muted-foreground mt-3">All prices plus GST.</p>
-          <dl className="grid md:grid-cols-3 gap-6 mt-6">{addOns.map(addon => <div key={addon.name} className="border-t border-border pt-5"><dt className="text-sm text-muted-foreground">{addon.name}</dt><dd className="font-display text-2xl font-semibold mt-2">{formatStudioPrice(addon.price)} <span className="text-sm text-muted-foreground font-body font-normal">{addon.unit}</span></dd></div>)}</dl>
+          <p className="text-sm text-muted-foreground mt-3">Add-ons are quoted separately, plus GST.</p>
+          <dl className="grid md:grid-cols-3 gap-6 mt-6">{addOns.map(addon => <div key={addon.name} className="border-t border-border pt-5"><dt className="text-sm text-muted-foreground">{addon.name}</dt><dd className="font-display text-2xl font-semibold mt-2">{formatAddOnPrice(addon.price)} <span className="text-sm text-muted-foreground font-body font-normal">{addon.unit}</span></dd></div>)}</dl>
         </div>
       </section>
 
