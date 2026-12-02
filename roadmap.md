@@ -54,3 +54,7 @@
 # Membership replacement (unpublished)
 - [x] Replace fortnightly with monthly and weekly memberships at the supplied prices; keep casual rates and three-month minimum, and mark add-ons quoted.
 - [x] Synchronise public pricing guidance and verify booking page and tests without publishing.
+
+# Booking pricing popup (unpublished)
+- [x] Add a branded, accessible pricing popup to the shared booking CTA and booking page CTA; carry the preferred package to the existing calendar section without bypassing terms.
+- [x] Verify prices, keyboard/mobile interactions and calendar handoff, then commit for the existing GitHub sync without publishing.

@@ -4,6 +4,7 @@ import { useState, useEffect } from "react";
 import EpisodeSearchBar from "@/components/EpisodeSearchBar";
 import { useAudio } from "@/context/AudioContext";
 import { Button } from "@/components/ui/button";
+import BookingPricingDialog from "@/components/BookingPricingDialog";
 
 const scrollToSection = (id: string) => {
   const el = document.getElementById(id);
@@ -75,9 +76,7 @@ const Navbar = () => {
           <Button asChild variant="ghost" className="px-3 font-body text-sm">
             <Link to="/studio-hire" onClick={() => setMenuOpen(false)}>Studio Hire</Link>
           </Button>
-          <Button asChild className="px-4 font-body text-sm gradient-blue">
-            <Link to="/book" onClick={() => setMenuOpen(false)}>Book a Podcast Room Now</Link>
-          </Button>
+          <BookingPricingDialog className="px-4 font-body text-sm gradient-blue" />
         </div>
 
         {/* Now Playing mini bar */}
@@ -165,9 +164,7 @@ const Navbar = () => {
             <Button asChild variant="ghost" className="justify-start px-3 font-body">
               <Link to="/studio-hire" onClick={() => setMenuOpen(false)}>Studio Hire</Link>
             </Button>
-            <Button asChild className="mt-2 gradient-blue font-body">
-              <Link to="/book" onClick={() => setMenuOpen(false)}>Book a Podcast Room Now</Link>
-            </Button>
+            <BookingPricingDialog className="mt-2 gradient-blue font-body" />
             <button
               onClick={() => handleAnchor("subscribe")}
               className="mt-2 gradient-blue px-5 py-3 rounded-lg font-body text-sm font-semibold text-white hover:opacity-90 transition-opacity text-center"

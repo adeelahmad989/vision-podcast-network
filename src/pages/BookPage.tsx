@@ -1,5 +1,5 @@
-import { useState } from "react";
-import { Link } from "react-router-dom";
+import { useState, useEffect } from "react";
+import { Link, useLocation } from "react-router-dom";
 import { ArrowDown, ArrowUpRight, Check, Clock, MapPin, CalendarDays } from "lucide-react";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
@@ -9,6 +9,7 @@ import { singleSessions, sessionHours, sessionDuration, subscriptionPlans, subsc
 import { StudioEquipment, StudioGallery } from "@/components/StudioFeatures";
 import { trackPackageSelection, trackStudioEvent } from "@/lib/studio-analytics";
 import StudioSocialLinks from "@/components/StudioSocialLinks";
+import BookingPricingDialog from "@/components/BookingPricingDialog";
 
 const faqs = [
   { question: "Where is the studio?", answer: `${studioLocation}. The exact street address is shared privately after booking and deposit payment confirmation.` },
@@ -19,7 +20,17 @@ const faqs = [
 ];
 
 const BookPage = () => {
+  const location = useLocation();
   const [selectedPackage, setSelectedPackage] = useState<StudioPackage | null>(null);
+  useEffect(() => {
+    const preference = location.state?.preferredPackage;
+    const session = singleSessions.find(item => item.tier === preference);
+    if (session) setSelectedPackage(session);
+    if (location.hash) {
+      const id = location.hash.slice(1);
+      requestAnimationFrame(() => document.getElementById(id)?.scrollIntoView({ block: "start" }));
+    }
+  }, [location.state, location.hash]);
   const [termsAccepted, setTermsAccepted] = useState(false);
   const calendarUrl = getBookingUrl(selectedPackage?.tier);
   const openCalendar = () => trackStudioEvent({ event: "booking_calendar_open", package: selectedPackage?.tier });
@@ -116,7 +127,7 @@ const BookPage = () => {
         <div className="container mx-auto px-6 max-w-6xl"><h2 id="faq-heading" className="text-2xl md:text-3xl font-bold !tracking-normal">Frequently asked questions</h2><div className="mt-6">{faqs.map(faq => <details key={faq.question} className="border-b border-border py-4"><summary className="cursor-pointer font-medium focus-visible:outline-primary">{faq.question}</summary><p className="mt-3 text-sm leading-relaxed text-muted-foreground max-w-[680px]">{faq.answer}</p></details>)}</div></div>
       </section>
 
-      <section className="py-12 md:py-16"><div className="container mx-auto px-6 max-w-6xl flex flex-col sm:flex-row justify-between items-start gap-6"><div><h2 className="text-2xl font-bold !tracking-normal">Your next conversation starts here.</h2><Button asChild variant="link" className="p-0 mt-3 h-auto"><Link to="/studio-hire">Explore studio hire <ArrowUpRight aria-hidden /></Link></Button></div><Button asChild size="lg" className="gradient-blue"><a href="#booking-calendar" onClick={openCalendar}>Book a Podcast Room Now <ArrowDown aria-hidden /></a></Button></div></section>
+      <section className="py-12 md:py-16"><div className="container mx-auto px-6 max-w-6xl flex flex-col sm:flex-row justify-between items-start gap-6"><div><h2 className="text-2xl font-bold !tracking-normal">Your next conversation starts here.</h2><Button asChild variant="link" className="p-0 mt-3 h-auto"><Link to="/studio-hire">Explore studio hire <ArrowUpRight aria-hidden /></Link></Button></div><BookingPricingDialog className="gradient-blue" /></div></section>
       <StudioSocialLinks />
     </main>
     <Footer />
