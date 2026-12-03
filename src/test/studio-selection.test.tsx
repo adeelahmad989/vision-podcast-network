@@ -28,6 +28,14 @@ afterEach(() => {
 });
 
 describe("preferred booking package selection", () => {
+  it("opens the calendar immediately without recording terms acceptance or a booking conversion", () => {
+    renderBookingPage();
+    expect(container?.querySelector('input[type="checkbox"]')).toBeNull();
+    expect(container?.querySelector("iframe")?.getAttribute("src")).toBe("https://link.digitalgracemarketing.com.au/widget/bookings/global-podcast-network?timezone=Australia%2FSydney");
+    expect(container?.querySelector('a[target="_blank"]')?.getAttribute("href")).toBe("https://link.digitalgracemarketing.com.au/widget/bookings/global-podcast-network?timezone=Australia%2FSydney");
+    const events = (window as Window & { dataLayer?: Array<Record<string, unknown>> }).dataLayer ?? [];
+    expect(events).toEqual([]);
+  });
   it.each([["Good", "Self-Record", 199], ["Better", "Assisted", 399], ["Best", "Done For You", 599]] as const)("selects %s and its approved price without claiming a provider booking", (tier, name, price) => {
     const click = renderBookingPage();
     click(`Book ${tier}`);

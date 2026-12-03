@@ -58,3 +58,7 @@
 # Booking pricing popup (unpublished)
 - [x] Add a branded, accessible pricing popup to the shared booking CTA and booking page CTA; carry the preferred package to the existing calendar section without bypassing terms.
 - [x] Verify prices, keyboard/mobile interactions and calendar handoff, then commit for the existing GitHub sync without publishing.
+
+# Direct calendar access (unpublished)
+- [x] Remove the website checkbox and show the calendar immediately; retain the terms link and all confirmed policies without recording consent.
+- [x] Verify popup-to-calendar handoff on desktop and phone screens; 33 tests passed, saved without publishing.

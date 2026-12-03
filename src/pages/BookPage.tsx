@@ -31,7 +31,6 @@ const BookPage = () => {
       requestAnimationFrame(() => document.getElementById(id)?.scrollIntoView({ block: "start" }));
     }
   }, [location.state, location.hash]);
-  const [termsAccepted, setTermsAccepted] = useState(false);
   const calendarUrl = getBookingUrl(selectedPackage?.tier);
   const openCalendar = () => trackStudioEvent({ event: "booking_calendar_open", package: selectedPackage?.tier });
   const selectPackage = (session: StudioPackage) => {
@@ -106,13 +105,13 @@ const BookPage = () => {
 
       <section id="booking-calendar" aria-labelledby="calendar-heading" className="scroll-mt-28 py-12 md:py-16 bg-surface/40 border-y border-border">
         <div className="container mx-auto px-6 max-w-6xl">
-          <div className="flex flex-wrap justify-between items-end gap-4 mb-6"><div><h2 id="calendar-heading" className="text-2xl md:text-3xl font-bold !tracking-normal">Choose your recording date</h2><p className="text-muted-foreground mt-3">Live availability · Australia/Sydney time</p></div><Button asChild variant="link" className="p-0 h-auto"><a href={termsAccepted ? calendarUrl : "#booking-calendar"} target={termsAccepted ? "_blank" : undefined} rel="noopener noreferrer" onClick={openCalendar}>Open calendar <ArrowUpRight aria-hidden /></a></Button></div>
+           <div className="flex flex-wrap justify-between items-end gap-4 mb-6"><div><h2 id="calendar-heading" className="text-2xl md:text-3xl font-bold !tracking-normal">Choose your recording date</h2><p className="text-muted-foreground mt-3">Live availability · Australia/Sydney time</p></div><Button asChild variant="link" className="p-0 h-auto"><a href={calendarUrl} target="_blank" rel="noopener noreferrer" onClick={openCalendar}>Open calendar <ArrowUpRight aria-hidden /></a></Button></div>
           <div aria-live="polite" aria-atomic="true" className="border-t border-border pt-5 mb-6 flex flex-wrap items-start justify-between gap-4">
             <div><p className="text-xs uppercase text-primary font-semibold">Your preferred package</p><h3 className="text-lg font-semibold mt-2 !tracking-normal">{selectedPackage ? `${selectedPackage.tier} – ${selectedPackage.name}` : "Choose a package above"}</h3>{selectedPackage && <p className="text-sm text-muted-foreground mt-1">{sessionHours}-hour session · Plus GST</p>}</div>
             {selectedPackage && <p className="text-3xl font-display font-bold">{formatStudioPrice(selectedPackage.price)}</p>}
           </div>
-          <label className="flex items-start gap-3 mb-6 text-sm max-w-[680px] cursor-pointer"><input type="checkbox" required checked={termsAccepted} onChange={e => setTermsAccepted(e.target.checked)} className="mt-1 h-4 w-4 accent-primary" /><span>I have read and accept the <a href="#terms-heading" className="text-primary underline">booking terms and conditions</a>.</span></label>
-          {termsAccepted ? <iframe src={calendarUrl} title="Wollongong Podcast Studio live booking calendar" className="block w-full max-w-full h-[1050px] sm:h-[900px] border-0 rounded-lg bg-card" referrerPolicy="strict-origin-when-cross-origin" /> : <p className="rounded-lg border border-border bg-card p-6 text-sm text-muted-foreground">Please accept the booking terms and conditions above to view available dates.</p>}
+           <p className="mb-6 text-sm text-muted-foreground"><a href="#terms-heading" className="text-primary underline">Booking terms and conditions</a></p>
+           <iframe src={calendarUrl} title="Wollongong Podcast Studio live booking calendar" className="block w-full max-w-full h-[1050px] sm:h-[900px] border-0 rounded-lg bg-card" referrerPolicy="strict-origin-when-cross-origin" />
         </div>
       </section>
 
