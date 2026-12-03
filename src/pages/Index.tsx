@@ -205,9 +205,9 @@ const Index = () => {
           <div
             
           >
-            <h1 className="font-display font-extrabold text-foreground leading-[0.93] tracking-[-0.03em] mb-4">
-              <span className="block text-[clamp(2.8rem,8vw,6rem)]">Podcast Studio Wollongong</span>
-              <span className="block text-[clamp(2.8rem,8vw,6rem)] bg-gradient-to-r from-blue via-blue-glow to-violet bg-clip-text text-transparent mt-1">
+            <h1 className="font-display font-extrabold text-foreground leading-[1.15] tracking-normal mb-4">
+              <span className="block text-4xl sm:text-6xl lg:text-7xl xl:text-8xl">Podcast Studio Wollongong</span>
+              <span className="block text-4xl sm:text-6xl lg:text-7xl xl:text-8xl bg-gradient-to-r from-primary to-accent bg-clip-text text-transparent mt-1 pb-3">
                 Marketed by Digital Grace Marketing
               </span>
             </h1>
@@ -232,18 +232,6 @@ const Index = () => {
             </p>
           </div>
 
-          <div
-            style={{
-              opacity: heroInView ? 1 : 0,
-              transform: heroInView ? "translateY(0)" : "translateY(32px)",
-              transition: "opacity 0.7s ease 370ms, transform 0.7s ease 370ms",
-            }}
-          >
-            <p className="font-body text-xs tracking-[0.22em] uppercase text-blue/70 mb-8">
-              Powered by Vision Infrastructure Group Services
-            </p>
-          </div>
-
           {/* CTAs */}
           <div
             style={{
@@ -251,7 +239,7 @@ const Index = () => {
               transform: heroInView ? "translateY(0)" : "translateY(32px)",
               transition: "opacity 0.7s ease 440ms, transform 0.7s ease 440ms",
             }}
-            className="flex flex-col sm:flex-row items-center justify-center gap-4 mb-14"
+            className="flex flex-col sm:flex-row items-center justify-center gap-4 mt-8 mb-14"
           >
             <Link
               to="/book"
@@ -286,11 +274,6 @@ const Index = () => {
             <div>
               <div className="font-display text-2xl font-bold text-foreground">Independent</div>
               <div className="font-body text-xs text-muted-foreground tracking-wide mt-0.5">Authority Channels</div>
-            </div>
-            <div className="w-px h-8 bg-border" />
-            <div>
-              <div className="font-display text-2xl font-bold text-blue">VIGS</div>
-              <div className="font-body text-xs text-muted-foreground tracking-wide mt-0.5">Platform</div>
             </div>
           </div>
         </div>

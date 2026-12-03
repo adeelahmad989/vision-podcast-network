@@ -62,3 +62,7 @@
 # Direct calendar access (unpublished)
 - [x] Remove the website checkbox and show the calendar immediately; retain the terms link and all confirmed policies without recording consent.
 - [x] Verify popup-to-calendar handoff on desktop and phone screens; 33 tests passed, saved without publishing.
+
+# Homepage screenshot corrections (unpublished)
+- [x] Give the homepage heading enough space for the “g” descenders and remove the hero's VIGS platform and powered-by wording.
+- [x] Verify desktop and phone heading rendering and booking links without publishing.
