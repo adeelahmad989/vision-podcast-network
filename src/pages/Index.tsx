@@ -1,7 +1,8 @@
 import { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
-import { ArrowDown, ChevronRight, Play, Users, Headphones, Globe2, TrendingUp, Mic } from "lucide-react";
-import { studioTour } from "@/lib/studio-details";
+import { ArrowDown, ChevronRight, Play, Users, Headphones, Globe2, TrendingUp, Mic, Building2, Scale, BriefcaseBusiness, Store, Sparkles } from "lucide-react";
+import { studioTour, studioPhotos } from "@/lib/studio-details";
+import { Button } from "@/components/ui/button";
 import { divisions } from "@/data/divisions";
 import { useEpisodes } from "@/hooks/use-episodes";
 import { useInView } from "@/hooks/use-in-view";
@@ -285,6 +286,33 @@ const Index = () => {
         </div>
       </section>
 
+      <section aria-labelledby="industries-heading" className="py-16 md:py-20 border-b border-border bg-surface/40">
+        <div className="container mx-auto px-6">
+          <div className="grid lg:grid-cols-2 gap-10 lg:gap-16 items-center">
+            <div>
+              <span className="section-label">For every business</span>
+              <h2 id="industries-heading" className="font-display text-3xl md:text-4xl font-bold text-foreground leading-tight tracking-normal mt-5">A studio for every industry</h2>
+              <p className="font-body text-base text-muted-foreground leading-relaxed mt-5 max-w-[680px]">Your industry doesn't limit your story. Our podcast and video recording studio is for any business—not just construction and infrastructure. Share your expertise, introduce your business or record a conversation that matters to your audience.</p>
+              <ul className="grid sm:grid-cols-2 gap-x-6 mt-7">
+                {[
+                  { name: "Real estate", icon: Building2 },
+                  { name: "Lawyers & legal services", icon: Scale },
+                  { name: "Consultancy", icon: BriefcaseBusiness },
+                  { name: "Business & entrepreneurship", icon: Store },
+                  { name: "Beauty & personal care", icon: Sparkles },
+                  { name: "Any industry. Any business.", icon: Mic },
+                ].map(({ name, icon: Icon }) => <li key={name} className="flex items-center gap-3 py-4 border-b border-border text-sm font-medium text-foreground"><Icon className="h-5 w-5 shrink-0 text-primary" aria-hidden="true" />{name}</li>)}
+              </ul>
+              <Button asChild size="lg" className="mt-8"><Link to="/book">Book your recording session <ChevronRight aria-hidden="true" /></Link></Button>
+            </div>
+            {studioPhotos[1] && <figure className="m-0">
+              <img src={studioPhotos[1].url} alt={studioPhotos[1].alt} width={studioPhotos[1].width} height={studioPhotos[1].height} loading="lazy" decoding="async" className="w-full aspect-[4/3] object-cover rounded-lg" />
+              <figcaption className="font-body text-xs text-muted-foreground mt-3">Wollongong Podcast Studio · Wollongong, Illawarra &amp; South Coast</figcaption>
+            </figure>}
+          </div>
+        </div>
+      </section>
+
       {/* ─── WHY SECTION ────────────────────────────────────────── */}
       <WhySection />
 
@@ -512,8 +540,7 @@ const Index = () => {
               </Reveal>
               <Reveal inView={aboutLeftInView} delay={180}>
                 <p className="font-body text-base text-muted-foreground leading-relaxed mb-5 max-w-[600px]">
-                  Vision Podcast Network is the authoritative voice of Vision Infrastructure Group Services — a platform
-                  built for professionals across every discipline of the built environment.
+                  Vision Podcast Network brings together conversations for professionals across every discipline of the built environment.
                 </p>
                 <p className="font-body text-base text-muted-foreground leading-relaxed mb-8 max-w-[600px]">
                   Each of our 12 independent division shows delivers specialised expertise — from architecture and
@@ -530,14 +557,6 @@ const Index = () => {
                     Browse All Divisions
                     <ChevronRight className="w-4 h-4" />
                   </button>
-                  <a
-                    href="https://www.vigs.com.au"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 px-6 py-3 rounded-xl font-body text-sm font-semibold text-foreground border border-border/80 hover:border-blue/40 hover:bg-surface transition-all"
-                  >
-                    Visit VIGS
-                  </a>
                 </div>
               </Reveal>
             </div>

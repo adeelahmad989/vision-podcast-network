@@ -66,3 +66,8 @@
 # Homepage screenshot corrections (unpublished)
 - [x] Give the homepage heading enough space for the “g” descenders and remove the hero's VIGS platform and powered-by wording.
 - [x] Verify desktop and phone heading rendering and booking links without publishing.
+
+# Any-industry studio section (unpublished)
+- [x] Remove remaining promotional VIGS attribution, preserving legal ownership, division destinations and schema.
+- [x] Add a homepage section welcoming real estate, lawyers, consultancy, business, beauty and any other industry, with approved studio photography and a booking action.
+- [x] Verify desktop/mobile section, photo and booking handoff at 1334px, 390px and 320px; 25 regression tests passed; save without publishing.

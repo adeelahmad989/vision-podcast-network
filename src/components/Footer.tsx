@@ -39,9 +39,6 @@ const Footer = () => {
               Professional podcast and video recording studio serving Wollongong, the Illawarra and the South Coast.
             </p>
             <p className="font-body text-xs text-muted-foreground mb-2">Home of the Vision Podcast Network</p>
-        <p className="font-body text-xs text-blue/80 tracking-widest uppercase font-medium">
-              Powered by VIGS
-            </p>
 
             {/* Social links */}
             <p className="font-body text-xs text-foreground font-medium mt-5">Follow the studio</p>
@@ -137,9 +134,6 @@ const Footer = () => {
         <div className="flex flex-col md:flex-row items-center justify-between gap-4">
           <p className="font-body text-xs text-muted-foreground/50">
             © 2026 Vigs IP Pty Ltd. All rights reserved.
-          </p>
-          <p className="font-body text-xs text-muted-foreground/50 tracking-wider">
-            Vision Podcast Network — A Vision Infrastructure Brand
           </p>
           <p className="font-body text-xs text-muted-foreground/50">
             Marketed by{" "}

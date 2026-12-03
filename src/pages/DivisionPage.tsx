@@ -256,12 +256,6 @@ const DivisionPage = () => {
                 delay: 0,
               },
               {
-                label: "Platform",
-                value: "VIGS",
-                highlight: true,
-                delay: 80,
-              },
-              {
                 label: "Episodes",
                 value: loading ? "…" : `${episodes.length} published`,
                 delay: 160,
@@ -272,7 +266,7 @@ const DivisionPage = () => {
                 badge: true,
                 delay: 240,
               },
-            ].map(({ label, value, highlight, badge, delay }) => (
+            ].map(({ label, value, badge, delay }) => (
               <div
                 key={label}
                 style={{
@@ -289,7 +283,7 @@ const DivisionPage = () => {
                     {value}
                   </span>
                 ) : (
-                  <div className={`font-display text-base font-bold ${highlight ? "text-blue" : "text-foreground"}`}>
+                  <div className="font-display text-base font-bold text-foreground">
                     {value}
                   </div>
                 )}
